@@ -32,22 +32,22 @@ Dueto con Zaira Jabnell; progresión abierta en C mayor (Am, C, Em, F, G). No re
 
 ```text
 [Intro]
-| Am    | F     | C     | G     |  (x2)
+| Am   | F    | C    | G    |  (x2)
 
 [Verso]
-| C     | Em    | Am    | F     |  (x2)
+| C    | Em   | Am   | F    |  (x2)
 
 [Pre-coro]
-| F     | G     | Em    | Am    |
+| F    | G    | Em   | Am   |
 
 [Coro]
-| C     | G     | Am    | F     |  (x2)
+| C    | G    | Am   | F    |  (x2)
 
 [Puente]
-| Am    | Em    | F     | G     |
+| Am   | Em   | F    | G    |
 
 [Outro]
-| Am    | F     | C     | G     |
+| Am   | F    | C    | G    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -66,12 +66,13 @@ Em      022000
 - **Compás:** 4/4 · **Tempo aproximado:** 108 BPM
 
 ```text
-e|------------------0-----------|   (Patrón base sobre Am)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------2-----------------------|
-A|--0---------------------------|
-E|------------------------------|
+# Patrón base sobre Am
+e|------------0---------|
+B|---------1-----1------|
+G|------2-----------2---|
+D|----2-----------------|
+A|--0-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

@@ -31,22 +31,22 @@ Pre-sencillo de Psalmos con acordes en Gb/F# (B, Bbm, Db, Ebm, Gb). Coloca el **
 
 ```text
 [Intro]
-| Gb    | Db    | Ebm   | B     |  (x2)
+| Gb   | Db   | Ebm  | B    |  (x2)
 
 [Verso]
-| Gb    | Ebm   | B     | Db    |  (x2)
+| Gb   | Ebm  | B    | Db   |  (x2)
 
 [Pre-coro]
-| Bbm   | B     | Db    | Db    |
+| Bbm  | B    | Db   | Db   |
 
 [Coro]
-| Gb    | Db    | Ebm   | B     |  (x2)
+| Gb   | Db   | Ebm  | B    |  (x2)
 
 [Puente]
-| Ebm   | B     | Gb    | Db    |
+| Ebm  | B    | Gb   | Db   |
 
 [Outro]
-| Gb    | Db    | Ebm   | B     |
+| Gb   | Db   | Ebm  | B    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Bbm     x13321
 - **Compás:** 4/4 · **Tempo aproximado:** 100 BPM
 
 ```text
-e|------------------2-----------|   (Patrón base sobre Gb)
-B|--------------2-------2-------|   Ajusta la nota grave según cada acorde
-G|----------3---------------3---|   de la progresión.
-D|------4-----------------------|
-A|------------------------------|
-E|--2---------------------------|
+# Patrón base sobre Gb
+e|------------2---------|
+B|---------2-----2------|
+G|------3-----------3---|
+D|----4-----------------|
+A|----------------------|
+E|--2-------------------|
 ```
 
 ## Cómo mejorar esta ficha

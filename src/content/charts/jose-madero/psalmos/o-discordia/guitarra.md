@@ -31,22 +31,22 @@ Balada rock de Psalmos con progresión clásica G - Bm - Em - C. No requiere cap
 
 ```text
 [Intro]
-| G     | Bm    | Em    | C     |  (x2)
+| G    | Bm   | Em   | C    |  (x2)
 
 [Verso]
-| G     | Bm    | Em    | C     |  (x2)
+| G    | Bm   | Em   | C    |  (x2)
 
 [Pre-coro]
-| Am    | C     | D     | D     |
+| Am   | C    | D    | D    |
 
 [Coro]
-| G     | D     | Em    | C     |  (x2)
+| G    | D    | Em   | C    |  (x2)
 
 [Puente]
-| Em    | Bm    | C     | D     |
+| Em   | Bm   | C    | D    |
 
 [Outro]
-| G     | Bm    | Em    | C     |
+| G    | Bm   | Em   | C    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -66,12 +66,13 @@ D       xx0232
 - **Compás:** 4/4 · **Tempo aproximado:** 118 BPM
 
 ```text
-e|------------------3-----------|   (Patrón base sobre G)
-B|--------------0-------0-------|   Ajusta la nota grave según cada acorde
-G|----------0---------------0---|   de la progresión.
-D|------0-----------------------|
-A|------------------------------|
-E|--3---------------------------|
+# Patrón base sobre G
+e|------------3---------|
+B|---------0-----0------|
+G|------0-----------0---|
+D|----0-----------------|
+A|----------------------|
+E|--3-------------------|
 ```
 
 ## Cómo mejorar esta ficha

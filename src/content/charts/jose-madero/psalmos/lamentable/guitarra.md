@@ -31,22 +31,22 @@ Apertura de Psalmos en F#m / A mayor con guitarras densas de aire britpop. Coloc
 
 ```text
 [Intro]
-| F#m   | D     | A     | C#m   |  (x2)
+| F#m  | D    | A    | C#m  |  (x2)
 
 [Verso]
-| F#m   | A     | C#m   | D     |  (x2)
+| F#m  | A    | C#m  | D    |  (x2)
 
 [Pre-coro]
-| Bm    | D     | E     | E     |
+| Bm   | D    | E    | E    |
 
 [Coro]
-| A     | C#m   | F#m   | D     |  (x2)
+| A    | C#m  | F#m  | D    |  (x2)
 
 [Puente]
-| D     | E     | F#m   | C#m   |
+| D    | E    | F#m  | C#m  |
 
 [Outro]
-| F#m   | D     | A     | C#m   |
+| F#m  | D    | A    | C#m  |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -66,12 +66,13 @@ E       022100
 - **Compás:** 4/4 · **Tempo aproximado:** 92 BPM
 
 ```text
-e|------------------2-----------|   (Patrón base sobre F#m)
-B|--------------2-------2-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------4-----------------------|
-A|------------------------------|
-E|--2---------------------------|
+# Patrón base sobre F#m
+e|------------2---------|
+B|---------2-----2------|
+G|------2-----------2---|
+D|----4-----------------|
+A|----------------------|
+E|--2-------------------|
 ```
 
 ## Cómo mejorar esta ficha

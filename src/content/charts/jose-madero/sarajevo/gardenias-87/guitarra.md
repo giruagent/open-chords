@@ -31,22 +31,22 @@ Sencillo de Sarajevo en Fm (se toca con acordes abiertos en Em usando capo 1). C
 
 ```text
 [Intro]
-| Fm    | Db    | Ab    | Eb    |  (x2)
+| Fm   | Db   | Ab   | Eb   |  (x2)
 
 [Verso]
-| Fm    | Eb    | Db    | Eb    |  (x2)
+| Fm   | Eb   | Db   | Eb   |  (x2)
 
 [Pre-coro]
-| Bbm   | Db    | Eb    | Eb    |
+| Bbm  | Db   | Eb   | Eb   |
 
 [Coro]
-| Ab    | Eb    | Fm    | Db    |  (x2)
+| Ab   | Eb   | Fm   | Db   |  (x2)
 
 [Puente]
-| Db    | Eb    | Fm    | Eb    |
+| Db   | Eb   | Fm   | Eb   |
 
 [Outro]
-| Fm    | Db    | Ab    | Eb    |
+| Fm   | Db   | Ab   | Eb   |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Bbm     x13321
 - **Compás:** 4/4 · **Tempo aproximado:** 122 BPM
 
 ```text
-e|------------------1-----------|   (Patrón base sobre Fm)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------1---------------1---|   de la progresión.
-D|------3-----------------------|
-A|------------------------------|
-E|--1---------------------------|
+# Patrón base sobre Fm
+e|------------1---------|
+B|---------1-----1------|
+G|------1-----------1---|
+D|----3-----------------|
+A|----------------------|
+E|--1-------------------|
 ```
 
 ## Cómo mejorar esta ficha

@@ -31,22 +31,22 @@ Versión de José Madero del tema de Husky en Carmesí Deluxe. No requiere capo 
 
 ```text
 [Intro]
-| A     | E     | F#m   | D     |  (x2)
+| A    | E    | F#m  | D    |  (x2)
 
 [Verso]
-| F#m   | D     | A     | E     |  (x2)
+| F#m  | D    | A    | E    |  (x2)
 
 [Pre-coro]
-| D     | E     | A     | F#m   |
+| D    | E    | A    | F#m  |
 
 [Coro]
-| A     | E     | F#m   | D     |  (x2)
+| A    | E    | F#m  | D    |  (x2)
 
 [Puente]
-| Bm    | D     | A     | E     |
+| Bm   | D    | A    | E    |
 
 [Outro]
-| A     | E     | F#m   | D     |
+| A    | E    | F#m  | D    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Bm      x24432
 - **Compás:** 4/4 · **Tempo aproximado:** 124 BPM
 
 ```text
-e|------------------0-----------|   (Patrón base sobre A)
-B|--------------2-------2-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------2-----------------------|
-A|--0---------------------------|
-E|------------------------------|
+# Patrón base sobre A
+e|------------0---------|
+B|---------2-----2------|
+G|------2-----------2---|
+D|----2-----------------|
+A|--0-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

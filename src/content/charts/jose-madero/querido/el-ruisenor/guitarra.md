@@ -31,22 +31,22 @@ Noveno corte de Querido... en A mayor con A, C#m, B y D. No requiere capo en afi
 
 ```text
 [Intro]
-| A     | C#m   | B     | E     |  (x2)
+| A    | C#m  | B    | E    |  (x2)
 
 [Verso]
-| A     | C#m   | D     | E     |  (x2)
+| A    | C#m  | D    | E    |  (x2)
 
 [Pre-coro]
-| F#m   | D     | E     | E     |
+| F#m  | D    | E    | E    |
 
 [Coro]
-| A     | E     | C#m   | D     |  (x2)
+| A    | E    | C#m  | D    |  (x2)
 
 [Puente]
-| C#m   | D     | A     | E     |
+| C#m  | D    | A    | E    |
 
 [Outro]
-| A     | C#m   | B     | E     |
+| A    | C#m  | B    | E    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -66,12 +66,13 @@ F#m     244222
 - **Compás:** 4/4 · **Tempo aproximado:** 108 BPM
 
 ```text
-e|------------------0-----------|   (Patrón base sobre A)
-B|--------------2-------2-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------2-----------------------|
-A|--0---------------------------|
-E|------------------------------|
+# Patrón base sobre A
+e|------------0---------|
+B|---------2-----2------|
+G|------2-----------2---|
+D|----2-----------------|
+A|--0-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

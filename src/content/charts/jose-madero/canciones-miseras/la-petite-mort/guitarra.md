@@ -31,22 +31,22 @@ Tema en C#m (E, C#m, A, B); también muy cómodo en Am con capo 4. Coloca el **c
 
 ```text
 [Intro]
-| C#m   | A     | E     | B     |  (x2)
+| C#m  | A    | E    | B    |  (x2)
 
 [Verso]
-| C#m   | E     | A     | B     |  (x2)
+| C#m  | E    | A    | B    |  (x2)
 
 [Pre-coro]
-| F#m   | A     | B     | B     |
+| F#m  | A    | B    | B    |
 
 [Coro]
-| E     | B     | C#m   | A     |  (x2)
+| E    | B    | C#m  | A    |  (x2)
 
 [Puente]
-| A     | E     | C#m   | B     |
+| A    | E    | C#m  | B    |
 
 [Outro]
-| C#m   | A     | E     | B     |
+| C#m  | A    | E    | B    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ F#m     244222
 - **Compás:** 4/4 · **Tempo aproximado:** 114 BPM
 
 ```text
-e|------------------4-----------|   (Patrón base sobre C#m)
-B|--------------5-------5-------|   Ajusta la nota grave según cada acorde
-G|----------6---------------6---|   de la progresión.
-D|------6-----------------------|
-A|--4---------------------------|
-E|------------------------------|
+# Patrón base sobre C#m
+e|------------4---------|
+B|---------5-----5------|
+G|------6-----------6---|
+D|----6-----------------|
+A|--4-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

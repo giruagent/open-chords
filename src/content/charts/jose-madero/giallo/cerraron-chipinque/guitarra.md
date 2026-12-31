@@ -31,22 +31,22 @@ Segundo sencillo de Giallo; ritmo acelerado en Eb mayor (posiciones en D con cap
 
 ```text
 [Intro]
-| Eb    | Bb    | Cm    | Ab    |  (x2)
+| Eb   | Bb   | Cm   | Ab   |  (x2)
 
 [Verso]
-| Eb    | Cm    | Ab    | Bb    |  (x2)
+| Eb   | Cm   | Ab   | Bb   |  (x2)
 
 [Pre-coro]
-| Fm    | Ab    | Bb    | Bb    |
+| Fm   | Ab   | Bb   | Bb   |
 
 [Coro]
-| Eb    | Bb    | Cm    | Ab    |  (x2)
+| Eb   | Bb   | Cm   | Ab   |  (x2)
 
 [Puente]
-| Cm    | Ab    | Eb    | Bb    |
+| Cm   | Ab   | Eb   | Bb   |
 
 [Outro]
-| Eb    | Bb    | Cm    | Ab    |
+| Eb   | Bb   | Cm   | Ab   |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Fm      133111
 - **Compás:** 4/4 · **Tempo aproximado:** 174 BPM
 
 ```text
-e|------------------6-----------|   (Patrón base sobre Eb)
-B|--------------8-------8-------|   Ajusta la nota grave según cada acorde
-G|----------8---------------8---|   de la progresión.
-D|------8-----------------------|
-A|--6---------------------------|
-E|------------------------------|
+# Patrón base sobre Eb
+e|------------6---------|
+B|---------8-----8------|
+G|------8-----------8---|
+D|----8-----------------|
+A|--6-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

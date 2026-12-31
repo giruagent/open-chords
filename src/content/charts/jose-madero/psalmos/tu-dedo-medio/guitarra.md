@@ -31,22 +31,22 @@ Corte enérgico de Psalmos con guitarras rítmicas marcadas. No requiere capo en
 
 ```text
 [Intro]
-| D     | A     | Bm    | G     |  (x2)
+| D    | A    | Bm   | G    |  (x2)
 
 [Verso]
-| Bm    | G     | D     | A     |  (x2)
+| Bm   | G    | D    | A    |  (x2)
 
 [Pre-coro]
-| G     | A     | D     | Bm    |
+| G    | A    | D    | Bm   |
 
 [Coro]
-| D     | A     | Bm    | G     |  (x2)
+| D    | A    | Bm   | G    |  (x2)
 
 [Puente]
-| Em    | G     | D     | A     |
+| Em   | G    | D    | A    |
 
 [Outro]
-| D     | A     | Bm    | G     |
+| D    | A    | Bm   | G    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Em      022000
 - **Compás:** 4/4 · **Tempo aproximado:** 134 BPM
 
 ```text
-e|------------------2-----------|   (Patrón base sobre D)
-B|--------------3-------3-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|--0---0-----------------------|
-A|------------------------------|
-E|------------------------------|
+# Patrón base sobre D
+e|------------2---------|
+B|---------3-----3------|
+G|------2-----------2---|
+D|--0--0----------------|
+A|----------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

@@ -31,22 +31,22 @@ Décimo corte de Querido...; versión original con capo 1 en posiciones de D, F#
 
 ```text
 [Intro]
-| D     | F#    | Bm    | G     |  (x2)
+| D    | F#   | Bm   | G    |  (x2)
 
 [Verso]
-| D     | F#    | Bm    | A     |  (x2)
+| D    | F#   | Bm   | A    |  (x2)
 
 [Pre-coro]
-| G     | A     | Bm    | A     |
+| G    | A    | Bm   | A    |
 
 [Coro]
-| D     | F#    | Bm    | G     |  (x2)
+| D    | F#   | Bm   | G    |  (x2)
 
 [Puente]
-| Em    | G     | D     | A     |
+| Em   | G    | D    | A    |
 
 [Outro]
-| D     | F#    | Bm    | G     |
+| D    | F#   | Bm   | G    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -66,12 +66,13 @@ Em      022000
 - **Compás:** 4/4 · **Tempo aproximado:** 102 BPM
 
 ```text
-e|------------------2-----------|   (Patrón base sobre D)
-B|--------------3-------3-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|--0---0-----------------------|
-A|------------------------------|
-E|------------------------------|
+# Patrón base sobre D
+e|------------2---------|
+B|---------3-----3------|
+G|------2-----------2---|
+D|--0--0----------------|
+A|----------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

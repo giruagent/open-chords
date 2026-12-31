@@ -31,22 +31,22 @@ Cierre de la edición estándar de Carmesí; alternancia cálida entre C y G. No
 
 ```text
 [Intro]
-| C     | G     | C     | G     |  (x2)
+| C    | G    | C    | G    |  (x2)
 
 [Verso]
-| C     | G     | Em    | D     |  (x2)
+| C    | G    | Em   | D    |  (x2)
 
 [Pre-coro]
-| Am    | C     | D     | D     |
+| Am   | C    | D    | D    |
 
 [Coro]
-| G     | D     | Em    | C     |  (x2)
+| G    | D    | Em   | C    |  (x2)
 
 [Puente]
-| Em    | C     | G     | D     |
+| Em   | C    | G    | D    |
 
 [Outro]
-| C     | G     | C     | G     |
+| C    | G    | C    | G    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Am      x02210
 - **Compás:** 4/4 · **Tempo aproximado:** 98 BPM
 
 ```text
-e|------------------0-----------|   (Patrón base sobre C)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------0---------------0---|   de la progresión.
-D|------2-----------------------|
-A|--3---------------------------|
-E|------------------------------|
+# Patrón base sobre C
+e|------------0---------|
+B|---------1-----1------|
+G|------0-----------0---|
+D|----2-----------------|
+A|--3-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

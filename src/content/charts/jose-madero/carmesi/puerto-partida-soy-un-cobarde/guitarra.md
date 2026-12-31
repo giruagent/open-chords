@@ -31,22 +31,22 @@ Balada introspectiva con matices de jazz y acordes con tensión. No requiere cap
 
 ```text
 [Intro]
-| Dm    | Bb    | F     | C     |  (x2)
+| Dm   | Bb   | F    | C    |  (x2)
 
 [Verso]
-| Dm    | C     | Bb    | A     |  (x2)
+| Dm   | C    | Bb   | A    |  (x2)
 
 [Pre-coro]
-| Bb    | C     | Dm    | F     |
+| Bb   | C    | Dm   | F    |
 
 [Coro]
-| Dm    | Bb    | F     | C     |  (x2)
+| Dm   | Bb   | F    | C    |  (x2)
 
 [Puente]
-| Gm    | Dm    | Bb    | C     |
+| Gm   | Dm   | Bb   | C    |
 
 [Outro]
-| Dm    | Bb    | F     | C     |
+| Dm   | Bb   | F    | C    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -66,12 +66,13 @@ Gm      355333
 - **Compás:** 4/4 · **Tempo aproximado:** 88 BPM
 
 ```text
-e|------------------1-----------|   (Patrón base sobre Dm)
-B|--------------3-------3-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|--0---0-----------------------|
-A|------------------------------|
-E|------------------------------|
+# Patrón base sobre Dm
+e|------------1---------|
+B|---------3-----3------|
+G|------2-----------2---|
+D|--0--0----------------|
+A|----------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

@@ -31,22 +31,22 @@ Penúltimo corte de Querido... en Am estándar con Am, F, C y G. No requiere cap
 
 ```text
 [Intro]
-| Am    | F     | C     | G     |  (x2)
+| Am   | F    | C    | G    |  (x2)
 
 [Verso]
-| Am    | F     | C     | G     |  (x2)
+| Am   | F    | C    | G    |  (x2)
 
 [Pre-coro]
-| Dm    | F     | G     | G     |
+| Dm   | F    | G    | G    |
 
 [Coro]
-| Am    | F     | C     | G     |  (x2)
+| Am   | F    | C    | G    |  (x2)
 
 [Puente]
-| F     | G     | Am    | C     |
+| F    | G    | Am   | C    |
 
 [Outro]
-| Am    | F     | C     | G     |
+| Am   | F    | C    | G    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Dm      xx0231
 - **Compás:** 4/4 · **Tempo aproximado:** 122 BPM
 
 ```text
-e|------------------0-----------|   (Patrón base sobre Am)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------2-----------------------|
-A|--0---------------------------|
-E|------------------------------|
+# Patrón base sobre Am
+e|------------0---------|
+B|---------1-----1------|
+G|------2-----------2---|
+D|----2-----------------|
+A|--0-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

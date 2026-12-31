@@ -31,22 +31,22 @@ Cierre del álbum Querido... en F mayor (F, Am, G, C, Bb) con espacio para solo 
 
 ```text
 [Intro]
-| F     | Am    | G     | C     |  (x2)
+| F    | Am   | G    | C    |  (x2)
 
 [Verso]
-| F     | C     | Am    | G     |  (x2)
+| F    | C    | Am   | G    |  (x2)
 
 [Pre-coro]
-| Bb    | C     | Am    | Dm    |
+| Bb   | C    | Am   | Dm   |
 
 [Coro]
-| F     | Am    | G     | C     |  (x2)
+| F    | Am   | G    | C    |  (x2)
 
 [Puente]
-| Bb    | F     | C     | G     |
+| Bb   | F    | C    | G    |
 
 [Outro]
-| F     | Am    | G     | C     |
+| F    | Am   | G    | C    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -66,12 +66,13 @@ Dm      xx0231
 - **Compás:** 4/4 · **Tempo aproximado:** 138 BPM
 
 ```text
-e|------------------1-----------|   (Patrón base sobre F)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------3-----------------------|
-A|------------------------------|
-E|--1---------------------------|
+# Patrón base sobre F
+e|------------1---------|
+B|---------1-----1------|
+G|------2-----------2---|
+D|----3-----------------|
+A|----------------------|
+E|--1-------------------|
 ```
 
 ## Cómo mejorar esta ficha

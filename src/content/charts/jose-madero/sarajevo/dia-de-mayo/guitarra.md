@@ -31,22 +31,22 @@ Sencillo líder de Sarajevo a 164 BPM (o 82 BPM en medio tiempo). No requiere ca
 
 ```text
 [Intro]
-| G     | D     | Em    | C     |  (x2)
+| G    | D    | Em   | C    |  (x2)
 
 [Verso]
-| G     | Em    | C     | D     |  (x2)
+| G    | Em   | C    | D    |  (x2)
 
 [Pre-coro]
-| Am    | C     | D     | D     |
+| Am   | C    | D    | D    |
 
 [Coro]
-| G     | D     | Em    | C     |  (x2)
+| G    | D    | Em   | C    |  (x2)
 
 [Puente]
-| Em    | C     | G     | D     |
+| Em   | C    | G    | D    |
 
 [Outro]
-| G     | D     | Em    | C     |
+| G    | D    | Em   | C    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Am      x02210
 - **Compás:** 4/4 · **Tempo aproximado:** 164 BPM
 
 ```text
-e|------------------3-----------|   (Patrón base sobre G)
-B|--------------0-------0-------|   Ajusta la nota grave según cada acorde
-G|----------0---------------0---|   de la progresión.
-D|------0-----------------------|
-A|------------------------------|
-E|--3---------------------------|
+# Patrón base sobre G
+e|------------3---------|
+B|---------0-----0------|
+G|------0-----------0---|
+D|----0-----------------|
+A|----------------------|
+E|--3-------------------|
 ```
 
 ## Cómo mejorar esta ficha

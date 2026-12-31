@@ -31,22 +31,22 @@ Tema reflexivo de Noche en D mayor con guitarras limpias. No requiere capo en af
 
 ```text
 [Intro]
-| D     | Bm    | G     | A     |  (x2)
+| D    | Bm   | G    | A    |  (x2)
 
 [Verso]
-| D     | A     | Bm    | G     |  (x2)
+| D    | A    | Bm   | G    |  (x2)
 
 [Pre-coro]
-| Em    | G     | A     | A     |
+| Em   | G    | A    | A    |
 
 [Coro]
-| D     | A     | Bm    | G     |  (x2)
+| D    | A    | Bm   | G    |  (x2)
 
 [Puente]
-| Bm    | G     | Em    | A     |
+| Bm   | G    | Em   | A    |
 
 [Outro]
-| D     | Bm    | G     | A     |
+| D    | Bm   | G    | A    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Em      022000
 - **Compás:** 4/4 · **Tempo aproximado:** 110 BPM
 
 ```text
-e|------------------2-----------|   (Patrón base sobre D)
-B|--------------3-------3-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|--0---0-----------------------|
-A|------------------------------|
-E|------------------------------|
+# Patrón base sobre D
+e|------------2---------|
+B|---------3-----3------|
+G|------2-----------2---|
+D|--0--0----------------|
+A|----------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

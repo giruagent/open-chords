@@ -31,22 +31,22 @@ Segundo sencillo de Carmesí; progresión melódica en B (muy cómoda en A con c
 
 ```text
 [Intro]
-| B     | F#    | G#m   | E     |  (x2)
+| B    | F#   | G#m  | E    |  (x2)
 
 [Verso]
-| B     | G#m   | E     | F#    |  (x2)
+| B    | G#m  | E    | F#   |  (x2)
 
 [Pre-coro]
-| C#m   | E     | F#    | F#    |
+| C#m  | E    | F#   | F#   |
 
 [Coro]
-| B     | F#    | G#m   | E     |  (x2)
+| B    | F#   | G#m  | E    |  (x2)
 
 [Puente]
-| G#m   | E     | B     | F#    |
+| G#m  | E    | B    | F#   |
 
 [Outro]
-| B     | F#    | G#m   | E     |
+| B    | F#   | G#m  | E    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ C#m     x46654
 - **Compás:** 4/4 · **Tempo aproximado:** 105 BPM
 
 ```text
-e|------------------2-----------|   (Patrón base sobre B)
-B|--------------4-------4-------|   Ajusta la nota grave según cada acorde
-G|----------4---------------4---|   de la progresión.
-D|------4-----------------------|
-A|--2---------------------------|
-E|------------------------------|
+# Patrón base sobre B
+e|------------2---------|
+B|---------4-----4------|
+G|------4-----------4---|
+D|----4-----------------|
+A|--2-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

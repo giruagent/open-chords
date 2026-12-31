@@ -31,22 +31,22 @@ Octavo corte de Querido... en E mayor (E, A, C#m, B). No requiere capo en afinac
 
 ```text
 [Intro]
-| E     | A     | C#m   | B     |  (x2)
+| E    | A    | C#m  | B    |  (x2)
 
 [Verso]
-| E     | C#m   | A     | B     |  (x2)
+| E    | C#m  | A    | B    |  (x2)
 
 [Pre-coro]
-| F#m   | A     | B     | B     |
+| F#m  | A    | B    | B    |
 
 [Coro]
-| E     | B     | C#m   | A     |  (x2)
+| E    | B    | C#m  | A    |  (x2)
 
 [Puente]
-| C#m   | A     | E     | B     |
+| C#m  | A    | E    | B    |
 
 [Outro]
-| E     | A     | C#m   | B     |
+| E    | A    | C#m  | B    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ F#m     244222
 - **Compás:** 4/4 · **Tempo aproximado:** 124 BPM
 
 ```text
-e|------------------0-----------|   (Patrón base sobre E)
-B|--------------0-------0-------|   Ajusta la nota grave según cada acorde
-G|----------1---------------1---|   de la progresión.
-D|------2-----------------------|
-A|------------------------------|
-E|--0---------------------------|
+# Patrón base sobre E
+e|------------0---------|
+B|---------0-----0------|
+G|------1-----------1---|
+D|----2-----------------|
+A|----------------------|
+E|--0-------------------|
 ```
 
 ## Cómo mejorar esta ficha

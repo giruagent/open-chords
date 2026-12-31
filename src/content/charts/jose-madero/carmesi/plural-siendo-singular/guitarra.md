@@ -31,22 +31,22 @@ Primer sencillo oficial de Carmesí; arpegio inicial y rasgueo abierto muy acces
 
 ```text
 [Intro]
-| Am    | G     | Am    | G     |  (x2)
+| Am   | G    | Am   | G    |  (x2)
 
 [Verso]
-| Am    | G     | Am    | G     | F     | C     | F     | G     |  (x2)
+| Am   | G    | Am   | G    | F    | C    | F    | G    |  (x2)
 
 [Pre-coro]
-| F     | G     | Em    | Am    |
+| F    | G    | Em   | Am   |
 
 [Coro]
-| C     | G     | Am    | F     |  (x2)
+| C    | G    | Am   | F    |  (x2)
 
 [Puente]
-| Dm    | F     | C     | G     |
+| Dm   | F    | C    | G    |
 
 [Outro]
-| Am    | G     | Am    | G     |
+| Am   | G    | Am   | G    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -66,12 +66,13 @@ Dm      xx0231
 - **Compás:** 4/4 · **Tempo aproximado:** 116 BPM
 
 ```text
-e|------------------0-----------|   (Patrón base sobre Am)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------2-----------------------|
-A|--0---------------------------|
-E|------------------------------|
+# Patrón base sobre Am
+e|------------0---------|
+B|---------1-----1------|
+G|------2-----------2---|
+D|----2-----------------|
+A|--0-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

@@ -31,22 +31,22 @@ Balada íntima de Querido... con acordes Bb, F, C y Dm. No requiere capo en afin
 
 ```text
 [Intro]
-| F     | C     | Dm    | Bb    |  (x2)
+| F    | C    | Dm   | Bb   |  (x2)
 
 [Verso]
-| F     | Bb    | F     | C     |  (x2)
+| F    | Bb   | F    | C    |  (x2)
 
 [Pre-coro]
-| Dm    | Bb    | C     | C     |
+| Dm   | Bb   | C    | C    |
 
 [Coro]
-| Bb    | F     | C     | Dm    |  (x2)
+| Bb   | F    | C    | Dm   |  (x2)
 
 [Puente]
-| Bb    | C     | Dm    | C     |
+| Bb   | C    | Dm   | C    |
 
 [Outro]
-| F     | C     | Dm    | Bb    |
+| F    | C    | Dm   | Bb   |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -64,12 +64,13 @@ Bb      x13331
 - **Compás:** 4/4 · **Tempo aproximado:** 100 BPM
 
 ```text
-e|------------------1-----------|   (Patrón base sobre F)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------3-----------------------|
-A|------------------------------|
-E|--1---------------------------|
+# Patrón base sobre F
+e|------------1---------|
+B|---------1-----1------|
+G|------2-----------2---|
+D|----3-----------------|
+A|----------------------|
+E|--1-------------------|
 ```
 
 ## Cómo mejorar esta ficha

@@ -31,22 +31,22 @@ Tema inédito de Carmesí Deluxe en D#m (se toca cómodo en Dm con capo 1). Colo
 
 ```text
 [Intro]
-| D#m   | B     | F#    | C#    |  (x2)
+| D#m  | B    | F#   | C#   |  (x2)
 
 [Verso]
-| D#m   | C#    | B     | C#    |  (x2)
+| D#m  | C#   | B    | C#   |  (x2)
 
 [Pre-coro]
-| B     | C#    | D#m   | F#    |
+| B    | C#   | D#m  | F#   |
 
 [Coro]
-| F#    | C#    | D#m   | B     |  (x2)
+| F#   | C#   | D#m  | B    |  (x2)
 
 [Puente]
-| G#m   | B     | F#    | C#    |
+| G#m  | B    | F#   | C#   |
 
 [Outro]
-| D#m   | B     | F#    | C#    |
+| D#m  | B    | F#   | C#   |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ G#m     466444
 - **Compás:** 4/4 · **Tempo aproximado:** 144 BPM
 
 ```text
-e|------------------6-----------|   (Patrón base sobre D#m)
-B|--------------7-------7-------|   Ajusta la nota grave según cada acorde
-G|----------8---------------8---|   de la progresión.
-D|------8-----------------------|
-A|--6---------------------------|
-E|------------------------------|
+# Patrón base sobre D#m
+e|------------6---------|
+B|---------7-----7------|
+G|------8-----------8---|
+D|----8-----------------|
+A|--6-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

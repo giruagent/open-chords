@@ -31,22 +31,22 @@ Rock alternativo nostálgico con progresión en C# (posiciones cómodas en C con
 
 ```text
 [Intro]
-| C#    | G#    | A#m   | F#    |  (x2)
+| C#   | G#   | A#m  | F#   |  (x2)
 
 [Verso]
-| C#    | A#m   | F#    | G#    |  (x2)
+| C#   | A#m  | F#   | G#   |  (x2)
 
 [Pre-coro]
-| D#m   | F#    | G#    | G#    |
+| D#m  | F#   | G#   | G#   |
 
 [Coro]
-| C#    | G#    | A#m   | F#    |  (x2)
+| C#   | G#   | A#m  | F#   |  (x2)
 
 [Puente]
-| A#m   | F#    | C#    | G#    |
+| A#m  | F#   | C#   | G#   |
 
 [Outro]
-| C#    | G#    | A#m   | F#    |
+| C#   | G#   | A#m  | F#   |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ D#m     x68876
 - **Compás:** 4/4 · **Tempo aproximado:** 130 BPM
 
 ```text
-e|------------------4-----------|   (Patrón base sobre C#)
-B|--------------6-------6-------|   Ajusta la nota grave según cada acorde
-G|----------6---------------6---|   de la progresión.
-D|------6-----------------------|
-A|--4---------------------------|
-E|------------------------------|
+# Patrón base sobre C#
+e|------------4---------|
+B|---------6-----6------|
+G|------6-----------6---|
+D|----6-----------------|
+A|--4-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

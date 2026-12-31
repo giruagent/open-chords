@@ -31,22 +31,22 @@ Apertura atmosférica de Noche con guitarras limpias en F mayor. No requiere cap
 
 ```text
 [Intro]
-| F     | C     | Dm    | Bb    |  (x2)
+| F    | C    | Dm   | Bb   |  (x2)
 
 [Verso]
-| F     | Dm    | Bb    | C     |  (x2)
+| F    | Dm   | Bb   | C    |  (x2)
 
 [Pre-coro]
-| Gm    | Bb    | C     | C     |
+| Gm   | Bb   | C    | C    |
 
 [Coro]
-| F     | C     | Dm    | Bb    |  (x2)
+| F    | C    | Dm   | Bb   |  (x2)
 
 [Puente]
-| Dm    | Bb    | F     | C     |
+| Dm   | Bb   | F    | C    |
 
 [Outro]
-| F     | C     | Dm    | Bb    |
+| F    | C    | Dm   | Bb   |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Gm      355333
 - **Compás:** 4/4 · **Tempo aproximado:** 103 BPM
 
 ```text
-e|------------------1-----------|   (Patrón base sobre F)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------3-----------------------|
-A|------------------------------|
-E|--1---------------------------|
+# Patrón base sobre F
+e|------------1---------|
+B|---------1-----1------|
+G|------2-----------2---|
+D|----3-----------------|
+A|----------------------|
+E|--1-------------------|
 ```
 
 ## Cómo mejorar esta ficha

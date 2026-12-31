@@ -31,22 +31,22 @@ Corte melódico de Noche en F#m (fácil de adaptar con capo 2 en posición de Em
 
 ```text
 [Intro]
-| F#m   | D     | A     | E     |  (x2)
+| F#m  | D    | A    | E    |  (x2)
 
 [Verso]
-| F#m   | D     | Bm    | E     |  (x2)
+| F#m  | D    | Bm   | E    |  (x2)
 
 [Pre-coro]
-| D     | E     | F#m   | E     |
+| D    | E    | F#m  | E    |
 
 [Coro]
-| A     | E     | F#m   | D     |  (x2)
+| A    | E    | F#m  | D    |  (x2)
 
 [Puente]
-| Bm    | D     | A     | E     |
+| Bm   | D    | A    | E    |
 
 [Outro]
-| F#m   | D     | A     | E     |
+| F#m  | D    | A    | E    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Bm      x24432
 - **Compás:** 4/4 · **Tempo aproximado:** 112 BPM
 
 ```text
-e|------------------2-----------|   (Patrón base sobre F#m)
-B|--------------2-------2-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------4-----------------------|
-A|------------------------------|
-E|--2---------------------------|
+# Patrón base sobre F#m
+e|------------2---------|
+B|---------2-----2------|
+G|------2-----------2---|
+D|----4-----------------|
+A|----------------------|
+E|--2-------------------|
 ```
 
 ## Cómo mejorar esta ficha

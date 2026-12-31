@@ -31,22 +31,22 @@ Balada pop con tintes soul/jazz; se facilita en guitarra con capo en traste 1 o 
 
 ```text
 [Intro]
-| F#    | Bbm   | B     | C#    |  (x2)
+| F#   | Bbm  | B    | C#   |  (x2)
 
 [Verso]
-| F#    | D#m   | B     | C#    |  (x2)
+| F#   | D#m  | B    | C#   |  (x2)
 
 [Pre-coro]
-| G#m   | Bbm   | B     | C#    |
+| G#m  | Bbm  | B    | C#   |
 
 [Coro]
-| F#    | C#    | D#m   | B     |  (x2)
+| F#   | C#   | D#m  | B    |  (x2)
 
 [Puente]
-| D#m   | B     | F#    | C#    |
+| D#m  | B    | F#   | C#   |
 
 [Outro]
-| F#    | Bbm   | B     | C#    |
+| F#   | Bbm  | B    | C#   |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -66,12 +66,13 @@ G#m     466444
 - **Compás:** 4/4 · **Tempo aproximado:** 96 BPM
 
 ```text
-e|------------------2-----------|   (Patrón base sobre F#)
-B|--------------2-------2-------|   Ajusta la nota grave según cada acorde
-G|----------3---------------3---|   de la progresión.
-D|------4-----------------------|
-A|------------------------------|
-E|--2---------------------------|
+# Patrón base sobre F#
+e|------------2---------|
+B|---------2-----2------|
+G|------3-----------3---|
+D|----4-----------------|
+A|----------------------|
+E|--2-------------------|
 ```
 
 ## Cómo mejorar esta ficha

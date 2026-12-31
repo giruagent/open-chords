@@ -31,22 +31,22 @@ Tema rítmico y directo en C mayor sin capo. No requiere capo en afinación est�
 
 ```text
 [Intro]
-| C     | G     | Am    | F     |  (x2)
+| C    | G    | Am   | F    |  (x2)
 
 [Verso]
-| C     | Am    | F     | G     |  (x2)
+| C    | Am   | F    | G    |  (x2)
 
 [Pre-coro]
-| Dm    | F     | G     | G     |
+| Dm   | F    | G    | G    |
 
 [Coro]
-| C     | G     | Am    | F     |  (x2)
+| C    | G    | Am   | F    |  (x2)
 
 [Puente]
-| Am    | F     | C     | G     |
+| Am   | F    | C    | G    |
 
 [Outro]
-| C     | G     | Am    | F     |
+| C    | G    | Am   | F    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Dm      xx0231
 - **Compás:** 4/4 · **Tempo aproximado:** 128 BPM
 
 ```text
-e|------------------0-----------|   (Patrón base sobre C)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------0---------------0---|   de la progresión.
-D|------2-----------------------|
-A|--3---------------------------|
-E|------------------------------|
+# Patrón base sobre C
+e|------------0---------|
+B|---------1-----1------|
+G|------0-----------0---|
+D|----2-----------------|
+A|--3-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

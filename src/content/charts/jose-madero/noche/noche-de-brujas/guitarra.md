@@ -31,22 +31,22 @@ Primer sencillo de Noche; riffs y progresión en F#m / A mayor (cómoda en Em co
 
 ```text
 [Intro]
-| F#m   | D     | A     | E     |  (x2)
+| F#m  | D    | A    | E    |  (x2)
 
 [Verso]
-| F#m   | E     | D     | E     |  (x2)
+| F#m  | E    | D    | E    |  (x2)
 
 [Pre-coro]
-| Bm    | D     | E     | E     |
+| Bm   | D    | E    | E    |
 
 [Coro]
-| A     | E     | F#m   | D     |  (x2)
+| A    | E    | F#m  | D    |  (x2)
 
 [Puente]
-| D     | E     | F#m   | E     |
+| D    | E    | F#m  | E    |
 
 [Outro]
-| F#m   | D     | A     | E     |
+| F#m  | D    | A    | E    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Bm      x24432
 - **Compás:** 4/4 · **Tempo aproximado:** 127 BPM
 
 ```text
-e|------------------2-----------|   (Patrón base sobre F#m)
-B|--------------2-------2-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------4-----------------------|
-A|------------------------------|
-E|--2---------------------------|
+# Patrón base sobre F#m
+e|------------2---------|
+B|---------2-----2------|
+G|------2-----------2---|
+D|----4-----------------|
+A|----------------------|
+E|--2-------------------|
 ```
 
 ## Cómo mejorar esta ficha

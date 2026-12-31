@@ -31,22 +31,22 @@ Sencillo de Sarajevo en C#m a 128 BPM (cómodo con capo 4 en Am). Coloca el **ca
 
 ```text
 [Intro]
-| C#m   | A     | E     | B     |  (x2)
+| C#m  | A    | E    | B    |  (x2)
 
 [Verso]
-| C#m   | B     | A     | E     |  (x2)
+| C#m  | B    | A    | E    |  (x2)
 
 [Pre-coro]
-| F#m   | A     | B     | B     |
+| F#m  | A    | B    | B    |
 
 [Coro]
-| E     | B     | C#m   | A     |  (x2)
+| E    | B    | C#m  | A    |  (x2)
 
 [Puente]
-| A     | B     | C#m   | B     |
+| A    | B    | C#m  | B    |
 
 [Outro]
-| C#m   | A     | E     | B     |
+| C#m  | A    | E    | B    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ F#m     244222
 - **Compás:** 4/4 · **Tempo aproximado:** 128 BPM
 
 ```text
-e|------------------4-----------|   (Patrón base sobre C#m)
-B|--------------5-------5-------|   Ajusta la nota grave según cada acorde
-G|----------6---------------6---|   de la progresión.
-D|------6-----------------------|
-A|--4---------------------------|
-E|------------------------------|
+# Patrón base sobre C#m
+e|------------4---------|
+B|---------5-----5------|
+G|------6-----------6---|
+D|----6-----------------|
+A|--4-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

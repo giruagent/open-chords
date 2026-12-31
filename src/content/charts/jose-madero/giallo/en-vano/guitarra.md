@@ -31,22 +31,22 @@ Noveno corte de Giallo. No requiere capo en afinación estándar; usa los contro
 
 ```text
 [Intro]
-| Am    | G     | F     | C     |  (x2)
+| Am   | G    | F    | C    |  (x2)
 
 [Verso]
-| Am    | F     | C     | G     |  (x2)
+| Am   | F    | C    | G    |  (x2)
 
 [Pre-coro]
-| F     | G     | Am    | C     |
+| F    | G    | Am   | C    |
 
 [Coro]
-| Am    | G     | F     | C     |  (x2)
+| Am   | G    | F    | C    |  (x2)
 
 [Puente]
-| Dm    | Am    | F     | G     |
+| Dm   | Am   | F    | G    |
 
 [Outro]
-| Am    | G     | F     | C     |
+| Am   | G    | F    | C    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Dm      xx0231
 - **Compás:** 4/4 · **Tempo aproximado:** 114 BPM
 
 ```text
-e|------------------0-----------|   (Patrón base sobre Am)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------2-----------------------|
-A|--0---------------------------|
-E|------------------------------|
+# Patrón base sobre Am
+e|------------0---------|
+B|---------1-----1------|
+G|------2-----------2---|
+D|----2-----------------|
+A|--0-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

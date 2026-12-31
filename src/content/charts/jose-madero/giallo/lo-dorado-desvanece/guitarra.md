@@ -31,22 +31,22 @@ Cierre del álbum Giallo con final expansivo. No requiere capo en afinación est
 
 ```text
 [Intro]
-| F     | C     | Dm    | Bb    |  (x2)
+| F    | C    | Dm   | Bb   |  (x2)
 
 [Verso]
-| Dm    | Bb    | F     | C     |  (x2)
+| Dm   | Bb   | F    | C    |  (x2)
 
 [Pre-coro]
-| Bb    | C     | F     | Dm    |
+| Bb   | C    | F    | Dm   |
 
 [Coro]
-| F     | C     | Dm    | Bb    |  (x2)
+| F    | C    | Dm   | Bb   |  (x2)
 
 [Puente]
-| Gm    | Bb    | F     | C     |
+| Gm   | Bb   | F    | C    |
 
 [Outro]
-| F     | C     | Dm    | Bb    |
+| F    | C    | Dm   | Bb   |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Gm      355333
 - **Compás:** 4/4 · **Tempo aproximado:** 96 BPM
 
 ```text
-e|------------------1-----------|   (Patrón base sobre F)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------3-----------------------|
-A|------------------------------|
-E|--1---------------------------|
+# Patrón base sobre F
+e|------------1---------|
+B|---------1-----1------|
+G|------2-----------2---|
+D|----3-----------------|
+A|----------------------|
+E|--1-------------------|
 ```
 
 ## Cómo mejorar esta ficha

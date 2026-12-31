@@ -31,22 +31,22 @@ Balada emotiva de Querido... en Bm con Bm, G, D y A. No requiere capo en afinaci
 
 ```text
 [Intro]
-| Bm    | G     | D     | A     |  (x2)
+| Bm   | G    | D    | A    |  (x2)
 
 [Verso]
-| Bm    | G     | A     | D     |  (x2)
+| Bm   | G    | A    | D    |  (x2)
 
 [Pre-coro]
-| Em    | G     | A     | A     |
+| Em   | G    | A    | A    |
 
 [Coro]
-| Bm    | G     | D     | A     |  (x2)
+| Bm   | G    | D    | A    |  (x2)
 
 [Puente]
-| G     | A     | Bm    | A     |
+| G    | A    | Bm   | A    |
 
 [Outro]
-| Bm    | G     | D     | A     |
+| Bm   | G    | D    | A    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Em      022000
 - **Compás:** 4/4 · **Tempo aproximado:** 106 BPM
 
 ```text
-e|------------------2-----------|   (Patrón base sobre Bm)
-B|--------------3-------3-------|   Ajusta la nota grave según cada acorde
-G|----------4---------------4---|   de la progresión.
-D|------4-----------------------|
-A|--2---------------------------|
-E|------------------------------|
+# Patrón base sobre Bm
+e|------------2---------|
+B|---------3-----3------|
+G|------4-----------4---|
+D|----4-----------------|
+A|--2-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

@@ -31,22 +31,22 @@ Cuarto sencillo de Giallo; balada intensa en C mayor con Am, Dm, Dm7, Em, F y G.
 
 ```text
 [Intro]
-| C     | Em    | Am    | F     |  (x2)
+| C    | Em   | Am   | F    |  (x2)
 
 [Verso]
-| C     | G     | Am    | F     |  (x2)
+| C    | G    | Am   | F    |  (x2)
 
 [Pre-coro]
-| Dm    | Dm7   | F     | G     |
+| Dm   | Dm7  | F    | G    |
 
 [Coro]
-| C     | G     | Am    | F     |  (x2)
+| C    | G    | Am   | F    |  (x2)
 
 [Puente]
-| Dm    | Am    | F     | G     |
+| Dm   | Am   | F    | G    |
 
 [Outro]
-| C     | Em    | Am    | F     |
+| C    | Em   | Am   | F    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -67,12 +67,13 @@ Dm7     xx0211
 - **Compás:** 4/4 · **Tempo aproximado:** 108 BPM
 
 ```text
-e|------------------0-----------|   (Patrón base sobre C)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------0---------------0---|   de la progresión.
-D|------2-----------------------|
-A|--3---------------------------|
-E|------------------------------|
+# Patrón base sobre C
+e|------------0---------|
+B|---------1-----1------|
+G|------0-----------0---|
+D|----2-----------------|
+A|--3-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

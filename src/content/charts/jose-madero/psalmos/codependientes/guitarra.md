@@ -32,22 +32,22 @@ Primer sencillo oficial de Psalmos junto a Cami; acústica en E (posiciones en C
 
 ```text
 [Intro]
-| Am    | G     | C     | F     |  (x2)
+| Am   | G    | C    | F    |  (x2)
 
 [Verso]
-| C     | G     | Am    | F     |  (x2)
+| C    | G    | Am   | F    |  (x2)
 
 [Pre-coro]
-| Dm    | F     | G     | G     |
+| Dm   | F    | G    | G    |
 
 [Coro]
-| C     | G     | Am    | F     |  (x2)
+| C    | G    | Am   | F    |  (x2)
 
 [Puente]
-| Am    | G     | F     | G     |
+| Am   | G    | F    | G    |
 
 [Outro]
-| Am    | G     | C     | F     |
+| Am   | G    | C    | F    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -66,12 +66,13 @@ Dm      xx0231
 - **Compás:** 4/4 · **Tempo aproximado:** 106 BPM
 
 ```text
-e|------------------0-----------|   (Patrón base sobre Am)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------2-----------------------|
-A|--0---------------------------|
-E|------------------------------|
+# Patrón base sobre Am
+e|------------0---------|
+B|---------1-----1------|
+G|------2-----------2---|
+D|----2-----------------|
+A|--0-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

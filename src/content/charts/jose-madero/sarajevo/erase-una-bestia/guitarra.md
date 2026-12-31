@@ -31,22 +31,22 @@ Corte intenso de Sarajevo con guitarras potentes. No requiere capo en afinación
 
 ```text
 [Intro]
-| Bm    | G     | D     | A     |  (x2)
+| Bm   | G    | D    | A    |  (x2)
 
 [Verso]
-| Bm    | A     | G     | A     |  (x2)
+| Bm   | A    | G    | A    |  (x2)
 
 [Pre-coro]
-| G     | A     | Bm    | D     |
+| G    | A    | Bm   | D    |
 
 [Coro]
-| Bm    | G     | D     | A     |  (x2)
+| Bm   | G    | D    | A    |  (x2)
 
 [Puente]
-| Em    | Bm    | G     | A     |
+| Em   | Bm   | G    | A    |
 
 [Outro]
-| Bm    | G     | D     | A     |
+| Bm   | G    | D    | A    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Em      022000
 - **Compás:** 4/4 · **Tempo aproximado:** 126 BPM
 
 ```text
-e|------------------2-----------|   (Patrón base sobre Bm)
-B|--------------3-------3-------|   Ajusta la nota grave según cada acorde
-G|----------4---------------4---|   de la progresión.
-D|------4-----------------------|
-A|--2---------------------------|
-E|------------------------------|
+# Patrón base sobre Bm
+e|------------2---------|
+B|---------3-----3------|
+G|------4-----------4---|
+D|----4-----------------|
+A|--2-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

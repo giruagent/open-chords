@@ -31,22 +31,22 @@ Tercer sencillo de Noche; balada acústica melancólica (capo 1 en posición de 
 
 ```text
 [Intro]
-| C     | Em    | Am    | F     |  (x2)
+| C    | Em   | Am   | F    |  (x2)
 
 [Verso]
-| C     | G     | Am    | F     |  (x2)
+| C    | G    | Am   | F    |  (x2)
 
 [Pre-coro]
-| Dm    | F     | G     | G     |
+| Dm   | F    | G    | G    |
 
 [Coro]
-| C     | G     | Am    | F     |  (x2)
+| C    | G    | Am   | F    |  (x2)
 
 [Puente]
-| Am    | Em    | F     | G     |
+| Am   | Em   | F    | G    |
 
 [Outro]
-| C     | Em    | Am    | F     |
+| C    | Em   | Am   | F    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -66,12 +66,13 @@ Dm      xx0231
 - **Compás:** 4/4 · **Tempo aproximado:** 94 BPM
 
 ```text
-e|------------------0-----------|   (Patrón base sobre C)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------0---------------0---|   de la progresión.
-D|------2-----------------------|
-A|--3---------------------------|
-E|------------------------------|
+# Patrón base sobre C
+e|------------0---------|
+B|---------1-----1------|
+G|------0-----------0---|
+D|----2-----------------|
+A|--3-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

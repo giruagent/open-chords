@@ -31,22 +31,22 @@ Segundo tema de Querido... en Am estándar con acordes Am, G, F y C. No requiere
 
 ```text
 [Intro]
-| Am    | G     | F     | G     |  (x2)
+| Am   | G    | F    | G    |  (x2)
 
 [Verso]
-| Am    | G     | F     | C     |  (x2)
+| Am   | G    | F    | C    |  (x2)
 
 [Pre-coro]
-| Dm    | F     | G     | E7    |
+| Dm   | F    | G    | E7   |
 
 [Coro]
-| Am    | F     | C     | G     |  (x2)
+| Am   | F    | C    | G    |  (x2)
 
 [Puente]
-| F     | G     | Am    | G     |
+| F    | G    | Am   | G    |
 
 [Outro]
-| Am    | G     | F     | G     |
+| Am   | G    | F    | G    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -66,12 +66,13 @@ E7      020100
 - **Compás:** 4/4 · **Tempo aproximado:** 118 BPM
 
 ```text
-e|------------------0-----------|   (Patrón base sobre Am)
-B|--------------1-------1-------|   Ajusta la nota grave según cada acorde
-G|----------2---------------2---|   de la progresión.
-D|------2-----------------------|
-A|--0---------------------------|
-E|------------------------------|
+# Patrón base sobre Am
+e|------------0---------|
+B|---------1-----1------|
+G|------2-----------2---|
+D|----2-----------------|
+A|--0-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

@@ -31,22 +31,22 @@ Segundo corte de Psalmos con guitarras con drive. No requiere capo en afinación
 
 ```text
 [Intro]
-| Em    | C     | G     | D     |  (x2)
+| Em   | C    | G    | D    |  (x2)
 
 [Verso]
-| Em    | D     | C     | G     |  (x2)
+| Em   | D    | C    | G    |  (x2)
 
 [Pre-coro]
-| C     | D     | Em    | G     |
+| C    | D    | Em   | G    |
 
 [Coro]
-| Em    | C     | G     | D     |  (x2)
+| Em   | C    | G    | D    |  (x2)
 
 [Puente]
-| Am    | Em    | C     | D     |
+| Am   | Em   | C    | D    |
 
 [Outro]
-| Em    | C     | G     | D     |
+| Em   | C    | G    | D    |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Am      x02210
 - **Compás:** 4/4 · **Tempo aproximado:** 132 BPM
 
 ```text
-e|------------------0-----------|   (Patrón base sobre Em)
-B|--------------0-------0-------|   Ajusta la nota grave según cada acorde
-G|----------0---------------0---|   de la progresión.
-D|------2-----------------------|
-A|------------------------------|
-E|--0---------------------------|
+# Patrón base sobre Em
+e|------------0---------|
+B|---------0-----0------|
+G|------0-----------0---|
+D|----2-----------------|
+A|----------------------|
+E|--0-------------------|
 ```
 
 ## Cómo mejorar esta ficha

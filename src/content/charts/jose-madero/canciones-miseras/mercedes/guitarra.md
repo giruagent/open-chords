@@ -31,22 +31,22 @@ Balada acústica en Bb mayor a 116 BPM (también popular en versión con capo pa
 
 ```text
 [Intro]
-| Bb    | F     | Gm    | Eb    |  (x2)
+| Bb   | F    | Gm   | Eb   |  (x2)
 
 [Verso]
-| Bb    | Gm    | Eb    | F     |  (x2)
+| Bb   | Gm   | Eb   | F    |  (x2)
 
 [Pre-coro]
-| Cm    | Eb    | F     | F     |
+| Cm   | Eb   | F    | F    |
 
 [Coro]
-| Bb    | F     | Gm    | Eb    |  (x2)
+| Bb   | F    | Gm   | Eb   |  (x2)
 
 [Puente]
-| Gm    | Eb    | Bb    | F     |
+| Gm   | Eb   | Bb   | F    |
 
 [Outro]
-| Bb    | F     | Gm    | Eb    |
+| Bb   | F    | Gm   | Eb   |
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
@@ -65,12 +65,13 @@ Cm      x35543
 - **Compás:** 4/4 · **Tempo aproximado:** 116 BPM
 
 ```text
-e|------------------1-----------|   (Patrón base sobre Bb)
-B|--------------3-------3-------|   Ajusta la nota grave según cada acorde
-G|----------3---------------3---|   de la progresión.
-D|------3-----------------------|
-A|--1---------------------------|
-E|------------------------------|
+# Patrón base sobre Bb
+e|------------1---------|
+B|---------3-----3------|
+G|------3-----------3---|
+D|----3-----------------|
+A|--1-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha
