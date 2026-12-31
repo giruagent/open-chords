@@ -142,7 +142,7 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
     </div>
 
     <div class="detail-layout">
-      <article class="prose">
+      <article class="prose" data-instrument={chart.data.instrument}>
         {chart.data.status === 'borrador' && (
           <div class="status-banner" role="note">
             <strong>Ficha colaborativa en borrador:</strong> esta progresión inicial está abierta a
@@ -163,6 +163,43 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
           <span class="chord-summary-label">Acordes usados:</span>
           <div id="chord-pill-strip" class="chord-pill-strip" hidden></div>
         </div>
+
+        <section
+          id="chord-diagrams-section"
+          class="chord-diagrams"
+          aria-labelledby="chord-diagrams-title"
+          hidden
+        >
+          <div class="chord-diagrams-head">
+            <div class="chord-diagrams-heading">
+              <h2 id="chord-diagrams-title">Diagramas de acordes</h2>
+              <span class="chord-diagrams-sub" id="chord-diagrams-sub">
+                Guitarra · E A D G B e
+              </span>
+            </div>
+            <div class="chord-diagrams-controls">
+              <button
+                type="button"
+                id="chord-lefty-toggle"
+                class="tool-btn tool-btn-subtle chord-ctrl-btn"
+                aria-pressed="false"
+                title="Invertir diagramas para guitarristas zurdos"
+              >
+                Zurdo
+              </button>
+              <button
+                type="button"
+                id="chord-diagrams-toggle"
+                class="tool-btn tool-btn-subtle chord-ctrl-btn"
+                aria-expanded="true"
+                aria-controls="chord-diagrams-grid"
+              >
+                Ocultar
+              </button>
+            </div>
+          </div>
+          <div id="chord-diagrams-grid" class="chord-diagrams-grid"></div>
+        </section>
 
         <Content />
       </article>

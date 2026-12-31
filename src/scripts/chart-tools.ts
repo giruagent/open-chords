@@ -1,4 +1,9 @@
-export {};
+import {
+  createChordDiagramSvg,
+  getGuitarVoicings,
+  parseFretString,
+  type ChordVoicing,
+} from '../lib/chords';
 
 const SHARP_SCALE = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const FLAT_SCALE = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
@@ -137,8 +142,30 @@ function extractUniqueChords(text: string): string[] {
   return [...seen];
 }
 
+function extractCustomVoicings(blocks: string[]): Map<string, ChordVoicing> {
+  const custom = new Map<string, ChordVoicing>();
+  for (const block of blocks) {
+    for (const line of block.split('\n')) {
+      const match = line.trim().match(/^([A-G](?:#|b)?[a-zA-Z0-9#/+]*)\s+([xX0-9]{6})$/);
+      if (!match) continue;
+      const [, chord, spec] = match;
+      if (!CHORD_TOKEN_REGEX.test(chord)) continue;
+      const parsed = parseFretString(spec);
+      if (parsed && !custom.has(chord)) {
+        custom.set(chord, parsed);
+      }
+    }
+  }
+  return custom;
+}
+
 const prose = document.querySelector<HTMLElement>('.prose');
 const chordStrip = document.querySelector<HTMLElement>('#chord-pill-strip');
+const diagramsSection = document.querySelector<HTMLElement>('#chord-diagrams-section');
+const diagramsGrid = document.querySelector<HTMLElement>('#chord-diagrams-grid');
+const diagramsSub = document.querySelector<HTMLElement>('#chord-diagrams-sub');
+const diagramsToggleBtn = document.querySelector<HTMLButtonElement>('#chord-diagrams-toggle');
+const leftyToggleBtn = document.querySelector<HTMLButtonElement>('#chord-lefty-toggle');
 const transposeDownBtn = document.querySelector<HTMLButtonElement>('#transpose-down');
 const transposeUpBtn = document.querySelector<HTMLButtonElement>('#transpose-up');
 const transposeResetBtn = document.querySelector<HTMLButtonElement>('#transpose-reset');
@@ -163,6 +190,8 @@ const wakeBadge = document.querySelector<HTMLElement>('#wake-lock-badge');
 if (prose) {
   const codeBlocks = [...prose.querySelectorAll<HTMLElement>('pre > code')];
   const originals = codeBlocks.map((block) => block.textContent ?? '');
+  const customVoicings = extractCustomVoicings(originals);
+  const instrument = prose.dataset.instrument ?? 'guitarra';
   const baseKey = keyReadout?.dataset.originalKey ?? '';
   const preferFlats = /b/.test(baseKey);
 
@@ -176,19 +205,152 @@ if (prose) {
   }
 
   let semitones = 0;
+  let diagramsCollapsed = false;
+  let leftHanded = false;
+  try {
+    leftHanded = localStorage.getItem('open-chords-lefty') === '1';
+  } catch {
+    leftHanded = false;
+  }
+  const voicingIndexByChord = new Map<string, number>();
 
-  function renderChordStrip() {
-    if (!chordStrip || codeBlocks.length === 0) return;
-    const transposedFirst = transposeBlockText(originals[0] ?? '', semitones, preferFlats);
-    const chords = extractUniqueChords(transposedFirst);
-    chordStrip.replaceChildren();
-    for (const chord of chords) {
-      const span = document.createElement('span');
-      span.className = 'chord-pill';
-      span.textContent = chord;
-      chordStrip.appendChild(span);
+  function getVoicingsForChord(chord: string): ChordVoicing[] {
+    if (instrument !== 'guitarra') return [];
+    const standard = getGuitarVoicings(chord);
+    if (semitones !== 0) return standard;
+
+    const custom = customVoicings.get(chord);
+    if (!custom) return standard;
+
+    const customKey = custom.frets.join(',');
+    const alreadyExists = standard.some((v) => v.frets.join(',') === customKey);
+    if (alreadyExists) return standard;
+    return [custom, ...standard];
+  }
+
+  function updateLeftyUi() {
+    if (leftyToggleBtn) {
+      leftyToggleBtn.setAttribute('aria-pressed', String(leftHanded));
+      leftyToggleBtn.classList.toggle('is-active', leftHanded);
     }
-    chordStrip.hidden = chords.length === 0;
+    if (diagramsSub) {
+      diagramsSub.textContent = leftHanded
+        ? 'Guitarra (Zurdo) · e B G D A E'
+        : 'Guitarra · E A D G B e';
+    }
+  }
+
+  function highlightChordCard(chord: string) {
+    if (!diagramsGrid || !diagramsSection) return;
+    if (diagramsCollapsed) {
+      diagramsCollapsed = false;
+      diagramsGrid.hidden = false;
+      if (diagramsToggleBtn) {
+        diagramsToggleBtn.setAttribute('aria-expanded', 'true');
+        diagramsToggleBtn.textContent = 'Ocultar';
+      }
+    }
+    const cards = [...diagramsGrid.querySelectorAll<HTMLElement>('.chord-card')];
+    for (const card of cards) {
+      card.classList.remove('is-highlighted');
+    }
+    const target = cards.find((card) => card.dataset.chord === chord);
+    if (target) {
+      target.classList.add('is-highlighted');
+      target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      window.setTimeout(() => target.classList.remove('is-highlighted'), 1600);
+    }
+  }
+
+  function renderChordCardContent(card: HTMLElement, chord: string, voicings: ChordVoicing[]) {
+    const idx = (voicingIndexByChord.get(chord) ?? 0) % voicings.length;
+    const voicing = voicings[idx];
+    card.replaceChildren();
+
+    const head = document.createElement('div');
+    head.className = 'chord-card-head';
+
+    const name = document.createElement('strong');
+    name.className = 'chord-card-name';
+    name.textContent = chord;
+    head.appendChild(name);
+
+    if (voicing.label) {
+      const badge = document.createElement('span');
+      badge.className = 'chord-card-label';
+      badge.textContent = voicing.label;
+      head.appendChild(badge);
+    }
+    card.appendChild(head);
+
+    card.appendChild(createChordDiagramSvg(chord, voicing, { leftHanded }));
+
+    if (voicings.length > 1) {
+      const cycleBtn = document.createElement('button');
+      cycleBtn.type = 'button';
+      cycleBtn.className = 'chord-variant-btn';
+      cycleBtn.textContent = `Posición ${idx + 1}/${voicings.length} ↻`;
+      cycleBtn.setAttribute(
+        'aria-label',
+        `Cambiar digitación de ${chord} (actualmente ${idx + 1} de ${voicings.length})`,
+      );
+      cycleBtn.addEventListener('click', () => {
+        voicingIndexByChord.set(chord, (idx + 1) % voicings.length);
+        renderChordCardContent(card, chord, voicings);
+      });
+      card.appendChild(cycleBtn);
+    }
+  }
+
+  function collectActiveChords(): string[] {
+    const merged = new Set<string>();
+    for (const orig of originals) {
+      const transposed = transposeBlockText(orig, semitones, preferFlats);
+      for (const c of extractUniqueChords(transposed)) {
+        merged.add(c);
+      }
+    }
+    return [...merged];
+  }
+
+  function renderChordStripAndDiagrams() {
+    if (codeBlocks.length === 0) return;
+    const chords = collectActiveChords();
+
+    if (chordStrip) {
+      chordStrip.replaceChildren();
+      for (const chord of chords) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chord-pill';
+        btn.dataset.chord = chord;
+        btn.textContent = chord;
+        btn.setAttribute('aria-label', `Ver diagrama del acorde ${chord}`);
+        btn.addEventListener('click', () => highlightChordCard(chord));
+        chordStrip.appendChild(btn);
+      }
+      chordStrip.hidden = chords.length === 0;
+    }
+
+    if (diagramsSection && diagramsGrid) {
+      diagramsGrid.replaceChildren();
+      let renderedCount = 0;
+
+      for (const chord of chords) {
+        const voicings = getVoicingsForChord(chord);
+        if (voicings.length === 0) continue;
+
+        const card = document.createElement('div');
+        card.className = 'chord-card';
+        card.dataset.chord = chord;
+        renderChordCardContent(card, chord, voicings);
+        diagramsGrid.appendChild(card);
+        renderedCount += 1;
+      }
+
+      diagramsSection.hidden = renderedCount === 0;
+      diagramsGrid.hidden = diagramsCollapsed;
+    }
   }
 
   function renderTransposition() {
@@ -208,10 +370,30 @@ if (prose) {
       keyReadout.textContent = transposedKey;
     }
 
-    renderChordStrip();
+    renderChordStripAndDiagrams();
   }
 
-  renderChordStrip();
+  updateLeftyUi();
+  renderChordStripAndDiagrams();
+
+  leftyToggleBtn?.addEventListener('click', () => {
+    leftHanded = !leftHanded;
+    try {
+      localStorage.setItem('open-chords-lefty', leftHanded ? '1' : '0');
+    } catch {
+      // Ignore storage failures
+    }
+    updateLeftyUi();
+    renderChordStripAndDiagrams();
+  });
+
+  diagramsToggleBtn?.addEventListener('click', () => {
+    if (!diagramsGrid || !diagramsToggleBtn) return;
+    diagramsCollapsed = !diagramsCollapsed;
+    diagramsGrid.hidden = diagramsCollapsed;
+    diagramsToggleBtn.setAttribute('aria-expanded', String(!diagramsCollapsed));
+    diagramsToggleBtn.textContent = diagramsCollapsed ? 'Mostrar' : 'Ocultar';
+  });
 
   transposeDownBtn?.addEventListener('click', () => {
     semitones = semitones <= -6 ? 6 : semitones - 1;
