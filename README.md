@@ -11,11 +11,12 @@ No usa bases de datos, cuentas de usuario, rastreadores ni publicidad: todo el c
 
 ## Características principales
 
-- **Organización clara del catálogo:** páginas dedicadas por **artista** (`/artistas/<artista>/`), por **álbum o lanzamiento** (`/artistas/<artista>/<album>/`), por **instrumento** (`/instrumentos/`) y por **canción** (`/charts/<artista>/<album>/<cancion>/<instrumento>/`).
+- **Organización clara del catálogo:** portada ligera con los **artistas agregados recientemente** (`/`), **buscador dedicado** (`/buscar/`), directorio por **artista** (`/artistas/<artista>/`), por **álbum o lanzamiento** (`/artistas/<artista>/<album>/`), por **instrumento** (`/instrumentos/`) y por **canción** (`/charts/<artista>/<album>/<cancion>/<instrumento>/`).
 - **Arquitectura multi-instrumento:** soporta cualquier instrumento que use acordes o tablaturas (`guitarra`, `bajo`, `ukulele`, `piano`, `mandolina`, `banjo`, `charango`, `cuatro`, `acordeon`, `otro`). Cada canción puede incluir varias versiones en paralelo con selector automático de instrumento.
-- **Buscador rápido en el navegador:** búsqueda instantánea sin distinción de acentos ni signos (`jose` encuentra `José Madero`, `carmesi` encuentra `Carmesí`), filtros combinables (artista, álbum, instrumento, formato, dificultad), ordenamiento y sincronización en la URL (`?q=...&artista=...`).
+- **Buscador rápido en página dedicada (`/buscar/`):** búsqueda instantánea sin distinción de acentos ni signos (`jose` encuentra `José Madero`, `beatles` encuentra `The Beatles`), filtros combinables (artista, álbum, instrumento, formato, dificultad), ordenamiento y sincronización en la URL (`?q=...&artista=...`).
 - **Herramientas para tocar en vivo:**
-  - **Transpositor de acordes** (`−1` / `+1` semitono y restablecer) con resumen dinámico de acordes usados, sin alterar líneas de tablatura.
+  - **Diagramas visuales SVG de acordes** sincronizados en tiempo real con el transpositor, selector de digitaciones alternativas (abierto / fácil / cejilla) y **modo Zurdo**.
+  - **Transpositor de acordes** (`−1` / `+1` semitono y restablecer) con resumen interactivo de acordes usados, sin alterar líneas de tablatura.
   - **Dock flotante de autoscroll** manos libres con velocidad continua (calibrada por BPM), cuenta regresiva de 3 s, pausa inteligente al tocar/desplazar, atajo `Espacio` y bloqueo de pantalla activa (*Screen Wake Lock*).
   - **Barra de progreso de lectura** y botón rápido para subir en páginas largas.
   - **Tema claro / oscuro** automático según el sistema con cambio manual sin parpadeo.
@@ -27,7 +28,10 @@ No usa bases de datos, cuentas de usuario, rastreadores ni publicidad: todo el c
 
 ## Catálogo actual
 
-El catálogo inicial incluye la discografía solista completa de **José Madero** en versión **Guitarra** (114 canciones distribuidas en 11 lanzamientos: *Carmesí*, *Carmesí (Deluxe)*, *Noche*, *Alba*, *Psalmos*, *Giallo*, *Aurora*, *Sarajevo*, *Canciones Míseras*, *Querido...* y sencillos independientes).
+El catálogo cuenta con **330 fichas para Guitarra** distribuidas en **2 artistas** y **26 lanzamientos**:
+
+- **The Beatles** (216 canciones en 15 lanzamientos: *Please Please Me*, *With the Beatles*, *A Hard Day's Night*, *Beatles for Sale*, *Help!*, *Rubber Soul*, *Revolver*, *Sgt. Pepper's Lonely Hearts Club Band*, *Magical Mystery Tour*, *The Beatles (White Album)*, *Yellow Submarine*, *Abbey Road*, *Let It Be*, *Past Masters* y sencillos posteriores *Free as a Bird*, *Real Love* y *Now and Then*).
+- **José Madero** (114 canciones en 11 lanzamientos: *Carmesí*, *Carmesí (Deluxe)*, *Noche*, *Alba*, *Psalmos*, *Giallo*, *Aurora*, *Sarajevo*, *Canciones Míseras*, *Querido...* y sencillos independientes).
 
 Las fichas muestran su estado de revisión (`verificado`, `comunidad` o `borrador`) para que cualquier persona pueda identificar rápidamente dónde aportar correcciones, tablaturas de intros/solos o versiones para otros instrumentos.
 

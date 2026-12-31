@@ -6,7 +6,7 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
-  activeNav?: 'catalogo' | 'artistas' | 'instrumentos' | 'colaborar';
+  activeNav?: 'catalogo' | 'buscar' | 'artistas' | 'instrumentos' | 'colaborar';
   hasScrollDock?: boolean;
 }
 
@@ -123,8 +123,17 @@ const base = import.meta.env.BASE_URL;
               <ul class="nav-list" id="site-nav-list">
                 <li>
                   <a href={base} aria-current={activeNav === 'catalogo' ? 'page' : undefined}>
-                    <span class="nav-link-title">Catálogo</span>
-                    <span class="nav-link-desc">Buscar canciones y acordes</span>
+                    <span class="nav-link-title">Inicio</span>
+                    <span class="nav-link-desc">Artistas recientes y novedades</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`${base}buscar/`}
+                    aria-current={activeNav === 'buscar' ? 'page' : undefined}
+                  >
+                    <span class="nav-link-title">Buscar</span>
+                    <span class="nav-link-desc">Buscador y filtros del catálogo</span>
                   </a>
                 </li>
                 <li>

@@ -885,14 +885,23 @@ h3 {
   letter-spacing: -0.02em;
 }
 
+.section-head-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
 .artist-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 16px;
 }
 
 .artist-card,
 .directory-card {
+  display: flex;
+  flex-direction: column;
   min-inline-size: 0;
   padding: 22px;
   border: 1px solid var(--border);
@@ -911,8 +920,25 @@ h3 {
 }
 
 .artist-card h3 {
-  margin: 4px 0 14px;
+  margin: 4px 0 6px;
   font: 600 1.5rem var(--serif);
+}
+
+.artist-inst-line {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.artist-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-block-start: auto;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--border-soft);
 }
 
 .artist-card h3 a,

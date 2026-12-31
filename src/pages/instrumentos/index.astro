@@ -50,7 +50,7 @@ const base = import.meta.env.BASE_URL;
               </dl>
               <div class="instrument-card-foot">
                 {count > 0 ? (
-                  <a class="text-link" href={`${base}?instrumento=${inst.id}#catalogo`}>
+                  <a class="text-link" href={`${base}buscar/?instrumento=${inst.id}`}>
                     Explorar fichas de {inst.shortName} →
                   </a>
                 ) : (

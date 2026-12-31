@@ -26,6 +26,7 @@ export interface ArtistGroup {
   charts: ChartEntry[];
   instruments: InstrumentId[];
   yearRange: string;
+  latestUpdatedAt: Date;
 }
 
 export const STATUS_LABELS: Record<ChartEntry['data']['status'], string> = {
@@ -35,6 +36,7 @@ export const STATUS_LABELS: Record<ChartEntry['data']['status'], string> = {
 };
 
 const ALBUM_ACCENTS: Record<string, string> = {
+  // José Madero
   carmesi: '#b2293d',
   'carmesi-deluxe': '#942032',
   noche: '#334854',
@@ -46,6 +48,22 @@ const ALBUM_ACCENTS: Record<string, string> = {
   'canciones-miseras': '#54706a',
   querido: '#943550',
   'sencillos-independientes': '#1a6875',
+  // The Beatles
+  'please-please-me': '#c8a415',
+  'with-the-beatles': '#2c353d',
+  'a-hard-days-night': '#1f4f82',
+  'beatles-for-sale': '#9e5a2b',
+  help: '#2c7da0',
+  'rubber-soul': '#c46627',
+  revolver: '#404952',
+  'sgt-peppers-lonely-hearts-club-band': '#d63864',
+  'magical-mystery-tour': '#e09f1f',
+  'the-beatles-white-album': '#8d99a3',
+  'yellow-submarine': '#d9a404',
+  'abbey-road': '#3b7a57',
+  'let-it-be': '#b8293d',
+  'past-masters': '#5c6873',
+  'sencillos-antologia': '#4f5d95',
 };
 
 export function getAlbumAccent(albumSlug: string): string {
@@ -123,6 +141,7 @@ export function groupByArtist(charts: ChartEntry[]): ArtistGroup[] {
     const minYear = Math.min(...years);
     const maxYear = Math.max(...years);
     const yearRange = minYear === maxYear ? `${minYear}` : `${minYear}–${maxYear}`;
+    const latestMs = Math.max(...artistCharts.map((c) => c.data.updatedAt.getTime()));
 
     artists.push({
       artist: artistCharts[0].data.artist,
@@ -131,10 +150,19 @@ export function groupByArtist(charts: ChartEntry[]): ArtistGroup[] {
       charts: artistCharts,
       instruments: [...new Set(artistCharts.map((c) => c.data.instrument))],
       yearRange,
+      latestUpdatedAt: new Date(latestMs),
     });
   }
 
   return artists.sort((a, b) => a.artist.localeCompare(b.artist, 'es'));
+}
+
+export function sortArtistsByRecent(artists: ArtistGroup[]): ArtistGroup[] {
+  return [...artists].sort((a, b) => {
+    const diff = b.latestUpdatedAt.getTime() - a.latestUpdatedAt.getTime();
+    if (diff !== 0) return diff;
+    return a.artist.localeCompare(b.artist, 'es');
+  });
 }
 
 export function buildSearchIndex(chart: ChartEntry): string {
