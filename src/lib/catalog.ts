@@ -149,6 +149,27 @@ const ALBUM_ACCENTS: Record<string, string> = {
   'fuerza-natural': '#5d7a42',
   mas: '#2b5d7a',
   'el-alma-al-aire': '#8f5b3c',
+  // Boyce Avenue
+  'all-youre-meant-to-be': '#2e5d75',
+  'all-we-have-left': '#7c4d3a',
+  'no-limits': '#c2652b',
+  'acoustic-sessions': '#2f7a6d',
+  'cover-collaborations': '#7a4988',
+  'road-less-traveled': '#3b6ea5',
+  'original-singles': '#a64d5b',
+  // The Rasmus
+  peep: '#c48f2b',
+  playboys: '#2b7a78',
+  'hell-of-a-tester': '#5c6b78',
+  into: '#d46b27',
+  'dead-letters': '#2c353d',
+  'hide-from-the-sun': '#8f2d3b',
+  'black-roses': '#6e2646',
+  'the-rasmus': '#3b5a7a',
+  'dark-matters': '#32485c',
+  rise: '#c9881c',
+  weirdo: '#8a346e',
+  'sencillos-y-colaboraciones': '#4c5c75',
 };
 
 const FALLBACK_ACCENTS = [

@@ -30,14 +30,16 @@ No usa bases de datos, cuentas de usuario, rastreadores ni publicidad: todo el c
 
 ## Catálogo actual
 
-El catálogo cuenta con **810 fichas para Guitarra** distribuidas en **24 artistas** y **161 lanzamientos**:
+El catálogo cuenta con **1,014 fichas para Guitarra** distribuidas en **26 artistas** y **180 lanzamientos**:
 
 - **Top 20 artistas más buscados para acordes y tablaturas** (200 fichas curadas, 10 clásicos esenciales por artista): **Soda Stereo**, **Metallica**, **Nirvana**, **Oasis**, **Pink Floyd**, **Queen**, **Maná**, **Los Enanitos Verdes**, **Andrés Calamaro**, **Gustavo Cerati**, **Alejandro Sanz**, **Radiohead**, **Coldplay**, **Guns N' Roses**, **Red Hot Chili Peppers**, **Led Zeppelin**, **AC/DC**, **Green Day**, **Ed Sheeran** y **Taylor Swift**.
-- **Catálogos completos de estudio:**
+- **Catálogos completos:**
   - **The Beatles** (216 canciones en 15 lanzamientos)
   - **Eros Ramazzotti** (194 canciones en 17 lanzamientos, bilingüe español/italiano)
+  - **The Rasmus** (132 canciones en 12 lanzamientos, 1996–2025)
   - **José Madero** (114 canciones en 11 lanzamientos)
   - **Álex Ubago** (86 canciones en 8 lanzamientos)
+  - **Boyce Avenue** (72 canciones en 7 lanzamientos: álbumes originales, EP, sesiones acústicas y duetos)
 
 Las fichas muestran su estado de revisión (`verificado`, `comunidad` o `borrador`) para que cualquier persona pueda identificar rápidamente dónde aportar correcciones, tablaturas de intros/solos o versiones para otros instrumentos.
 
