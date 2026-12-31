@@ -64,6 +64,33 @@ const ALBUM_ACCENTS: Record<string, string> = {
   'let-it-be': '#b8293d',
   'past-masters': '#5c6873',
   'sencillos-antologia': '#4f5d95',
+  // Álex Ubago
+  'que-pides-tu': '#3b6ea5',
+  'fantasia-o-realidad': '#7a4988',
+  'aviones-de-cristal': '#2d8aa6',
+  'calle-ilusion': '#c96f32',
+  'mentiras-sinceras': '#48607a',
+  'canciones-impuntuales': '#a64d5b',
+  galerna: '#1e5b73',
+  'sencillos-y-bso': '#2f7a6d',
+  // Eros Ramazzotti
+  'cuori-agitati': '#c44536',
+  'nuovi-eroi': '#3d5a80',
+  'in-certi-momenti': '#8f5d38',
+  'musica-e': '#6b4c8a',
+  'in-ogni-senso': '#2e6f7e',
+  'todo-historias': '#b5651d',
+  'donde-hay-musica': '#c88a1e',
+  'estilo-libre': '#2b7a78',
+  '9': '#9b2c3b',
+  'calma-aparente': '#4a6b82',
+  'alas-y-raices': '#3f7d58',
+  somos: '#c2593f',
+  perfecto: '#5a5f8c',
+  'hay-vida': '#d17b24',
+  'latido-infinito': '#a83354',
+  'una-historia-importante': '#1f6e8c',
+  'sencillos-y-duetos': '#7c5379',
 };
 
 export function getAlbumAccent(albumSlug: string): string {

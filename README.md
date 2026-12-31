@@ -29,8 +29,10 @@ No usa bases de datos, cuentas de usuario, rastreadores ni publicidad: todo el c
 
 ## Catálogo actual
 
-El catálogo cuenta con **330 fichas para Guitarra** distribuidas en **2 artistas** y **26 lanzamientos**:
+El catálogo cuenta con **610 fichas para Guitarra** distribuidas en **4 artistas** y **51 lanzamientos**:
 
+- **Eros Ramazzotti** (194 canciones en 17 lanzamientos: sus 16 álbumes de estudio desde *Cuori agitati* hasta *Una historia importante (Una storia importante)*, además de *Sencillos y duetos*, con títulos y etiquetas bilingües español/italiano).
+- **Álex Ubago** (86 canciones en 8 lanzamientos: *¿Qué pides tú?*, *Fantasía o realidad*, *Aviones de cristal*, *Calle ilusión*, *Mentiras sinceras*, *Canciones impuntuales*, *Galerna* y *Sencillos y bandas sonoras*).
 - **The Beatles** (216 canciones en 15 lanzamientos: *Please Please Me*, *With the Beatles*, *A Hard Day's Night*, *Beatles for Sale*, *Help!*, *Rubber Soul*, *Revolver*, *Sgt. Pepper's Lonely Hearts Club Band*, *Magical Mystery Tour*, *The Beatles (White Album)*, *Yellow Submarine*, *Abbey Road*, *Let It Be*, *Past Masters* y sencillos posteriores *Free as a Bird*, *Real Love* y *Now and Then*).
 - **José Madero** (114 canciones en 11 lanzamientos: *Carmesí*, *Carmesí (Deluxe)*, *Noche*, *Alba*, *Psalmos*, *Giallo*, *Aurora*, *Sarajevo*, *Canciones Míseras*, *Querido...* y sencillos independientes).
 
