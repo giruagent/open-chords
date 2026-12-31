@@ -14,7 +14,7 @@ bun install
 bun run dev
 ```
 
-Astro starts at `http://localhost:4321`.
+Astro starts at `http://localhost:4321/open-chords/`.
 
 ## Check and build
 
@@ -25,11 +25,17 @@ bun run preview
 bun run version
 ```
 
-`check` runs Astro's diagnostics and TypeScript checks. `build` writes the fully static site to `dist/`; `preview` serves that output locally. `version` prints the package version shown in the interface. The `dist/` directory can be published to any static file host. No deployment configuration is included.
+`check` runs Astro's diagnostics and TypeScript checks. `build` writes the fully static site to `dist/`; `preview` serves that output locally. `version` prints the package version shown in the interface. The local app uses the same `/open-chords/` base path as the project site.
+
+## GitHub Pages deployment
+
+The GitHub Pages URL is [https://giruagent.github.io/open-chords/](https://giruagent.github.io/open-chords/). The dedicated Pages workflow builds with Bun, runs `check` and `build`, uploads only `dist/`, and deploys it to the `github-pages` environment. It runs on pushes to `main` and can also be started manually with `workflow_dispatch`. Configure GitHub Pages to use GitHub Actions as its build and deployment source.
+
+The separate CI workflow runs the same checks and build on pushes and pull requests. Pull requests do not deploy the production site; only the Pages workflow publishes it.
 
 ## Add a chart
 
-Add one `.md` file per chart under `src/content/charts/`. The collection uses Astro's `src/content.config.ts` schema and current `glob()` loader API. Filename becomes the chart ID and static route at `/charts/<filename>/`.
+Add one `.md` file per chart under `src/content/charts/`. The collection uses Astro's `src/content.config.ts` schema and current `glob()` loader API. Filename becomes the chart ID and static route at `/open-chords/charts/<filename>/` on the deployed site.
 
 Every chart needs this frontmatter:
 
