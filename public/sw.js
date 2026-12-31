@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'open-chords-v0.10.0';
+const CACHE_VERSION = 'open-chords-v0.10.1';
 const BASE = '/open-chords/';
 const OFFLINE_URL = `${BASE}offline/`;
 

@@ -6,6 +6,7 @@ import {
   STORAGE_KEY as LANG_STORAGE_KEY,
 } from '../lib/i18n';
 import { initAllSearchableSelects } from './searchable-select';
+import { initWakeLock } from './wake-lock';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -20,6 +21,7 @@ document.documentElement.lang = initialLocale;
 document.documentElement.dataset.i18nReady = '1';
 applyTranslations(document, initialLocale);
 initAllSearchableSelects(document);
+initWakeLock();
 
 // 1. Register Service Worker for offline PWA support
 if ('serviceWorker' in navigator) {

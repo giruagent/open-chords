@@ -5,6 +5,7 @@ import {
   type ChordVoicing,
 } from '../lib/chords';
 import { t, translateTerm } from '../lib/i18n';
+import { acquireWakeLockHold, releaseWakeLockHold } from './wake-lock';
 
 const SHARP_SCALE = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const FLAT_SCALE = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
@@ -186,7 +187,6 @@ const speedDownBtn = document.querySelector<HTMLButtonElement>('#scroll-speed-do
 const speedUpBtn = document.querySelector<HTMLButtonElement>('#scroll-speed-up');
 const countdownToggleBtn = document.querySelector<HTMLButtonElement>('#scroll-countdown-toggle');
 const dockTopBtn = document.querySelector<HTMLButtonElement>('#dock-top-btn');
-const wakeBadge = document.querySelector<HTMLElement>('#wake-lock-badge');
 
 if (prose) {
   const codeBlocks = [...prose.querySelectorAll<HTMLElement>('pre > code')];
@@ -438,7 +438,6 @@ if (prose) {
   let touchResumeTimer = 0;
   let touchPaused = false;
   let useCountdown = false;
-  let wakeLock: { release: () => Promise<void> } | null = null;
 
   const songBpm = Number(dock?.dataset.bpm ?? 0);
   const initialSpeed = songBpm > 0 ? Math.min(56, Math.max(16, Math.round(songBpm * 0.25))) : 28;
@@ -480,29 +479,12 @@ if (prose) {
   }
   updateSpeedReadout();
 
-  async function requestWakeLock() {
-    if (!('wakeLock' in navigator)) return;
-    try {
-      const nav = navigator as Navigator & {
-        wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
-      };
-      wakeLock = (await nav.wakeLock?.request('screen')) ?? null;
-      if (wakeBadge && wakeLock) wakeBadge.hidden = false;
-    } catch {
-      // Ignore if denied or unsupported
-    }
+  function requestWakeLock() {
+    void acquireWakeLockHold('autoscroll');
   }
 
-  async function releaseWakeLock() {
-    if (wakeLock) {
-      try {
-        await wakeLock.release();
-      } catch {
-        // Ignore
-      }
-      wakeLock = null;
-    }
-    if (wakeBadge) wakeBadge.hidden = true;
+  function releaseWakeLock() {
+    void releaseWakeLockHold('autoscroll');
   }
 
   function setDockState(nextState: ScrollState, labelText?: string) {

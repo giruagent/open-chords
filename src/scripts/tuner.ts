@@ -9,6 +9,7 @@ import {
   type StringDef,
   type TuningPreset,
 } from '../lib/pitch';
+import { acquireWakeLockHold, releaseWakeLockHold } from './wake-lock';
 
 function getPresetMeta(preset: TuningPreset) {
   const loc = getActiveLocale();
@@ -23,11 +24,6 @@ function getPresetMeta(preset: TuningPreset) {
 }
 
 type TunerMode = 'auto' | 'chromatic' | 'manual';
-
-interface WakeLockSentinelLike {
-  release: () => Promise<void>;
-  addEventListener: (type: string, listener: () => void) => void;
-}
 
 const consoleEl = document.querySelector<HTMLElement>('#tuner-console');
 const presetSelect = document.querySelector<HTMLSelectElement>('#tuner-preset');
@@ -74,7 +70,6 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
   let timeBuffer: Float32Array<ArrayBuffer> | null = null;
   let listening = false;
   let rafId = 0;
-  let wakeLock: WakeLockSentinelLike | null = null;
 
   // Smoothing & hold state
   const freqHistory: number[] = [];
@@ -144,25 +139,12 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
     oscHarm.stop(now + duration + 0.05);
   }
 
-  async function requestWakeLock() {
-    try {
-      const nav = navigator as Navigator & {
-        wakeLock?: { request: (type: 'screen') => Promise<WakeLockSentinelLike> };
-      };
-      if (!nav.wakeLock || wakeLock) return;
-      wakeLock = await nav.wakeLock.request('screen');
-      wakeLock.addEventListener('release', () => {
-        wakeLock = null;
-      });
-    } catch {
-      // Optional enhancement
-    }
+  function requestWakeLock() {
+    void acquireWakeLockHold('tuner');
   }
 
   function releaseWakeLock() {
-    if (!wakeLock) return;
-    wakeLock.release().catch(() => {});
-    wakeLock = null;
+    void releaseWakeLockHold('tuner');
   }
 
   function showError(message: string | null) {

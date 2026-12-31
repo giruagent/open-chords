@@ -207,6 +207,39 @@ const base = import.meta.env.BASE_URL;
                 </div>
               </div>
 
+              <div class="site-menu-wake">
+                <button
+                  type="button"
+                  id="menu-wake-toggle"
+                  class="site-menu-wake-btn"
+                  data-wake-toggle
+                  aria-pressed="false"
+                  aria-label="Evitar que se bloquee la pantalla"
+                  data-i18n-attr="aria-label:wake.aria"
+                  hidden
+                >
+                  <span class="site-menu-wake-left">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="16"
+                      height="16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M9 18h6" />
+                      <path d="M10 22h4" />
+                      <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z" />
+                    </svg>
+                    <span data-i18n="wake.label">Pantalla activa</span>
+                  </span>
+                  <span class="wake-state-pill" data-wake-state>Off</span>
+                </button>
+              </div>
+
               <div class="site-menu-actions">
                 <button
                   type="button"
@@ -292,6 +325,33 @@ const base = import.meta.env.BASE_URL;
                 </button>
               </div>
             </div>
+
+            <button
+              type="button"
+              id="header-wake-toggle"
+              class="util-btn util-btn-icon util-btn-wake"
+              data-wake-toggle
+              aria-pressed="false"
+              aria-label="Evitar que se bloquee la pantalla"
+              data-i18n-attr="aria-label:wake.aria"
+              hidden
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 18h6" />
+                <path d="M10 22h4" />
+                <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z" />
+              </svg>
+            </button>
 
             <button
               type="button"

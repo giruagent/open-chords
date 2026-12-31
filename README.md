@@ -23,7 +23,7 @@ No usa bases de datos, cuentas de usuario, rastreadores ni publicidad: todo el c
   - **Barra de progreso de lectura** y botón rápido para subir en páginas largas.
   - **Tema claro / oscuro** automático según el sistema con cambio manual sin parpadeo.
   - **Control de tamaño de texto** (`A−` / `A+`) y vista optimizada para impresión / PDF.
-- **PWA instalable y soporte offline:** cuenta con manifiesto web (`manifest.webmanifest`), iconos propios en todos los tamaños (incluyendo iOS y maskable) y *Service Worker* (`sw.js`) que guarda en caché el catálogo y las canciones que abres para tocar incluso sin conexión.
+- **PWA instalable, soporte offline y pantalla siempre activa:** cuenta con manifiesto web (`manifest.webmanifest`), iconos propios en todos los tamaños (incluyendo iOS y maskable), *Service Worker* (`sw.js`) para tocar sin conexión y **bloqueo automático de suspensión de pantalla (*Screen Wake Lock*)** activo por defecto al abrir la PWA (con interruptor rápido en el dock de canciones, barra superior y menú móvil).
 - **Colaboración directa desde cada canción:** cada ficha incluye botones prellenados para **reportar una corrección mediante Issue** o **editar/mejorar la ficha mediante Pull Request**.
 
 ---
