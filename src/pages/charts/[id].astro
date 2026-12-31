@@ -13,7 +13,7 @@ const { Content } = await render(chart);
 
 <SiteLayout title={`${chart.data.title} — Open Chords`} description={chart.data.description}>
   <section class="detail-hero shell">
-    <a class="back" href="/#catalog-title">← Back to the chart shelf</a>
+    <a class="back" href={`${import.meta.env.BASE_URL}#catalog-title`}>← Back to the chart shelf</a>
     <p class="eyebrow">{chart.data.category} · {chart.data.level}</p>
     <h1>{chart.data.title}</h1>
     <p class="detail-description">{chart.data.description}</p>
