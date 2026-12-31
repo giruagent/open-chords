@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export async function getStaticPaths() {
+  const charts = await getCollection('charts');
+  return charts.map((chart) => ({ params: { id: chart.id }, props: { chart } }));
+}
+
+const { chart } = Astro.props;
+const { Content } = await render(chart);
+---
+
+<SiteLayout title={`${chart.data.title} — Open Chords`} description={chart.data.description}>
+  <section class="detail-hero shell">
+    <a class="back" href="/#catalog-title">← Back to the chart shelf</a>
+    <p class="eyebrow">{chart.data.category} · {chart.data.level}</p>
+    <h1>{chart.data.title}</h1>
+    <p class="detail-description">{chart.data.description}</p>
+  </section>
+
+  <section class="detail-main shell" aria-label="Chart and details">
+    <div class="detail-layout">
+      <article class="prose">
+        <Content />
+      </article>
+      <aside class="facts" aria-labelledby="facts-title">
+        <h2 id="facts-title">Chart notes</h2>
+        <dl>
+          <div class="fact">
+            <dt>Level</dt>
+            <dd>{chart.data.level}</dd>
+          </div>
+          <div class="fact">
+            <dt>Tuning</dt>
+            <dd>{chart.data.tuning}</dd>
+          </div>
+          <div class="fact">
+            <dt>Practice time</dt>
+            <dd>{chart.data.duration}</dd>
+          </div>
+          <div class="fact">
+            <dt>Contributor</dt>
+            <dd>{chart.data.author}</dd>
+          </div>
+          <div class="fact">
+            <dt>Attribution</dt>
+            <dd>{chart.data.attribution}</dd>
+          </div>
+          <div class="fact">
+            <dt>Content license</dt>
+            <dd>{chart.data.license}</dd>
+          </div>
+          <div class="fact">
+            <dt>Source</dt>
+            <dd><a class="source-link" href={chart.data.source}>{chart.data.source}</a></dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</SiteLayout>
