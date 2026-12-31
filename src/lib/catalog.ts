@@ -91,10 +91,86 @@ const ALBUM_ACCENTS: Record<string, string> = {
   'latido-infinito': '#a83354',
   'una-historia-importante': '#1f6e8c',
   'sencillos-y-duetos': '#7c5379',
+  // Top 20 iconic albums
+  'metallica-the-black-album': '#2b3036',
+  'master-of-puppets': '#b84228',
+  'ride-the-lightning': '#1f5b8f',
+  'and-justice-for-all': '#4e6758',
+  'kill-em-all': '#b8293d',
+  nevermind: '#1c7ea6',
+  'in-utero': '#c48f3d',
+  bleach: '#48525c',
+  'mtv-unplugged-in-new-york': '#945b38',
+  'whats-the-story-morning-glory': '#8d6e4c',
+  'definitely-maybe': '#3b6ea5',
+  'ok-computer': '#4c7399',
+  'the-bends': '#b35c37',
+  'in-rainbows': '#d4742a',
+  'the-dark-side-of-the-moon': '#3b4a6b',
+  'wish-you-were-here': '#c97d28',
+  'the-wall': '#9e2a3b',
+  parachutes: '#d98a1c',
+  'a-rush-of-blood-to-the-head': '#5c6b78',
+  'viva-la-vida-or-death-and-all-his-friends': '#a63434',
+  'a-night-at-the-opera': '#7a4988',
+  'appetite-for-destruction': '#b5312c',
+  'use-your-illusion-i': '#d48c1a',
+  'use-your-illusion-ii': '#275d8a',
+  californication: '#d96926',
+  'blood-sugar-sex-magik': '#a8293d',
+  'by-the-way': '#4a6b8c',
+  'led-zeppelin-iv': '#7d5a3b',
+  'back-in-black': '#2c353d',
+  'highway-to-hell': '#b33429',
+  'american-idiot': '#c42b38',
+  dookie: '#5c8a47',
+  nimrod: '#c9971c',
+  divide: '#2382a6',
+  multiply: '#2f8a57',
+  plus: '#d96b27',
+  fearless: '#c99636',
+  red: '#b8293d',
+  '1989': '#4f8aa8',
+  lover: '#c45b84',
+  folklore: '#6e767d',
+  midnights: '#2e4066',
+  'cancion-animal': '#b8532a',
+  signos: '#3d5a80',
+  'doble-vida': '#8c3b52',
+  'sueno-stereo': '#2b7a78',
+  'donde-jugaran-los-ninos': '#2e7d5b',
+  'suenos-liquidos': '#1f6f8b',
+  'falta-amor': '#b84b39',
+  'big-bang': '#a63d40',
+  'alta-suciedad': '#9e472a',
+  'honestidad-brutal': '#3e5c76',
+  'ahi-vamos': '#32485c',
+  bocanada: '#286085',
+  'fuerza-natural': '#5d7a42',
+  mas: '#2b5d7a',
+  'el-alma-al-aire': '#8f5b3c',
 };
 
+const FALLBACK_ACCENTS = [
+  '#1a6875',
+  '#3b6ea5',
+  '#8f5d38',
+  '#7a4988',
+  '#b5651d',
+  '#3f7d58',
+  '#a64d5b',
+  '#48607a',
+  '#c96f32',
+  '#2b7a78',
+];
+
 export function getAlbumAccent(albumSlug: string): string {
-  return ALBUM_ACCENTS[albumSlug] ?? '#1a6875';
+  if (ALBUM_ACCENTS[albumSlug]) return ALBUM_ACCENTS[albumSlug];
+  let hash = 0;
+  for (let i = 0; i < albumSlug.length; i += 1) {
+    hash = (hash * 31 + albumSlug.charCodeAt(i)) >>> 0;
+  }
+  return FALLBACK_ACCENTS[hash % FALLBACK_ACCENTS.length];
 }
 
 export function normalizeText(value: string): string {

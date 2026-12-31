@@ -29,12 +29,14 @@ No usa bases de datos, cuentas de usuario, rastreadores ni publicidad: todo el c
 
 ## Catálogo actual
 
-El catálogo cuenta con **610 fichas para Guitarra** distribuidas en **4 artistas** y **51 lanzamientos**:
+El catálogo cuenta con **810 fichas para Guitarra** distribuidas en **24 artistas** y **161 lanzamientos**:
 
-- **Eros Ramazzotti** (194 canciones en 17 lanzamientos: sus 16 álbumes de estudio desde *Cuori agitati* hasta *Una historia importante (Una storia importante)*, además de *Sencillos y duetos*, con títulos y etiquetas bilingües español/italiano).
-- **Álex Ubago** (86 canciones en 8 lanzamientos: *¿Qué pides tú?*, *Fantasía o realidad*, *Aviones de cristal*, *Calle ilusión*, *Mentiras sinceras*, *Canciones impuntuales*, *Galerna* y *Sencillos y bandas sonoras*).
-- **The Beatles** (216 canciones en 15 lanzamientos: *Please Please Me*, *With the Beatles*, *A Hard Day's Night*, *Beatles for Sale*, *Help!*, *Rubber Soul*, *Revolver*, *Sgt. Pepper's Lonely Hearts Club Band*, *Magical Mystery Tour*, *The Beatles (White Album)*, *Yellow Submarine*, *Abbey Road*, *Let It Be*, *Past Masters* y sencillos posteriores *Free as a Bird*, *Real Love* y *Now and Then*).
-- **José Madero** (114 canciones en 11 lanzamientos: *Carmesí*, *Carmesí (Deluxe)*, *Noche*, *Alba*, *Psalmos*, *Giallo*, *Aurora*, *Sarajevo*, *Canciones Míseras*, *Querido...* y sencillos independientes).
+- **Top 20 artistas más buscados para acordes y tablaturas** (200 fichas curadas, 10 clásicos esenciales por artista): **Soda Stereo**, **Metallica**, **Nirvana**, **Oasis**, **Pink Floyd**, **Queen**, **Maná**, **Los Enanitos Verdes**, **Andrés Calamaro**, **Gustavo Cerati**, **Alejandro Sanz**, **Radiohead**, **Coldplay**, **Guns N' Roses**, **Red Hot Chili Peppers**, **Led Zeppelin**, **AC/DC**, **Green Day**, **Ed Sheeran** y **Taylor Swift**.
+- **Catálogos completos de estudio:**
+  - **The Beatles** (216 canciones en 15 lanzamientos)
+  - **Eros Ramazzotti** (194 canciones en 17 lanzamientos, bilingüe español/italiano)
+  - **José Madero** (114 canciones en 11 lanzamientos)
+  - **Álex Ubago** (86 canciones en 8 lanzamientos)
 
 Las fichas muestran su estado de revisión (`verificado`, `comunidad` o `borrador`) para que cualquier persona pueda identificar rápidamente dónde aportar correcciones, tablaturas de intros/solos o versiones para otros instrumentos.
 
