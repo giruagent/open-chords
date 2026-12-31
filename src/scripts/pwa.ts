@@ -16,8 +16,148 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// 2. Install PWA button (native beforeinstallprompt + iOS Safari dialog fallback)
-const installBtn = document.querySelector<HTMLButtonElement>('#pwa-install-btn');
+// 2. Responsive site navigation (single semantic tree: native popover when narrow, inline when wide)
+const siteHeader = document.querySelector<HTMLElement>('#site-header');
+const headerInner = document.querySelector<HTMLElement>('#header-inner');
+const menuBtn = document.querySelector<HTMLButtonElement>('#menu-button');
+const menuCloseBtn = document.querySelector<HTMLButtonElement>('#menu-close-btn');
+const siteMenu = document.querySelector<HTMLElement>('#site-menu');
+const siteNavList = document.querySelector<HTMLElement>('#site-nav-list');
+const supportsPopover =
+  typeof HTMLElement !== 'undefined' && Object.hasOwn(HTMLElement.prototype, 'popover');
+
+function isSiteMenuOpen(): boolean {
+  if (!siteMenu) return false;
+  if (supportsPopover) {
+    try {
+      return siteMenu.matches(':popover-open');
+    } catch {
+      return false;
+    }
+  }
+  return siteMenu.classList.contains(':popover-open');
+}
+
+function closeSiteMenu() {
+  if (!siteMenu || !isSiteMenuOpen()) return;
+  if (supportsPopover && typeof siteMenu.hidePopover === 'function') {
+    try {
+      siteMenu.hidePopover();
+    } catch {
+      // Ignore if not currently a popover
+    }
+  } else {
+    siteMenu.classList.remove(':popover-open');
+    menuBtn?.setAttribute('aria-expanded', 'false');
+  }
+}
+
+if (siteHeader && headerInner && menuBtn && siteMenu) {
+  let lastCollapsedWidth = 0;
+  let initialized = false;
+
+  const syncNavLayout = (force = false) => {
+    const headerWidth = siteHeader.getBoundingClientRect().width;
+    const currentlyWide = siteHeader.classList.contains('is-wide');
+
+    // While collapsed, avoid layout thrashing on shrink; remeasure only when growing or forced
+    if (initialized && !currentlyWide && !force && headerWidth <= lastCollapsedWidth) {
+      return;
+    }
+
+    const wasOpen = !currentlyWide && isSiteMenuOpen();
+
+    siteHeader.classList.add('is-measuring');
+    siteHeader.classList.add('is-wide');
+    siteMenu.removeAttribute('popover');
+
+    const fitsInline = headerInner.scrollWidth <= headerInner.clientWidth + 1;
+
+    if (fitsInline) {
+      siteMenu.classList.remove(':popover-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    } else {
+      siteHeader.classList.remove('is-wide');
+      lastCollapsedWidth = headerWidth;
+      if (supportsPopover) {
+        siteMenu.setAttribute('popover', 'auto');
+        if (wasOpen && typeof siteMenu.showPopover === 'function') {
+          try {
+            siteMenu.showPopover();
+          } catch {
+            // Ignore if unable to reopen
+          }
+        }
+      } else if (wasOpen) {
+        siteMenu.classList.add(':popover-open');
+      }
+      menuBtn.setAttribute('aria-expanded', String(isSiteMenuOpen()));
+    }
+
+    initialized = true;
+    requestAnimationFrame(() => {
+      siteHeader.classList.remove('is-measuring');
+    });
+  };
+
+  if (supportsPopover) {
+    siteMenu.addEventListener('toggle', (event) => {
+      const toggleEvent = event as ToggleEvent;
+      menuBtn.setAttribute('aria-expanded', String(toggleEvent.newState === 'open'));
+    });
+  } else {
+    // Minimal fallback for older browsers without native Popover API
+    menuBtn.addEventListener('click', () => {
+      const open = !siteMenu.classList.contains(':popover-open');
+      siteMenu.classList.toggle(':popover-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    menuCloseBtn?.addEventListener('click', () => {
+      closeSiteMenu();
+      menuBtn.focus();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!isSiteMenuOpen()) return;
+      const target = event.target as Node | null;
+      if (target && !siteMenu.contains(target) && !menuBtn.contains(target)) {
+        closeSiteMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isSiteMenuOpen()) {
+        closeSiteMenu();
+        menuBtn.focus();
+      }
+    });
+  }
+
+  // Close mobile menu when selecting any nav link
+  siteMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      closeSiteMenu();
+    });
+  });
+
+  syncNavLayout(true);
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => syncNavLayout(false));
+    ro.observe(siteHeader);
+    if (siteNavList) ro.observe(siteNavList);
+  } else {
+    window.addEventListener('resize', () => syncNavLayout(true), { passive: true });
+  }
+
+  if (document.fonts && typeof document.fonts.ready?.then === 'function') {
+    document.fonts.ready.then(() => syncNavLayout(true));
+  }
+}
+
+// 3. Install PWA buttons (desktop header + mobile menu; native prompt + iOS Safari dialog fallback)
+const installBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-pwa-install]'));
 const iosDialog = document.querySelector<HTMLDialogElement>('#pwa-ios-dialog');
 const isStandalone =
   window.matchMedia('(display-mode: standalone)').matches ||
@@ -26,46 +166,57 @@ const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
 
 let deferredPrompt: BeforeInstallPromptEvent | null = null;
 
-if (installBtn && !isStandalone) {
+function setInstallVisible(visible: boolean) {
+  for (const btn of installBtns) {
+    btn.hidden = !visible;
+  }
+}
+
+if (installBtns.length > 0 && !isStandalone) {
   // Show install hint on iOS Safari even though it does not fire beforeinstallprompt
   if (isIos) {
-    installBtn.hidden = false;
+    setInstallVisible(true);
   }
 
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     deferredPrompt = event as BeforeInstallPromptEvent;
-    installBtn.hidden = false;
+    setInstallVisible(true);
   });
 
-  installBtn.addEventListener('click', async () => {
-    if (deferredPrompt) {
-      await deferredPrompt.prompt();
-      const choice = await deferredPrompt.userChoice;
-      if (choice.outcome === 'accepted') {
-        installBtn.hidden = true;
+  for (const btn of installBtns) {
+    btn.addEventListener('click', async () => {
+      closeSiteMenu();
+
+      if (deferredPrompt) {
+        await deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          setInstallVisible(false);
+        }
+        deferredPrompt = null;
+        return;
       }
-      deferredPrompt = null;
-      return;
-    }
 
-    if (iosDialog && typeof iosDialog.showModal === 'function') {
-      iosDialog.showModal();
-    }
-  });
+      if (iosDialog && typeof iosDialog.showModal === 'function') {
+        iosDialog.showModal();
+      }
+    });
+  }
 
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
-    installBtn.hidden = true;
+    setInstallVisible(false);
   });
 }
 
-// 3. Theme toggle following Modern Web Guidance dark-mode-toggle semantics
+// 4. Theme toggle following Modern Web Guidance dark-mode-toggle semantics
 const themeBtn = document.querySelector<HTMLButtonElement>('#theme-toggle');
 const schemeMeta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+const darkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
 function getSystemScheme(): 'light' | 'dark' {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return darkMediaQuery.matches ? 'dark' : 'light';
 }
 
 function getStoredScheme(): 'light' | 'dark' | null {
@@ -84,7 +235,7 @@ function applyScheme(stored: 'light' | 'dark' | null) {
   const effective = stored ?? getSystemScheme();
   const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (themeColorMeta) {
-    themeColorMeta.content = effective === 'dark' ? '#0d1b20' : '#113946';
+    themeColorMeta.content = effective === 'dark' ? '#0c181d' : '#f4f8f6';
   }
 }
 
@@ -109,6 +260,12 @@ if (themeBtn) {
     }
   });
 
+  darkMediaQuery.addEventListener('change', () => {
+    if (getStoredScheme() === null) {
+      applyScheme(null);
+    }
+  });
+
   window.addEventListener('storage', (event) => {
     if (event.key === 'color-scheme') {
       applyScheme(getStoredScheme());
@@ -116,7 +273,7 @@ if (themeBtn) {
   });
 }
 
-// 4. Site-wide scroll experience: CSS scroll-timeline fallback + Back-to-top button
+// 5. Site-wide scroll experience: CSS scroll-timeline fallback + Back-to-top button
 const progressBar = document.querySelector<HTMLElement>('#scroll-progress');
 const backToTopBtn = document.querySelector<HTMLButtonElement>('#back-to-top');
 const supportsScrollTimeline =

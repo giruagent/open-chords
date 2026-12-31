@@ -19,8 +19,9 @@ const base = import.meta.env.BASE_URL;
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f8f6" />
     <script is:inline>
       try {
         var s = localStorage.getItem('color-scheme');
@@ -28,13 +29,20 @@ const base = import.meta.env.BASE_URL;
           var m = document.querySelector('meta[name="color-scheme"]');
           if (m) m.setAttribute('content', s);
         }
+        var dark =
+          s === 'dark' ||
+          (s !== 'light' &&
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', dark ? '#0c181d' : '#f4f8f6');
       } catch (e) {}
     </script>
-    <meta name="theme-color" content="#113946" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Open Chords" />
     <link rel="manifest" href={`${base}manifest.webmanifest`} />
     <link rel="icon" type="image/png" sizes="64x64" href={`${base}icons/favicon-64.png`} />
@@ -45,8 +53,8 @@ const base = import.meta.env.BASE_URL;
   <body class={hasScrollDock ? 'has-scroll-dock' : undefined}>
     <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Saltar al contenido principal</a>
-    <header class="topbar">
-      <div class="nav-shell shell">
+    <header class="topbar" id="site-header">
+      <div class="nav-shell shell" id="header-inner">
         <a class="brand" href={base} aria-label="Open Chords — inicio">
           <img
             class="brand-logo"
@@ -63,45 +71,118 @@ const base = import.meta.env.BASE_URL;
         </a>
 
         <div class="header-right">
-          <nav class="main-nav" aria-label="Navegación principal">
-            <ul class="nav-list">
-              <li>
-                <a href={base} aria-current={activeNav === 'catalogo' ? 'page' : undefined}>
-                  Catálogo
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`${base}artistas/`}
-                  aria-current={activeNav === 'artistas' ? 'page' : undefined}
+          <nav class="site-nav" aria-label="Navegación principal">
+            <button
+              type="button"
+              id="menu-button"
+              class="util-btn menu-button"
+              popovertarget="site-menu"
+              popovertargetaction="toggle"
+              aria-controls="site-menu"
+              aria-expanded="false"
+            >
+              <svg
+                class="menu-icon"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <line class="menu-line menu-line-top" x1="4" y1="6.5" x2="20" y2="6.5" />
+                <line class="menu-line menu-line-mid" x1="4" y1="12" x2="20" y2="12" />
+                <line class="menu-line menu-line-bot" x1="4" y1="17.5" x2="20" y2="17.5" />
+              </svg>
+              <span>Menú</span>
+            </button>
+
+            <div id="site-menu" class="site-menu" popover="auto">
+              <div class="site-menu-head">
+                <div class="site-menu-brand">
+                  <img src={`${base}icons/logo-96.png`} alt="" width="28" height="28" />
+                  <div>
+                    <span class="site-menu-title">Navegación</span>
+                    <span class="version">v{version}</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  id="menu-close-btn"
+                  class="util-btn util-btn-icon menu-close-btn"
+                  popovertarget="site-menu"
+                  popovertargetaction="hide"
+                  aria-label="Cerrar menú"
                 >
-                  Artistas
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`${base}instrumentos/`}
-                  aria-current={activeNav === 'instrumentos' ? 'page' : undefined}
+                  <span aria-hidden="true">✕</span>
+                </button>
+              </div>
+
+              <ul class="nav-list" id="site-nav-list">
+                <li>
+                  <a href={base} aria-current={activeNav === 'catalogo' ? 'page' : undefined}>
+                    <span class="nav-link-title">Catálogo</span>
+                    <span class="nav-link-desc">Buscar canciones y acordes</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`${base}artistas/`}
+                    aria-current={activeNav === 'artistas' ? 'page' : undefined}
+                  >
+                    <span class="nav-link-title">Artistas</span>
+                    <span class="nav-link-desc">Discografías completas</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`${base}instrumentos/`}
+                    aria-current={activeNav === 'instrumentos' ? 'page' : undefined}
+                  >
+                    <span class="nav-link-title">Instrumentos</span>
+                    <span class="nav-link-desc">Guitarra, ukelele, bajo y más</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`${base}colaborar/`}
+                    aria-current={activeNav === 'colaborar' ? 'page' : undefined}
+                  >
+                    <span class="nav-link-title">Colaborar</span>
+                    <span class="nav-link-desc">Aportar acordes o corregir</span>
+                  </a>
+                </li>
+              </ul>
+
+              <div class="site-menu-actions">
+                <button
+                  type="button"
+                  class="util-btn util-btn-install menu-action-btn"
+                  data-pwa-install
+                  hidden
                 >
-                  Instrumentos
-                </a>
-              </li>
-              <li>
+                  Instalar app (PWA)
+                </button>
                 <a
-                  href={`${base}colaborar/`}
-                  aria-current={activeNav === 'colaborar' ? 'page' : undefined}
+                  class="util-btn menu-action-btn"
+                  href={REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  Colaborar
+                  Ver código en GitHub ↗
                 </a>
-              </li>
-            </ul>
+              </div>
+            </div>
           </nav>
 
           <div class="header-utils">
             <button
               type="button"
               id="pwa-install-btn"
-              class="util-btn util-btn-install"
+              class="util-btn util-btn-install util-btn-desktop-install"
+              data-pwa-install
               hidden
             >
               Instalar app
