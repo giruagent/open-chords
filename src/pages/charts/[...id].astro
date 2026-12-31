@@ -1,0 +1,298 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import {
+  buildAddInstrumentUrl,
+  buildCorrectionIssueUrl,
+  buildEditChartUrl,
+  getSongKey,
+  sortCharts,
+  STATUS_LABELS,
+} from '../../lib/catalog';
+import { getInstrumentMeta } from '../../lib/instruments';
+
+export async function getStaticPaths() {
+  const allCharts = sortCharts(await getCollection('charts'));
+  return allCharts.map((chart) => {
+    const songKey = getSongKey(chart);
+    const siblingVersions = allCharts.filter((c) => getSongKey(c) === songKey);
+    const albumTracks = allCharts.filter(
+      (c) =>
+        c.data.artistSlug === chart.data.artistSlug &&
+        c.data.albumSlug === chart.data.albumSlug &&
+        c.data.instrument === chart.data.instrument,
+    );
+    const currentIndex = albumTracks.findIndex((c) => c.id === chart.id);
+    const prevTrack = currentIndex > 0 ? albumTracks[currentIndex - 1] : null;
+    const nextTrack =
+      currentIndex >= 0 && currentIndex < albumTracks.length - 1
+        ? albumTracks[currentIndex + 1]
+        : null;
+
+    return {
+      params: { id: chart.id },
+      props: { chart, siblingVersions, prevTrack, nextTrack },
+    };
+  });
+}
+
+const { chart, siblingVersions, prevTrack, nextTrack } = Astro.props;
+const { Content } = await render(chart);
+const inst = getInstrumentMeta(chart.data.instrument);
+const base = import.meta.env.BASE_URL;
+const issueUrl = buildCorrectionIssueUrl(chart);
+const editUrl = buildEditChartUrl(chart);
+const addInstrumentUrl = buildAddInstrumentUrl(chart);
+const updatedStr = chart.data.updatedAt.toISOString().slice(0, 10);
+---
+
+<SiteLayout
+  title={`${chart.data.title} (${inst.shortName}) — ${chart.data.artist} | Open Chords`}
+  description={chart.data.description}
+  activeNav="catalogo"
+>
+  <section class="detail-hero shell">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href={base}>Catálogo</a></li>
+        <li><a href={`${base}artistas/${chart.data.artistSlug}/`}>{chart.data.artist}</a></li>
+        <li>
+          <a href={`${base}artistas/${chart.data.artistSlug}/${chart.data.albumSlug}/`}>
+            {chart.data.album} ({chart.data.year})
+          </a>
+        </li>
+        <li aria-current="page">{chart.data.title}</li>
+      </ol>
+    </nav>
+
+    <p class="eyebrow">
+      {inst.name} · {chart.data.chartType} · {chart.data.level}
+    </p>
+    <h1>
+      {chart.data.title}
+      {chart.data.featuring && <span class="detail-feat"> (con {chart.data.featuring})</span>}
+    </h1>
+    <p class="detail-description">{chart.data.description}</p>
+
+    <div class="version-bar" aria-label="Versiones por instrumento">
+      <span class="version-bar-label">Versiones disponibles:</span>
+      <ul class="version-tabs">
+        {siblingVersions.map((ver) => {
+          const verInst = getInstrumentMeta(ver.data.instrument);
+          const isCurrent = ver.id === chart.id;
+          return (
+            <li>
+              <a
+                class={`version-tab ${isCurrent ? 'is-active' : ''}`}
+                href={`${base}charts/${ver.id}/`}
+                aria-current={isCurrent ? 'page' : undefined}
+              >
+                {verInst.name}
+              </a>
+            </li>
+          );
+        })}
+        <li>
+          <a
+            class="version-tab version-tab-add"
+            href={addInstrumentUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            + Añadir otro instrumento (PR) ↗
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="detail-main shell" aria-label="Acordes, herramientas y ficha técnica">
+    <div class="tools-bar" role="toolbar" aria-label="Herramientas de lectura y transposición">
+      <div class="tool-group">
+        <span class="tool-label">Transponer</span>
+        <button type="button" class="tool-btn" id="transpose-down" aria-label="Bajar un semitono">
+          −1
+        </button>
+        <span class="tool-value" id="transpose-readout" aria-live="polite">Original (0)</span>
+        <button type="button" class="tool-btn" id="transpose-up" aria-label="Subir un semitono">
+          +1
+        </button>
+        <button type="button" class="tool-btn tool-btn-subtle" id="transpose-reset">
+          Restablecer
+        </button>
+      </div>
+
+      <div class="tool-group">
+        <span class="tool-label">Texto</span>
+        <button type="button" class="tool-btn" id="font-down" aria-label="Reducir tamaño de texto">
+          A−
+        </button>
+        <button type="button" class="tool-btn" id="font-up" aria-label="Aumentar tamaño de texto">
+          A+
+        </button>
+      </div>
+
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="scroll-toggle" aria-pressed="false">
+          Autoscroll
+        </button>
+        <label class="visually-hidden" for="scroll-speed">Velocidad de autoscroll</label>
+        <select id="scroll-speed" class="tool-select">
+          <option value="16">Lento</option>
+          <option value="28" selected>Medio</option>
+          <option value="45">Rápido</option>
+        </select>
+      </div>
+
+      <div class="tool-group tool-group-end">
+        <button type="button" class="tool-btn" id="print-chart">Imprimir</button>
+      </div>
+    </div>
+
+    <div class="detail-layout">
+      <article class="prose">
+        {chart.data.status === 'borrador' && (
+          <div class="status-banner" role="note">
+            <strong>Ficha colaborativa en borrador:</strong> esta progresión inicial está abierta a
+            revisión auditiva de la comunidad. Si encuentras mejores voicings, capo o arreglos de
+            guitarra, puedes{' '}
+            <a href={issueUrl} target="_blank" rel="noopener noreferrer">
+              reportar una corrección
+            </a>{' '}
+            o{' '}
+            <a href={editUrl} target="_blank" rel="noopener noreferrer">
+              proponer un Pull Request
+            </a>
+            .
+          </div>
+        )}
+        <Content />
+      </article>
+
+      <aside class="facts" aria-labelledby="facts-title">
+        <h2 id="facts-title">Ficha técnica</h2>
+        <dl>
+          <div class="fact">
+            <dt>Artista</dt>
+            <dd>
+              <a class="source-link" href={`${base}artistas/${chart.data.artistSlug}/`}>
+                {chart.data.artist}
+              </a>
+            </dd>
+          </div>
+          <div class="fact">
+            <dt>Álbum / Lanzamiento</dt>
+            <dd>
+              <a
+                class="source-link"
+                href={`${base}artistas/${chart.data.artistSlug}/${chart.data.albumSlug}/`}
+              >
+                {chart.data.album} ({chart.data.year})
+              </a>
+            </dd>
+          </div>
+          {chart.data.track && (
+            <div class="fact">
+              <dt>Pista</dt>
+              <dd>#{chart.data.track} · {chart.data.albumType}</dd>
+            </div>
+          )}
+          <div class="fact">
+            <dt>Instrumento</dt>
+            <dd>{chart.data.instrumentDetail ?? inst.name}</dd>
+          </div>
+          <div class="fact">
+            <dt>Tonalidad</dt>
+            <dd>
+              <strong id="current-key" data-original-key={chart.data.key}>
+                {chart.data.key}
+              </strong>
+            </dd>
+          </div>
+          <div class="fact">
+            <dt>Afinación</dt>
+            <dd>{chart.data.tuning}</dd>
+          </div>
+          <div class="fact">
+            <dt>Capo</dt>
+            <dd>{chart.data.capo > 0 ? `Traste ${chart.data.capo}` : 'Sin capo'}</dd>
+          </div>
+          {chart.data.bpm && (
+            <div class="fact">
+              <dt>Tempo</dt>
+              <dd>{chart.data.bpm} BPM</dd>
+            </div>
+          )}
+          {chart.data.duration && (
+            <div class="fact">
+              <dt>Duración</dt>
+              <dd>{chart.data.duration}</dd>
+            </div>
+          )}
+          <div class="fact">
+            <dt>Dificultad</dt>
+            <dd>{chart.data.level}</dd>
+          </div>
+          <div class="fact">
+            <dt>Estado</dt>
+            <dd>
+              <span class={`badge badge-status status-${chart.data.status}`}>
+                {STATUS_LABELS[chart.data.status]}
+              </span>
+            </dd>
+          </div>
+          <div class="fact">
+            <dt>Colaborador</dt>
+            <dd>{chart.data.contributor}</dd>
+          </div>
+          <div class="fact">
+            <dt>Licencia de la ficha</dt>
+            <dd>{chart.data.license} · Act. {updatedStr}</dd>
+          </div>
+        </dl>
+
+        <div class="facts-actions">
+          <a
+            class="btn btn-primary btn-full"
+            href={issueUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Reportar corrección (Issue) ↗
+          </a>
+          <a
+            class="btn btn-secondary btn-full"
+            href={editUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Editar / mejorar ficha (PR) ↗
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    {(prevTrack || nextTrack) && (
+      <nav class="track-pager" aria-label="Otras canciones del mismo álbum">
+        {prevTrack ? (
+          <a class="pager-link" href={`${base}charts/${prevTrack.id}/`}>
+            <span class="meta">← Pista anterior</span>
+            <strong>{prevTrack.data.title}</strong>
+          </a>
+        ) : (
+          <span />
+        )}
+        {nextTrack && (
+          <a class="pager-link pager-next" href={`${base}charts/${nextTrack.id}/`}>
+            <span class="meta">Siguiente pista →</span>
+            <strong>{nextTrack.data.title}</strong>
+          </a>
+        )}
+      </nav>
+    )}
+  </section>
+
+  <script>
+    import '../../scripts/chart-tools';
+  </script>
+</SiteLayout>

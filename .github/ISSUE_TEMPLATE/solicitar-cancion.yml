@@ -1,0 +1,51 @@
+name: Solicitar canción o instrumento
+description: Propón una nueva canción, artista o versión para otro instrumento (bajo, ukulele, piano, etc.).
+title: "[Solicitud] Artista - Canción (Instrumento)"
+labels: ["solicitud", "catalogo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¿Falta una canción, un artista o la versión para tu instrumento? Cuéntanos los datos básicos para que la comunidad pueda crear un Pull Request.
+
+  - type: input
+    id: artist
+    attributes:
+      label: Artista o banda
+      placeholder: "Ej. José Madero"
+    validations:
+      required: true
+
+  - type: input
+    id: song
+    attributes:
+      label: Canción y álbum
+      placeholder: "Ej. Plural siendo singular — Carmesí (2016)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: instrument
+    attributes:
+      label: Instrumento solicitado
+      options:
+        - Guitarra
+        - Bajo
+        - Ukulele
+        - Piano / Teclado
+        - Mandolina
+        - Banjo
+        - Charango
+        - Cuatro / Requinto
+        - Acordeón
+        - Otro
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notas adicionales (opcional)
+      description: Afinación especial, tonalidad conocida, video en vivo de referencia o si te gustaría contribuir con un PR.
+    validations:
+      required: false

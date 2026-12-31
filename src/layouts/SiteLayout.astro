@@ -1,45 +1,99 @@
 ---
 import packageJson from '../../package.json';
+import { REPO_URL } from '../lib/catalog';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
+  activeNav?: 'catalogo' | 'artistas' | 'instrumentos' | 'colaborar';
 }
 
-const { title, description } = Astro.props;
+const { title, description, activeNav } = Astro.props;
 const version = packageJson.version;
+const base = import.meta.env.BASE_URL;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
-    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#132e3a" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">Saltar al contenido principal</a>
     <header class="topbar">
-      <nav class="nav shell" aria-label="Main">
-        <a class="brand" href={import.meta.env.BASE_URL} aria-label="Open Chords home">
+      <div class="nav-shell shell">
+        <a class="brand" href={base} aria-label="Open Chords — inicio">
           <span class="brand-mark" aria-hidden="true">OC</span>
-          <span>Open Chords</span>
+          <span class="brand-text">
+            <span>Open Chords</span>
+            <span class="brand-sub">Sin anuncios · Open source</span>
+          </span>
         </a>
-        <span class="nav-meta">Community chartroom <span class="version">v{version}</span></span>
-      </nav>
+        <nav class="main-nav" aria-label="Navegación principal">
+          <ul class="nav-list">
+            <li>
+              <a href={base} aria-current={activeNav === 'catalogo' ? 'page' : undefined}>
+                Catálogo
+              </a>
+            </li>
+            <li>
+              <a
+                href={`${base}artistas/`}
+                aria-current={activeNav === 'artistas' ? 'page' : undefined}
+              >
+                Artistas
+              </a>
+            </li>
+            <li>
+              <a
+                href={`${base}instrumentos/`}
+                aria-current={activeNav === 'instrumentos' ? 'page' : undefined}
+              >
+                Instrumentos
+              </a>
+            </li>
+            <li>
+              <a
+                href={`${base}colaborar/`}
+                aria-current={activeNav === 'colaborar' ? 'page' : undefined}
+              >
+                Colaborar
+              </a>
+            </li>
+            <li>
+              <a
+                class="nav-cta"
+                href={REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <footer class="footer">
       <div class="footer-inner shell">
-        <span>Made for the joy of learning a little more.</span>
-        <span>Open Chords · <span class="version">v{version}</span> · Static and open source</span>
+        <p class="footer-copy">
+          Catálogo abierto, gratuito y sin anuncios de acordes y tablaturas para cualquier instrumento.
+        </p>
+        <p class="footer-meta">
+          Open Chords · <span class="version">v{version}</span> ·{' '}
+          <a href={`${base}colaborar/`}>Cómo colaborar</a> ·{' '}
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer">Código fuente</a>
+        </p>
       </div>
     </footer>
   </body>

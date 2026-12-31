@@ -1,65 +1,146 @@
 # Open Chords
 
-Open Chords is a small, static chartroom for community chord charts and guitar tablature. It is built with Astro 7 and Bun. The catalog is generated at build time from individually authored Markdown files, and its search filters the rendered catalog in the browser. There is no backend, database, account system, or runtime content service.
+**Open Chords** es una biblioteca abierta, gratuita y **sin anuncios** de acordes y tablaturas musicales, construida como sitio estático con **Astro 7** y **Bun**, y desplegada automáticamente en **GitHub Pages**.
 
-## Requirements
+- **Sitio en vivo:** [https://kikindb.github.io/open-chords/](https://kikindb.github.io/open-chords/)
+- **Repositorio:** [https://github.com/kikindb/open-chords](https://github.com/kikindb/open-chords)
 
-- Bun
-- Node.js 22.23.4 or newer
+No usa bases de datos, cuentas de usuario, rastreadores ni publicidad: todo el catálogo vive como archivos Markdown en este repositorio y cualquiera puede colaborar mediante **Pull Requests** e **Issues**.
 
-## Local development
+---
 
-```sh
-bun install
-bun run dev
+## Características principales
+
+- **Organización clara del catálogo:** páginas dedicadas por **artista** (`/artistas/<artista>/`), por **álbum o lanzamiento** (`/artistas/<artista>/<album>/`), por **instrumento** (`/instrumentos/`) y por **canción** (`/charts/<artista>/<album>/<cancion>/<instrumento>/`).
+- **Arquitectura multi-instrumento:** soporta cualquier instrumento que use acordes o tablaturas (`guitarra`, `bajo`, `ukulele`, `piano`, `mandolina`, `banjo`, `charango`, `cuatro`, `acordeon`, `otro`). Cada canción puede incluir varias versiones en paralelo con selector automático de instrumento.
+- **Buscador rápido en el navegador:** búsqueda instantánea sin distinción de acentos ni signos (`jose` encuentra `José Madero`, `carmesi` encuentra `Carmesí`), filtros combinables (artista, álbum, instrumento, formato, dificultad), ordenamiento y sincronización en la URL (`?q=...&artista=...`).
+- **Herramientas para tocar en vivo:**
+  - **Transpositor de acordes** (`−1` / `+1` semitono y restablecer) que actualiza la tonalidad y las progresiones sin alterar las líneas de tablatura.
+  - **Control de tamaño de texto** (`A−` / `A+`).
+  - **Autoscroll** manos libres con selector de velocidad.
+  - **Vista optimizada para impresión / PDF**.
+- **Colaboración directa desde cada canción:** cada ficha incluye botones prellenados para **reportar una corrección mediante Issue** o **editar/mejorar la ficha mediante Pull Request**.
+
+---
+
+## Catálogo actual
+
+El catálogo inicial incluye la discografía solista completa de **José Madero** en versión **Guitarra** (114 canciones distribuidas en 11 lanzamientos: *Carmesí*, *Carmesí (Deluxe)*, *Noche*, *Alba*, *Psalmos*, *Giallo*, *Aurora*, *Sarajevo*, *Canciones Míseras*, *Querido...* y sencillos independientes).
+
+Las fichas muestran su estado de revisión (`verificado`, `comunidad` o `borrador`) para que cualquier persona pueda identificar rápidamente dónde aportar correcciones, tablaturas de intros/solos o versiones para otros instrumentos.
+
+---
+
+## Instrumentos soportados
+
+| Identificador (`instrument`) | Instrumento | Afinación habitual | Notación |
+| --- | --- | --- | --- |
+| `guitarra` | Guitarra (acústica / eléctrica) | Estándar (`E A D G B E`) | Acordes y tablaturas (6 cuerdas) |
+| `bajo` | Bajo | Estándar (`E A D G`) | Tablaturas y cifrado (4/5 cuerdas) |
+| `ukulele` | Ukulele | Estándar (`G C E A`) | Acordes y tablaturas (4 cuerdas) |
+| `piano` | Piano / Teclado | Concierto (`A4 = 440 Hz`) | Cifrado armónico y voicings |
+| `mandolina` | Mandolina | Estándar (`G D A E`) | Acordes y tablaturas |
+| `banjo` | Banjo | Open G (`g D G B D`) | Acordes y tablaturas |
+| `charango` | Charango | Estándar (`G C E A E`) | Acordes y tablaturas |
+| `cuatro` | Cuatro / Requinto | Según variante regional | Acordes y tablaturas |
+| `acordeon` | Acordeón | Teclas / botones | Cifrado armónico y bajos |
+| `otro` | Otro instrumento | Personalizada | Acordes o tablaturas |
+
+---
+
+## Estructura del proyecto
+
+```text
+open-chords/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── config.yml
+│   │   ├── corregir-cancion.yml      # Reportar errores en acordes/tabs
+│   │   └── solicitar-cancion.yml     # Solicitar nuevas canciones o instrumentos
+│   ├── PULL_REQUEST_TEMPLATE.md      # Checklist para PRs de canciones
+│   └── workflows/
+│       ├── ci.yml                    # Validación en push y pull_request
+│       └── deploy.yml                # Despliegue automático a GitHub Pages
+├── public/
+│   ├── .nojekyll
+│   └── favicon.svg
+├── src/
+│   ├── content.config.ts             # Esquema Zod de la colección `charts`
+│   ├── content/charts/
+│   │   └── <artista>/<album>/<cancion>/<instrumento>.md
+│   ├── layouts/SiteLayout.astro
+│   ├── lib/
+│   │   ├── catalog.ts                # Agrupación artista/álbum, búsqueda y URLs GitHub
+│   │   └── instruments.ts            # Registro multi-instrumento
+│   ├── pages/
+│   │   ├── index.astro               # Catálogo principal y buscador
+│   │   ├── artistas/
+│   │   │   ├── index.astro           # Directorio de artistas
+│   │   │   └── [artist]/
+│   │   │       ├── index.astro       # Discografía del artista por álbum
+│   │   │       └── [album]/index.astro # Página dedicada de cada álbum
+│   │   ├── charts/[...id].astro      # Ficha de canción con transpositor y herramientas
+│   │   ├── instrumentos/index.astro  # Instrumentos soportados
+│   │   └── colaborar/index.astro     # Guía rápida de colaboración
+│   ├── scripts/
+│   │   ├── chart-search.ts           # Buscador y filtros en cliente
+│   │   └── chart-tools.ts            # Transpositor, zoom, autoscroll e impresión
+│   └── styles/global.css
+├── astro.config.mjs
+├── CONTRIBUTING.md
+└── package.json
 ```
 
-Astro starts at `http://localhost:4321/open-chords/`.
+---
 
-## Check and build
+## Requisitos y desarrollo local
+
+### Requisitos
+
+- **Bun** 1.5+ (usado en CI/CD) o **Node.js** 22.23.4+
+
+### Comandos
 
 ```sh
+# Con Bun
+bun install
+bun run dev
+
+# Verificación de tipos/esquema y build estático
 bun run check
 bun run build
 bun run preview
-bun run version
 ```
 
-`check` runs Astro's diagnostics and TypeScript checks. `build` writes the fully static site to `dist/`; `preview` serves that output locally. `version` prints the package version shown in the interface. The local app uses the same `/open-chords/` base path as the project site.
+El servidor de desarrollo se abre en `http://localhost:4321/open-chords/`.
 
-## GitHub Pages deployment
-
-The GitHub Pages URL is [https://giruagent.github.io/open-chords/](https://giruagent.github.io/open-chords/). The dedicated Pages workflow builds with Bun, runs `check` and `build`, uploads only `dist/`, and deploys it to the `github-pages` environment. It runs on pushes to `main` and can also be started manually with `workflow_dispatch`. Configure GitHub Pages to use GitHub Actions as its build and deployment source.
-
-The separate CI workflow runs the same checks and build on pushes and pull requests. Pull requests do not deploy the production site; only the Pages workflow publishes it.
-
-## Add a chart
-
-Add one `.md` file per chart under `src/content/charts/`. The collection uses Astro's `src/content.config.ts` schema and current `glob()` loader API. Filename becomes the chart ID and static route at `/open-chords/charts/<filename>/` on the deployed site.
-
-Every chart needs this frontmatter:
-
-```yaml
 ---
-title: A clear chart title
-description: A concise description used in the catalog and page metadata.
-category: Chord exercise
-level: Beginner
-tuning: Standard (E A D G B E)
-duration: 4 min
-author: Contributor name
-attribution: Original exercise written by Contributor name
-license: CC0-1.0
-source: https://creativecommons.org/publicdomain/zero/1.0/
-date: 2026-12-31
-featured: false
+
+## Despliegue automático en GitHub Pages
+
+Cada `push` a la rama `main` ejecuta el flujo [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), que:
+
+1. Instala dependencias con `bun install --frozen-lockfile`.
+2. Valida tipos de Astro y el esquema de todas las fichas Markdown con `bun run check`.
+3. Genera el sitio estático en `dist/` con `bun run build`.
+4. Publica el artefacto en el entorno `github-pages` bajo `https://kikindb.github.io/open-chords/`.
+
+Los Pull Requests ejecutan [`.github/workflows/ci.yml`](.github/workflows/ci.yml) para verificar que ninguna ficha rompa el esquema o el build antes de integrarse.
+
 ---
-```
 
-`category` must be `Chord exercise` or `Tab exercise`; `level` must be `Beginner` or `Beginner+`. Use a license identifier and a direct source or license URL that honestly describes the chart's origin and permissions. Write chart notation in fenced Markdown code blocks so spacing is preserved. The two current entries are original practice exercises, not arrangements of songs.
+## Cómo colaborar
 
-## Contributions and licensing
+Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para ver la guía detallada, los ejemplos de frontmatter y las convenciones de formato.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. The repository's software and documentation are licensed under the MIT License in [LICENSE](LICENSE). That license does not automatically apply to chart content. Each chart has its own license and provenance in its frontmatter.
+- **Añadir una canción o instrumento:** abre un **Pull Request** creando `src/content/charts/<artista>/<album>/<cancion>/<instrumento>.md`.
+- **Corregir acordes, capo, tonalidad o tablaturas:** abre un **Issue** con la plantilla *Corregir canción* (o directamente desde el botón en la página de la canción).
+- **Solicitar una canción:** abre un **Issue** con la plantilla *Solicitar canción*.
 
-Contributors must submit only material they created, public-domain material, or material they are explicitly authorized to share. Do not submit copyrighted songs, lyrics, melodies, tablature, or arrangements without permission. Supply accurate creator attribution, source/provenance, and a clear content license for every chart. A pull request is a declaration that the contributor has the rights needed to share the submitted material under the stated license.
+---
+
+## Política de contenido y licencias
+
+- El código fuente y la documentación del repositorio están bajo la **Licencia MIT** ([LICENSE](LICENSE)).
+- Cada ficha musical declara su propia licencia en el frontmatter (por defecto `CC0-1.0`).
+- **Sin letras protegidas por derechos de autor:** Open Chords publica únicamente metadatos musicales, progresiones de acordes por sección, diagramas de digitación, patrones rítmicos y tablaturas de referencia comunitarias, **sin reproducir letras completas con copyright**.

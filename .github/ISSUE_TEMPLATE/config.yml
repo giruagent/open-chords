@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Guía de colaboración (Pull Requests)
+    url: https://github.com/kikindb/open-chords/blob/main/CONTRIBUTING.md
+    about: Instrucciones paso a paso para añadir canciones o versiones para otros instrumentos.
+  - name: Sitio en vivo (GitHub Pages)
+    url: https://kikindb.github.io/open-chords/
+    about: Explora el catálogo publicado de Open Chords.

@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { groupByArtist, REPO_URL } from '../../lib/catalog';
+import { getInstrumentMeta } from '../../lib/instruments';
+
+const charts = await getCollection('charts');
+const artists = groupByArtist(charts);
+const base = import.meta.env.BASE_URL;
+---
+
+<SiteLayout
+  title="Artistas — Open Chords"
+  description="Explora el catálogo de Open Chords organizado por artista y discografía."
+  activeNav="artistas"
+>
+  <section class="page-hero shell">
+    <p class="eyebrow">Directorio por artista</p>
+    <h1>Artistas en el catálogo</h1>
+    <p class="intro">
+      Cada artista agrupa sus álbumes, EPs y sencillos ordenados cronológicamente con todas las
+      versiones por instrumento disponibles.
+    </p>
+  </section>
+
+  <section class="section-band">
+    <div class="shell">
+      <div class="artist-directory-grid">
+        {artists.map((artist) => (
+          <article class="directory-card">
+            <div class="directory-card-head">
+              <div>
+                <p class="eyebrow">{artist.yearRange}</p>
+                <h2>
+                  <a href={`${base}artistas/${artist.artistSlug}/`}>{artist.artist}</a>
+                </h2>
+              </div>
+              <a class="btn btn-secondary" href={`${base}artistas/${artist.artistSlug}/`}>
+                Ver discografía →
+              </a>
+            </div>
+            <p class="directory-stats">
+              {artist.albums.length} lanzamientos · {artist.charts.length} canciones · Instrumentos:{' '}
+              {artist.instruments.map((id) => getInstrumentMeta(id).name).join(', ')}
+            </p>
+            <div class="album-cards-mini">
+              {artist.albums.map((album) => (
+                <a
+                  class="album-mini-card"
+                  href={`${base}artistas/${artist.artistSlug}/${album.albumSlug}/`}
+                >
+                  <span class="tag">{album.year} · {album.albumType}</span>
+                  <strong>{album.album}</strong>
+                  <span class="meta">{album.charts.length} canciones</span>
+                </a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="collab-callout">
+        <h2>¿Quieres agregar otro artista?</h2>
+        <p>
+          Open Chords es un repositorio abierto. Crea una carpeta para el artista y sus álbumes bajo{' '}
+          <code>src/content/charts/&lt;artista&gt;/&lt;album&gt;/</code> y abre un Pull Request.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={`${base}colaborar/`}>Ver guía de colaboración</a>
+          <a class="btn btn-ghost" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+            Ir al repositorio en GitHub ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

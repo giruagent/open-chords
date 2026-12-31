@@ -1,79 +1,275 @@
 ---
 import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import {
+  buildRequestSongIssueUrl,
+  buildSearchIndex,
+  groupByArtist,
+  REPO_URL,
+  sortCharts,
+  STATUS_LABELS,
+} from '../lib/catalog';
+import { getInstrumentMeta, INSTRUMENTS } from '../lib/instruments';
 
-const charts = (await getCollection('charts')).sort((a, b) =>
-  a.data.title.localeCompare(b.data.title),
-);
+const allCharts = sortCharts(await getCollection('charts'));
+const artists = groupByArtist(allCharts);
+const allAlbums = artists.flatMap((artist) => artist.albums);
+const activeInstruments = new Set(allCharts.map((chart) => chart.data.instrument));
+const base = import.meta.env.BASE_URL;
 ---
 
 <SiteLayout
-  title="Open Chords — an open chartroom"
-  description="A community chartroom for original guitar chord charts and tablature."
+  title="Open Chords — Acordes y tablaturas gratis, sin anuncios y open source"
+  description="Biblioteca colaborativa y gratuita de acordes y tablaturas organizada por artista, álbum e instrumento. Sin anuncios y mantenida por la comunidad en GitHub."
+  activeNav="catalogo"
 >
   <section class="hero shell" aria-labelledby="hero-title">
-    <p class="eyebrow">A small corner for guitar practice</p>
-    <h1 id="hero-title">Good charts.<br /><em>Shared openly.</em></h1>
+    <p class="eyebrow">Biblioteca comunitaria · Sin anuncios · Código abierto</p>
+    <h1 id="hero-title">Acordes y tablaturas.<br /><em>Abiertos para todos.</em></h1>
     <p class="intro">
-      A growing shelf of clear, community-made chord charts and tablature. Find a small idea, pick
-      up your guitar, and make a little room to play.
+      Un catálogo estático y gratuito organizado por artista, álbum e instrumento. Diseñado para
+      tocar sin distracciones, transponer al instante y crecer con Pull Requests e Issues de la
+      comunidad.
     </p>
-    <p class="hero-note"><span aria-hidden="true"></span>Original exercises to get the room started</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#catalogo">Explorar catálogo</a>
+      <a class="btn btn-secondary" href={`${base}artistas/`}>Ver por artista y álbum</a>
+      <a class="btn btn-ghost" href={`${base}colaborar/`}>Añadir canción (PR)</a>
+    </div>
+    <dl class="stats-bar" aria-label="Resumen del catálogo">
+      <div class="stat">
+        <dt>Fichas</dt>
+        <dd>{allCharts.length}</dd>
+      </div>
+      <div class="stat">
+        <dt>Artistas</dt>
+        <dd>{artists.length}</dd>
+      </div>
+      <div class="stat">
+        <dt>Álbumes y lanzamientos</dt>
+        <dd>{allAlbums.length}</dd>
+      </div>
+      <div class="stat">
+        <dt>Instrumentos soportados</dt>
+        <dd>{INSTRUMENTS.length} <span class="stat-sub">({activeInstruments.size} activo)</span></dd>
+      </div>
+    </dl>
   </section>
 
-  <section class="catalog" aria-labelledby="catalog-title">
+  <section class="artist-strip shell" aria-labelledby="artists-strip-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Navegación rápida</p>
+        <h2 id="artists-strip-title">Artistas y discografías</h2>
+      </div>
+      <a class="text-link" href={`${base}artistas/`}>Ver directorio completo →</a>
+    </div>
+    <div class="artist-grid">
+      {artists.map((artist) => (
+        <article class="artist-card">
+          <div class="artist-card-top">
+            <span class="pill">{artist.yearRange}</span>
+            <span class="meta">{artist.albums.length} lanzamientos · {artist.charts.length} canciones</span>
+          </div>
+          <h3>
+            <a href={`${base}artistas/${artist.artistSlug}/`}>{artist.artist}</a>
+          </h3>
+          <ul class="album-chip-list" aria-label={`Álbumes de ${artist.artist}`}>
+            {artist.albums.map((album) => (
+              <li>
+                <a class="chip" href={`${base}artistas/${artist.artistSlug}/${album.albumSlug}/`}>
+                  {album.album} <span class="chip-year">{album.year}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
     <div class="shell">
       <div class="catalog-head">
         <div>
-          <p class="eyebrow">The chart shelf</p>
-          <h2 id="catalog-title">Browse the room</h2>
+          <p class="eyebrow">Buscador del catálogo</p>
+          <h2 id="catalog-title">Todas las canciones</h2>
         </div>
-        <span class="catalog-count">{charts.length.toString().padStart(2, '0')} charts · open shelf</span>
+        <span class="catalog-count">
+          {String(allCharts.length).padStart(2, '0')} fichas · guitarra y multi-instrumento
+        </span>
       </div>
 
-      <search class="search-wrap">
-        <form action={import.meta.env.BASE_URL} method="get" id="chart-search-form">
-          <label class="search-label" for="chart-search">
-            Search by title, type, level, tuning, or description
-          </label>
-          <div class="search-box">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input
-              id="chart-search"
-              type="search"
-              name="q"
-              placeholder="Try “beginner” or “string walk”…"
-              autocomplete="off"
-            />
+      <search class="search-panel">
+        <form action={base} method="get" id="catalog-search-form" class="search-form">
+          <div class="search-main">
+            <label class="search-label" for="chart-search">
+              Buscar por canción, artista, álbum, año, tonalidad, capo o etiqueta
+            </label>
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input
+                id="chart-search"
+                type="search"
+                name="q"
+                placeholder="Ej. “Plural siendo singular”, “Sarajevo”, “capo 2”, “Am”…"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="search"
+              />
+            </div>
+          </div>
+
+          <div class="filters-grid">
+            <div class="filter-field">
+              <label for="filter-artist">Artista</label>
+              <select id="filter-artist" name="artista">
+                <option value="">Todos los artistas</option>
+                {artists.map((artist) => (
+                  <option value={artist.artistSlug}>
+                    {artist.artist} ({artist.charts.length})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-album">Álbum / Lanzamiento</label>
+              <select id="filter-album" name="album">
+                <option value="">Todos los álbumes</option>
+                {allAlbums.map((album) => (
+                  <option value={album.albumSlug} data-artist={album.artistSlug}>
+                    {album.album} ({album.year}) — {album.charts.length}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-instrument">Instrumento</label>
+              <select id="filter-instrument" name="instrumento">
+                <option value="">Todos los instrumentos</option>
+                {INSTRUMENTS.map((inst) => {
+                  const count = allCharts.filter((c) => c.data.instrument === inst.id).length;
+                  return (
+                    <option value={inst.id}>
+                      {inst.name} ({count})
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-type">Formato</label>
+              <select id="filter-type" name="tipo">
+                <option value="">Todos</option>
+                <option value="Acordes">Acordes</option>
+                <option value="Tablatura">Tablatura</option>
+                <option value="Acordes y tablatura">Acordes y tablatura</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-level">Dificultad</label>
+              <select id="filter-level" name="nivel">
+                <option value="">Todas</option>
+                <option value="Principiante">Principiante</option>
+                <option value="Intermedio">Intermedio</option>
+                <option value="Avanzado">Avanzado</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="sort-charts">Ordenar por</label>
+              <select id="sort-charts" name="orden">
+                <option value="album">Álbum y número de pista</option>
+                <option value="year-desc">Año (más reciente primero)</option>
+                <option value="title">Título (A–Z)</option>
+                <option value="level">Dificultad</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="search-footer">
+            <p class="results" id="search-status" role="status" aria-live="polite" aria-atomic="true">
+              Mostrando las {allCharts.length} fichas del catálogo
+            </p>
+            <button type="button" id="clear-filters" class="btn-link" hidden>
+              Limpiar filtros
+            </button>
           </div>
         </form>
-        <p class="results" id="search-status" role="status" aria-atomic="true">
-          Showing {charts.length} charts
-        </p>
       </search>
 
       <div class="chart-list" id="chart-list">
-        {charts.map((chart, index) => (
-          <a
-            class="chart-row"
-            href={`${import.meta.env.BASE_URL}charts/${chart.id}/`}
-            data-search={`${chart.data.title} ${chart.data.description} ${chart.data.category} ${chart.data.level} ${chart.data.tuning} ${chart.data.author}`}
-          >
-            <span class="index-mark" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <span class="row-content">
-              <span class="tag">{chart.data.category} · {chart.data.level}</span>
-              <h3>{chart.data.title}</h3>
-              <p>{chart.data.description}</p>
-            </span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </a>
-        ))}
-        <p class="empty" id="empty-state" hidden>
-          No charts match that search. Try a different word or clear the field.
-        </p>
+        {allCharts.map((chart, index) => {
+          const inst = getInstrumentMeta(chart.data.instrument);
+          return (
+            <a
+              class="chart-row"
+              href={`${base}charts/${chart.id}/`}
+              data-default-order={index}
+              data-search={buildSearchIndex(chart)}
+              data-artist={chart.data.artistSlug}
+              data-album={chart.data.albumSlug}
+              data-instrument={chart.data.instrument}
+              data-level={chart.data.level}
+              data-type={chart.data.chartType}
+              data-year={chart.data.year}
+              data-track={chart.data.track ?? 999}
+              data-title={chart.data.title}
+            >
+              <span class="index-mark" aria-hidden="true">
+                {chart.data.track ? String(chart.data.track).padStart(2, '0') : '—'}
+              </span>
+              <span class="row-content">
+                <span class="row-badges">
+                  <span class="tag">{chart.data.album} ({chart.data.year})</span>
+                  <span class="badge badge-inst">{inst.shortName}</span>
+                  <span class="badge badge-key">Tono {chart.data.key}</span>
+                  {chart.data.capo > 0 && (
+                    <span class="badge badge-capo">Capo {chart.data.capo}</span>
+                  )}
+                </span>
+                <h3>
+                  {chart.data.title}
+                  {chart.data.featuring && (
+                    <span class="feat"> (con {chart.data.featuring})</span>
+                  )}
+                </h3>
+                <p class="row-meta-line">
+                  <span>{chart.data.artist}</span> · <span>{chart.data.chartType}</span> ·{' '}
+                  <span>{chart.data.level}</span> ·{' '}
+                  <span class={`status-text status-${chart.data.status}`}>
+                    {STATUS_LABELS[chart.data.status]}
+                  </span>
+                </p>
+              </span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          );
+        })}
+        <div class="empty" id="empty-state" hidden>
+          <p>
+            No encontramos fichas con esos filtros. Prueba con otro término, limpia los filtros o
+            colabora añadiendo la canción al repositorio.
+          </p>
+          <div class="empty-actions">
+            <a class="btn btn-secondary" href={buildRequestSongIssueUrl()} target="_blank" rel="noopener noreferrer">
+              Solicitar canción (Issue) ↗
+            </a>
+            <a class="btn btn-ghost" href={`${REPO_URL}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">
+              Cómo enviar un PR ↗
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
+
   <script>
     import '../scripts/chart-search';
   </script>

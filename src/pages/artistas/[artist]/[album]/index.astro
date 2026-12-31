@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+import { groupByArtist, STATUS_LABELS } from '../../../../lib/catalog';
+import { getInstrumentMeta } from '../../../../lib/instruments';
+
+export async function getStaticPaths() {
+  const charts = await getCollection('charts');
+  const artists = groupByArtist(charts);
+  return artists.flatMap((artist) =>
+    artist.albums.map((album) => ({
+      params: { artist: artist.artistSlug, album: album.albumSlug },
+      props: { artist, album },
+    })),
+  );
+}
+
+const { artist, album } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<SiteLayout
+  title={`${album.album} (${album.year}) — ${artist.artist} | Open Chords`}
+  description={`Acordes y tablaturas del lanzamiento ${album.album} (${album.year}) de ${artist.artist}. ${album.charts.length} canciones disponibles.`}
+  activeNav="artistas"
+>
+  <section class="page-hero shell">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href={base}>Catálogo</a></li>
+        <li><a href={`${base}artistas/`}>Artistas</a></li>
+        <li><a href={`${base}artistas/${artist.artistSlug}/`}>{artist.artist}</a></li>
+        <li aria-current="page">{album.album}</li>
+      </ol>
+    </nav>
+    <p class="eyebrow">{album.albumType} · {album.year}</p>
+    <h1>{album.album}</h1>
+    <p class="intro">
+      {artist.artist} · {album.charts.length} canciones · Instrumentos:{' '}
+      {album.instruments.map((id) => getInstrumentMeta(id).name).join(', ')}.
+    </p>
+  </section>
+
+  <section class="section-band">
+    <div class="shell">
+      <ol class="tracklist tracklist-standalone">
+        {album.charts.map((chart) => {
+          const inst = getInstrumentMeta(chart.data.instrument);
+          return (
+            <li>
+              <a class="track-row" href={`${base}charts/${chart.id}/`}>
+                <span class="track-num">
+                  {chart.data.track ? String(chart.data.track).padStart(2, '0') : '—'}
+                </span>
+                <span class="track-main">
+                  <strong>
+                    {chart.data.title}
+                    {chart.data.featuring && (
+                      <span class="feat"> (con {chart.data.featuring})</span>
+                    )}
+                  </strong>
+                  <span class="track-sub">
+                    {inst.shortName} · {chart.data.tuning}
+                    {chart.data.bpm ? ` · ${chart.data.bpm} BPM` : ''}
+                    {chart.data.duration ? ` · ${chart.data.duration}` : ''}
+                  </span>
+                </span>
+                <span class="track-pills">
+                  <span class="badge badge-key">Tono {chart.data.key}</span>
+                  {chart.data.capo > 0 && (
+                    <span class="badge badge-capo">Capo {chart.data.capo}</span>
+                  )}
+                  <span class={`badge badge-status status-${chart.data.status}`}>
+                    {STATUS_LABELS[chart.data.status]}
+                  </span>
+                </span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+
+      <div class="album-back-row">
+        <a class="btn btn-secondary" href={`${base}artistas/${artist.artistSlug}/`}>
+          ← Volver a la discografía de {artist.artist}
+        </a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

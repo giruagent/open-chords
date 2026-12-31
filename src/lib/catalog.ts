@@ -1,0 +1,176 @@
+import type { CollectionEntry } from 'astro:content';
+import { getInstrumentMeta, type InstrumentId } from './instruments';
+
+export const REPO_OWNER = 'kikindb';
+export const REPO_NAME = 'open-chords';
+export const REPO_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}`;
+export const SITE_URL = `https://${REPO_OWNER}.github.io/${REPO_NAME}/`;
+
+export type ChartEntry = CollectionEntry<'charts'>;
+
+export interface AlbumGroup {
+  artist: string;
+  artistSlug: string;
+  album: string;
+  albumSlug: string;
+  albumType: ChartEntry['data']['albumType'];
+  year: number;
+  charts: ChartEntry[];
+  instruments: InstrumentId[];
+}
+
+export interface ArtistGroup {
+  artist: string;
+  artistSlug: string;
+  albums: AlbumGroup[];
+  charts: ChartEntry[];
+  instruments: InstrumentId[];
+  yearRange: string;
+}
+
+export const STATUS_LABELS: Record<ChartEntry['data']['status'], string> = {
+  verificado: 'Verificado',
+  comunidad: 'Comunidad',
+  borrador: 'Borrador abierto',
+};
+
+export function normalizeText(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase('es')
+    .replace(/[¿¡'".,:;()[\]!?]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function sortCharts(charts: ChartEntry[]): ChartEntry[] {
+  return [...charts].sort((a, b) => {
+    const artistCmp = a.data.artist.localeCompare(b.data.artist, 'es');
+    if (artistCmp !== 0) return artistCmp;
+    if (a.data.year !== b.data.year) return a.data.year - b.data.year;
+    const albumCmp = a.data.album.localeCompare(b.data.album, 'es');
+    if (albumCmp !== 0) return albumCmp;
+    const trackA = a.data.track ?? 999;
+    const trackB = b.data.track ?? 999;
+    if (trackA !== trackB) return trackA - trackB;
+    return a.data.title.localeCompare(b.data.title, 'es');
+  });
+}
+
+export function getSongKey(chart: ChartEntry): string {
+  return `${chart.data.artistSlug}/${chart.data.albumSlug}/${normalizeText(chart.data.title)}`;
+}
+
+export function groupByArtist(charts: ChartEntry[]): ArtistGroup[] {
+  const sorted = sortCharts(charts);
+  const artistMap = new Map<string, ChartEntry[]>();
+
+  for (const chart of sorted) {
+    const list = artistMap.get(chart.data.artistSlug) ?? [];
+    list.push(chart);
+    artistMap.set(chart.data.artistSlug, list);
+  }
+
+  const artists: ArtistGroup[] = [];
+  for (const [artistSlug, artistCharts] of artistMap.entries()) {
+    const albumMap = new Map<string, ChartEntry[]>();
+    for (const chart of artistCharts) {
+      const list = albumMap.get(chart.data.albumSlug) ?? [];
+      list.push(chart);
+      albumMap.set(chart.data.albumSlug, list);
+    }
+
+    const albums: AlbumGroup[] = [...albumMap.entries()]
+      .map(([albumSlug, albumCharts]) => {
+        const first = albumCharts[0].data;
+        const instruments = [...new Set(albumCharts.map((c) => c.data.instrument))];
+        return {
+          artist: first.artist,
+          artistSlug,
+          album: first.album,
+          albumSlug,
+          albumType: first.albumType,
+          year: first.year,
+          charts: sortCharts(albumCharts),
+          instruments,
+        };
+      })
+      .sort((a, b) => {
+        if (a.year !== b.year) return a.year - b.year;
+        return a.album.localeCompare(b.album, 'es');
+      });
+
+    const years = albums.map((a) => a.year);
+    const minYear = Math.min(...years);
+    const maxYear = Math.max(...years);
+    const yearRange = minYear === maxYear ? `${minYear}` : `${minYear}–${maxYear}`;
+
+    artists.push({
+      artist: artistCharts[0].data.artist,
+      artistSlug,
+      albums,
+      charts: artistCharts,
+      instruments: [...new Set(artistCharts.map((c) => c.data.instrument))],
+      yearRange,
+    });
+  }
+
+  return artists.sort((a, b) => a.artist.localeCompare(b.artist, 'es'));
+}
+
+export function buildSearchIndex(chart: ChartEntry): string {
+  const inst = getInstrumentMeta(chart.data.instrument);
+  const parts = [
+    chart.data.title,
+    chart.data.artist,
+    chart.data.album,
+    String(chart.data.year),
+    chart.data.albumType,
+    chart.data.featuring ?? '',
+    inst.name,
+    chart.data.instrument,
+    chart.data.instrumentDetail ?? '',
+    chart.data.chartType,
+    chart.data.level,
+    chart.data.key,
+    chart.data.tuning,
+    chart.data.capo > 0 ? `capo ${chart.data.capo} traste ${chart.data.capo}` : 'sin capo',
+    chart.data.tags.join(' '),
+    chart.data.description,
+    STATUS_LABELS[chart.data.status],
+  ];
+  return normalizeText(parts.join(' '));
+}
+
+export function buildCorrectionIssueUrl(chart: ChartEntry): string {
+  const inst = getInstrumentMeta(chart.data.instrument);
+  const filePath = `src/content/charts/${chart.id}.md`;
+  const params = new URLSearchParams({
+    template: 'corregir-cancion.yml',
+    title: `[Corrección] ${chart.data.artist} - ${chart.data.title} (${inst.name})`,
+    song: `${chart.data.artist} — ${chart.data.title} (${chart.data.album}, ${chart.data.year})`,
+    instrument: inst.name,
+    file: filePath,
+  });
+  return `${REPO_URL}/issues/new?${params.toString()}`;
+}
+
+export function buildEditChartUrl(chart: ChartEntry): string {
+  return `${REPO_URL}/edit/main/src/content/charts/${chart.id}.md`;
+}
+
+export function buildAddInstrumentUrl(chart: ChartEntry): string {
+  const dir = chart.id.split('/').slice(0, -1).join('/');
+  const params = new URLSearchParams({
+    filename: `src/content/charts/${dir}/<instrumento>.md`,
+  });
+  return `${REPO_URL}/new/main?${params.toString()}`;
+}
+
+export function buildRequestSongIssueUrl(): string {
+  const params = new URLSearchParams({
+    template: 'solicitar-cancion.yml',
+  });
+  return `${REPO_URL}/issues/new?${params.toString()}`;
+}

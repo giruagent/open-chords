@@ -1,0 +1,66 @@
+name: Corregir canción o tablatura
+description: Reporta acordes incorrectos, tonalidad, capo, afinación, tablatura o metadatos de una canción del catálogo.
+title: "[Corrección] Artista - Canción (Instrumento)"
+labels: ["correccion", "catalogo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por ayudar a mejorar la precisión del catálogo de **Open Chords**.
+        Recuerda **no pegar letras completas** con derechos de autor; enfócate en acordes, secciones y tablaturas.
+
+  - type: input
+    id: song
+    attributes:
+      label: Canción y artista
+      placeholder: "Ej. José Madero — Plural siendo singular (Carmesí, 2016)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: instrument
+    attributes:
+      label: Instrumento
+      options:
+        - Guitarra
+        - Bajo
+        - Ukulele
+        - Piano / Teclado
+        - Mandolina
+        - Banjo
+        - Charango
+        - Cuatro / Requinto
+        - Acordeón
+        - Otro
+    validations:
+      required: true
+
+  - type: input
+    id: file
+    attributes:
+      label: Archivo en el repositorio (opcional)
+      placeholder: "src/content/charts/jose-madero/carmesi/plural-siendo-singular/guitarra.md"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: issue_type
+    attributes:
+      label: ¿Qué necesita corregirse?
+      options:
+        - label: Acordes o progresión armónica
+        - label: Tonalidad o posición de capo
+        - label: Afinación o tempo (BPM)
+        - label: Tablatura / riff / solo
+        - label: Metadatos (álbum, año, pista, título)
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Detalle de la corrección propuesta
+      description: Indica la sección ([Intro], [Verso], [Coro], etc.) y los acordes o ajustes sugeridos.
+      placeholder: |
+        En el [Coro], el segundo acorde suena mejor como Em7 en lugar de Em.
+        Tonalidad real: ...
+    validations:
+      required: true

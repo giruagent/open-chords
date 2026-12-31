@@ -1,0 +1,144 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { buildRequestSongIssueUrl, REPO_URL } from '../../lib/catalog';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<SiteLayout
+  title="Colaborar — Open Chords"
+  description="Aprende a añadir canciones y versiones por instrumento con Pull Requests o reportar correcciones de acordes mediante Issues en GitHub."
+  activeNav="colaborar"
+>
+  <section class="page-hero shell">
+    <p class="eyebrow">Comunidad abierta en GitHub</p>
+    <h1>Cómo colaborar en Open Chords</h1>
+    <p class="intro">
+      Open Chords se mantiene 100 % en GitHub y se despliega automáticamente en GitHub Pages en
+      cada cambio aceptado en <code>main</code>. Puedes sumar canciones, corregir acordes o aportar
+      nuevos instrumentos.
+    </p>
+    <div class="hero-actions">
+      <a
+        class="btn btn-primary"
+        href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Leer CONTRIBUTING.md ↗
+      </a>
+      <a
+        class="btn btn-secondary"
+        href={buildRequestSongIssueUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Solicitar una canción (Issue) ↗
+      </a>
+      <a
+        class="btn btn-ghost"
+        href={`${REPO_URL}/issues/new?template=corregir-cancion.yml`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Reportar corrección (Issue) ↗
+      </a>
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="shell collab-grid">
+      <article class="prose">
+        <h2>1. Añadir una canción o un instrumento (Pull Request)</h2>
+        <p>
+          Cada ficha es un archivo Markdown organizado por artista, álbum, canción e instrumento:
+        </p>
+        <pre tabindex="0" role="region" aria-label="Estructura de carpetas para fichas"><code>src/content/charts/&lt;artista&gt;/&lt;album&gt;/&lt;cancion&gt;/&lt;instrumento&gt;.md
+
+Ejemplo:
+src/content/charts/jose-madero/carmesi/plural-siendo-singular/guitarra.md
+src/content/charts/jose-madero/carmesi/plural-siendo-singular/ukulele.md
+src/content/charts/jose-madero/carmesi/plural-siendo-singular/bajo.md</code></pre>
+        <p>
+          Al agregar un archivo con otro nombre de instrumento en la misma carpeta, el sitio
+          genera automáticamente un selector de versiones en la página de la canción.
+        </p>
+
+        <h2>2. Reportar errores o proponer mejoras (Issues)</h2>
+        <p>
+          En la parte lateral de cada canción encontrarás el botón{' '}
+          <strong>Reportar corrección (Issue)</strong>, que prellena el formulario de GitHub con el
+          nombre de la canción, el instrumento y la ruta exacta del archivo. Úsalo para señalar:
+        </p>
+        <ul>
+          <li>Acordes incorrectos, tonalidad real o posición de capo.</li>
+          <li>Secciones faltantes (intro, puente, solo, outro) o tablaturas de riffs.</li>
+          <li>Errores de afinación, tempo (BPM) o metadatos del álbum.</li>
+        </ul>
+
+        <h2>3. Política de contenido sin letras con copyright</h2>
+        <p>
+          Para mantener el proyecto legal, libre y sostenible como código abierto, las fichas de
+          Open Chords se enfocan en <strong>progresiones armónicas por sección</strong>, diagramas
+          de acordes, patrones de rasgueo, guías rítmicas y tablaturas originales de referencia,{' '}
+          <strong>sin reproducir letras completas protegidas por derechos de autor</strong>.
+        </p>
+
+        <h2>4. Validación automática antes de desplegar</h2>
+        <p>
+          Todos los Pull Requests pasan por GitHub Actions (<code>bun run check</code> y{' '}
+          <code>bun run build</code>) para validar el esquema del frontmatter, los enlaces y la
+          compilación estática antes de integrarse y publicarse en GitHub Pages.
+        </p>
+      </article>
+
+      <aside class="facts" aria-labelledby="collab-links-title">
+        <h2 id="collab-links-title">Accesos rápidos</h2>
+        <dl>
+          <div class="fact">
+            <dt>Repositorio</dt>
+            <dd>
+              <a class="source-link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+                kikindb/open-chords ↗
+              </a>
+            </dd>
+          </div>
+          <div class="fact">
+            <dt>Plantilla de corrección</dt>
+            <dd>
+              <a
+                class="source-link"
+                href={`${REPO_URL}/issues/new?template=corregir-cancion.yml`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir Issue de corrección ↗
+              </a>
+            </dd>
+          </div>
+          <div class="fact">
+            <dt>Solicitar canción</dt>
+            <dd>
+              <a
+                class="source-link"
+                href={buildRequestSongIssueUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir Issue de solicitud ↗
+              </a>
+            </dd>
+          </div>
+          <div class="fact">
+            <dt>Instrumentos admitidos</dt>
+            <dd>
+              <a class="source-link" href={`${base}instrumentos/`}>
+                Ver lista completa →
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</SiteLayout>
