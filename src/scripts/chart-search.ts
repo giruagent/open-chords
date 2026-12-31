@@ -1,4 +1,4 @@
-export {};
+import { t } from '../lib/i18n';
 
 function normalizeText(value: string): string {
   return value
@@ -26,6 +26,12 @@ const emptyEl = document.querySelector<HTMLElement>('#empty-state');
 const rows = listEl ? [...listEl.querySelectorAll<HTMLElement>('.chart-row')] : [];
 
 let announceTimer: number | undefined;
+
+function syncAllSelects() {
+  for (const sel of [artistSelect, albumSelect, instrumentSelect, levelSelect, typeSelect, sortSelect]) {
+    sel?.dispatchEvent(new CustomEvent('ss:sync'));
+  }
+}
 
 function syncUrlParams() {
   const params = new URLSearchParams();
@@ -60,6 +66,7 @@ function updateAlbumOptions() {
   ) {
     albumSelect.value = '';
   }
+  albumSelect.dispatchEvent(new CustomEvent('ss:sync'));
 }
 
 function sortRows(mode: string) {
@@ -81,7 +88,6 @@ function sortRows(mode: string) {
       if (diff !== 0) return diff;
       return (a.dataset.title ?? '').localeCompare(b.dataset.title ?? '', 'es');
     }
-    // Default: album chronological + track order
     return Number(a.dataset.defaultOrder ?? 0) - Number(b.dataset.defaultOrder ?? 0);
   });
 
@@ -138,9 +144,12 @@ function applyFilters(syncUrl = true) {
     window.clearTimeout(announceTimer);
     announceTimer = window.setTimeout(() => {
       statusEl.textContent = hasFilters
-        ? `${visible} de ${rows.length} ${visible === 1 ? 'ficha encontrada' : 'fichas encontradas'}`
-        : `Mostrando las ${rows.length} fichas del catálogo`;
-    }, 120);
+        ? t(visible === 1 ? 'search.statusFilteredOne' : 'search.statusFilteredMany', {
+            visible,
+            total: rows.length,
+          })
+        : t('search.statusAll', { total: rows.length });
+    }, 80);
   }
 
   if (syncUrl) syncUrlParams();
@@ -171,6 +180,7 @@ if (input && rows.length > 0) {
   if (levelSelect && initialLevel) levelSelect.value = initialLevel;
   if (typeSelect && initialType) typeSelect.value = initialType;
   if (sortSelect && initialSort) sortSelect.value = initialSort;
+  syncAllSelects();
 
   input.addEventListener('input', () => applyFilters(true));
   artistSelect?.addEventListener('change', () => {
@@ -192,8 +202,14 @@ if (input && rows.length > 0) {
     if (levelSelect) levelSelect.value = '';
     if (typeSelect) typeSelect.value = '';
     if (sortSelect) sortSelect.value = 'album';
+    syncAllSelects();
     applyFilters(true);
     input.focus();
+  });
+
+  window.addEventListener('open-chords:lang-change', () => {
+    applyFilters(false);
+    syncAllSelects();
   });
 
   if (

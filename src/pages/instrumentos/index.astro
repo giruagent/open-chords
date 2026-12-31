@@ -13,13 +13,13 @@ const base = import.meta.env.BASE_URL;
   description="Open Chords admite guitarra, bajo, ukulele, piano, mandolina, banjo, charango, cuatro, acordeón y cualquier instrumento con acordes o tablaturas."
   activeNav="instrumentos"
 >
-  <section class="page-hero shell">
-    <p class="eyebrow">Arquitectura multi-instrumento</p>
-    <h1>Instrumentos soportados</h1>
-    <p class="intro">
+  <section class="page-hero shell" data-i18n-title="page.instruments.title">
+    <p class="eyebrow" data-i18n="instruments.eyebrow">Arquitectura multi-instrumento</p>
+    <h1 data-i18n="instruments.h1">Instrumentos soportados</h1>
+    <p class="intro" data-i18n="instruments.intro">
       Cada canción puede tener múltiples versiones en paralelo —una por instrumento— dentro de su
-      misma carpeta. Actualmente el catálogo inicia con versiones de <strong>Guitarra</strong>, y
-      cualquier colaborador puede añadir versiones para otros instrumentos mediante Pull Request.
+      misma carpeta. Actualmente el catálogo inicia con versiones de Guitarra, y cualquier
+      colaborador puede añadir versiones para otros instrumentos mediante Pull Request.
     </p>
   </section>
 
@@ -32,25 +32,41 @@ const base = import.meta.env.BASE_URL;
             <article class="instrument-card">
               <div class="instrument-card-top">
                 <span class="tag">{inst.id}</span>
-                <span class={`badge ${count > 0 ? 'badge-inst' : 'badge-muted'}`}>
-                  {count > 0 ? `${count} fichas` : 'Abierto a PRs'}
-                </span>
+                {count > 0 ? (
+                  <span
+                    class="badge badge-inst"
+                    data-i18n="instruments.chartsCount"
+                    data-i18n-args={JSON.stringify({ count })}
+                  >
+                    {count} fichas
+                  </span>
+                ) : (
+                  <span class="badge badge-muted" data-i18n="instruments.openPrs">
+                    Abierto a PRs
+                  </span>
+                )}
               </div>
-              <h2>{inst.name}</h2>
+              <h2 data-i18n-term={inst.name}>{inst.name}</h2>
               <p>{inst.description}</p>
               <dl class="mini-dl">
                 <div>
-                  <dt>Afinación habitual</dt>
-                  <dd>{inst.defaultTuning}</dd>
+                  <dt data-i18n="instruments.defaultTuning">Afinación habitual</dt>
+                  <dd data-i18n-term={inst.defaultTuning}>{inst.defaultTuning}</dd>
                 </div>
                 <div>
-                  <dt>Notación</dt>
+                  <dt data-i18n="instruments.notation">Notación</dt>
                   <dd>{inst.notation}</dd>
                 </div>
               </dl>
               <div class="instrument-card-foot">
                 {count > 0 ? (
-                  <a class="text-link" href={`${base}buscar/?instrumento=${inst.id}`}>
+                  <a
+                    class="text-link"
+                    href={`${base}buscar/?instrumento=${inst.id}`}
+                    data-i18n="instruments.explore"
+                    data-i18n-args={JSON.stringify({ name: inst.shortName })}
+                    data-i18n-translate-name="1"
+                  >
                     Explorar fichas de {inst.shortName} →
                   </a>
                 ) : (
@@ -59,6 +75,9 @@ const base = import.meta.env.BASE_URL;
                     href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-i18n="instruments.addFirst"
+                    data-i18n-args={JSON.stringify({ name: inst.shortName })}
+                    data-i18n-translate-name="1"
                   >
                     Añadir primera versión de {inst.shortName} (PR) ↗
                   </a>

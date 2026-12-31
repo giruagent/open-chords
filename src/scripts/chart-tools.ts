@@ -4,6 +4,7 @@ import {
   parseFretString,
   type ChordVoicing,
 } from '../lib/chords';
+import { t, translateTerm } from '../lib/i18n';
 
 const SHARP_SCALE = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const FLAT_SCALE = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
@@ -234,9 +235,7 @@ if (prose) {
       leftyToggleBtn.classList.toggle('is-active', leftHanded);
     }
     if (diagramsSub) {
-      diagramsSub.textContent = leftHanded
-        ? 'Guitarra (Zurdo) · e B G D A E'
-        : 'Guitarra · E A D G B e';
+      diagramsSub.textContent = leftHanded ? t('chart.diagramsSubLefty') : t('chart.diagramsSub');
     }
   }
 
@@ -247,7 +246,7 @@ if (prose) {
       diagramsGrid.hidden = false;
       if (diagramsToggleBtn) {
         diagramsToggleBtn.setAttribute('aria-expanded', 'true');
-        diagramsToggleBtn.textContent = 'Ocultar';
+        diagramsToggleBtn.textContent = t('chart.hide');
       }
     }
     const cards = [...diagramsGrid.querySelectorAll<HTMLElement>('.chord-card')];
@@ -278,7 +277,7 @@ if (prose) {
     if (voicing.label) {
       const badge = document.createElement('span');
       badge.className = 'chord-card-label';
-      badge.textContent = voicing.label;
+      badge.textContent = translateTerm(voicing.label);
       head.appendChild(badge);
     }
     card.appendChild(head);
@@ -289,11 +288,8 @@ if (prose) {
       const cycleBtn = document.createElement('button');
       cycleBtn.type = 'button';
       cycleBtn.className = 'chord-variant-btn';
-      cycleBtn.textContent = `Posición ${idx + 1}/${voicings.length} ↻`;
-      cycleBtn.setAttribute(
-        'aria-label',
-        `Cambiar digitación de ${chord} (actualmente ${idx + 1} de ${voicings.length})`,
-      );
+      cycleBtn.textContent = t('chart.position', { idx: idx + 1, total: voicings.length });
+      cycleBtn.setAttribute('aria-label', `${chord} (${idx + 1}/${voicings.length})`);
       cycleBtn.addEventListener('click', () => {
         voicingIndexByChord.set(chord, (idx + 1) % voicings.length);
         renderChordCardContent(card, chord, voicings);
@@ -325,7 +321,7 @@ if (prose) {
         btn.className = 'chord-pill';
         btn.dataset.chord = chord;
         btn.textContent = chord;
-        btn.setAttribute('aria-label', `Ver diagrama del acorde ${chord}`);
+        btn.setAttribute('aria-label', chord);
         btn.addEventListener('click', () => highlightChordCard(chord));
         chordStrip.appendChild(btn);
       }
@@ -360,7 +356,7 @@ if (prose) {
 
     if (transposeReadout) {
       const sign = semitones > 0 ? `+${semitones}` : `${semitones}`;
-      transposeReadout.textContent = semitones === 0 ? 'Original (0)' : `${sign} st`;
+      transposeReadout.textContent = semitones === 0 ? t('chart.original') : `${sign} st`;
     }
 
     if (keyReadout && baseKey) {
@@ -392,7 +388,7 @@ if (prose) {
     diagramsCollapsed = !diagramsCollapsed;
     diagramsGrid.hidden = diagramsCollapsed;
     diagramsToggleBtn.setAttribute('aria-expanded', String(!diagramsCollapsed));
-    diagramsToggleBtn.textContent = diagramsCollapsed ? 'Mostrar' : 'Ocultar';
+    diagramsToggleBtn.textContent = diagramsCollapsed ? t('chart.show') : t('chart.hide');
   });
 
   transposeDownBtn?.addEventListener('click', () => {
@@ -522,11 +518,11 @@ if (prose) {
       if (labelText) {
         scrollToggleLabel.textContent = labelText;
       } else if (nextState === 'playing') {
-        scrollToggleLabel.textContent = 'Pausar';
+        scrollToggleLabel.textContent = t('chart.pause');
       } else if (nextState === 'paused') {
-        scrollToggleLabel.textContent = 'Reanudar';
+        scrollToggleLabel.textContent = t('chart.resume');
       } else {
-        scrollToggleLabel.textContent = 'Auto-scroll';
+        scrollToggleLabel.textContent = t('chart.autoscroll');
       }
     }
   }
@@ -572,7 +568,6 @@ if (prose) {
   function beginScrolling() {
     const maxScroll = getMaxScroll();
     let currentY = getScrollTop();
-    // If already at the bottom when tapping Play, restart from top cleanly
     if (maxScroll > 0 && currentY >= maxScroll - 8) {
       setInstantScrollTop(0);
       currentY = 0;
@@ -591,7 +586,7 @@ if (prose) {
       return;
     }
     let remaining = 3;
-    setDockState('countdown', `En ${remaining}…`);
+    setDockState('countdown', t('chart.countdown', { n: remaining }));
     window.clearInterval(countdownTimer);
     countdownTimer = window.setInterval(() => {
       remaining -= 1;
@@ -599,10 +594,24 @@ if (prose) {
         window.clearInterval(countdownTimer);
         beginScrolling();
       } else {
-        setDockState('countdown', `En ${remaining}…`);
+        setDockState('countdown', t('chart.countdown', { n: remaining }));
       }
     }, 1000);
   }
+
+  window.addEventListener('open-chords:lang-change', () => {
+    updateLeftyUi();
+    if (diagramsToggleBtn) {
+      diagramsToggleBtn.textContent = diagramsCollapsed ? t('chart.show') : t('chart.hide');
+    }
+    if (transposeReadout && semitones === 0) {
+      transposeReadout.textContent = t('chart.original');
+    }
+    renderChordStripAndDiagrams();
+    if (state !== 'countdown') {
+      setDockState(state);
+    }
+  });
 
   scrollToggleBtn?.addEventListener('click', () => {
     if (state === 'playing' || state === 'countdown') {

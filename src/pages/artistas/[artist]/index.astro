@@ -23,20 +23,30 @@ const base = import.meta.env.BASE_URL;
   activeNav="artistas"
 >
   <section class="page-hero shell">
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
-        <li><a href={base}>Catálogo</a></li>
-        <li><a href={`${base}artistas/`}>Artistas</a></li>
+        <li><a href={base} data-i18n="crumb.catalog">Catálogo</a></li>
+        <li><a href={`${base}artistas/`} data-i18n="crumb.artists">Artistas</a></li>
         <li aria-current="page">{artist.artist}</li>
       </ol>
     </nav>
-    <p class="eyebrow">Discografía · {artist.yearRange}</p>
+    <p class="eyebrow" data-i18n="artist.discography" data-i18n-args={JSON.stringify({ range: artist.yearRange })}>
+      Discografía · {artist.yearRange}
+    </p>
     <h1>{artist.artist}</h1>
-    <p class="intro">
+    <p
+      class="intro"
+      data-i18n="artist.intro"
+      data-i18n-args={JSON.stringify({
+        charts: artist.charts.length,
+        albums: artist.albums.length,
+        list: artist.instruments.map((id) => getInstrumentMeta(id).name).join(', '),
+      })}
+    >
       {artist.charts.length} fichas disponibles en {artist.albums.length} lanzamientos. Instrumentos
       actuales: {artist.instruments.map((id) => getInstrumentMeta(id).name).join(', ')}.
     </p>
-    <nav class="album-jump-nav" aria-label={`Saltar a un álbum de ${artist.artist}`}>
+    <nav class="album-jump-nav" aria-label={artist.artist}>
       {artist.albums.map((album) => (
         <a
           class="chip"
@@ -61,7 +71,9 @@ const base = import.meta.env.BASE_URL;
         >
           <div class="album-section-head">
             <div>
-              <p class="eyebrow">{album.year} · {album.albumType}</p>
+              <p class="eyebrow">
+                {album.year} · <span data-i18n-term={album.albumType}>{album.albumType}</span>
+              </p>
               <h2 id={`heading-${album.albumSlug}`}>
                 <a href={`${base}artistas/${artist.artistSlug}/${album.albumSlug}/`}>
                   {album.album}
@@ -69,10 +81,17 @@ const base = import.meta.env.BASE_URL;
               </h2>
             </div>
             <div class="album-section-meta">
-              <span class="meta">{album.charts.length} canciones</span>
+              <span
+                class="meta"
+                data-i18n="artists.songCount"
+                data-i18n-args={JSON.stringify({ count: album.charts.length })}
+              >
+                {album.charts.length} canciones
+              </span>
               <a
                 class="text-link"
                 href={`${base}artistas/${artist.artistSlug}/${album.albumSlug}/`}
+                data-i18n="artist.openAlbum"
               >
                 Abrir página del álbum →
               </a>
@@ -92,11 +111,19 @@ const base = import.meta.env.BASE_URL;
                       <strong>
                         {chart.data.title}
                         {chart.data.featuring && (
-                          <span class="feat"> (con {chart.data.featuring})</span>
+                          <span
+                            class="feat"
+                            data-i18n="chart.feat"
+                            data-i18n-args={JSON.stringify({ name: chart.data.featuring })}
+                          >
+                            {' '}(con {chart.data.featuring})
+                          </span>
                         )}
                       </strong>
                       <span class="track-sub">
-                        {inst.shortName} · {chart.data.chartType} · {chart.data.level}
+                        <span data-i18n-term={inst.shortName}>{inst.shortName}</span> ·{' '}
+                        <span data-i18n-term={chart.data.chartType}>{chart.data.chartType}</span> ·{' '}
+                        <span data-i18n-term={chart.data.level}>{chart.data.level}</span>
                         {chart.data.duration ? ` · ${chart.data.duration}` : ''}
                       </span>
                     </span>
@@ -105,7 +132,10 @@ const base = import.meta.env.BASE_URL;
                       {chart.data.capo > 0 && (
                         <span class="badge badge-capo">Capo {chart.data.capo}</span>
                       )}
-                      <span class={`badge badge-status status-${chart.data.status}`}>
+                      <span
+                        class={`badge badge-status status-${chart.data.status}`}
+                        data-i18n-term={STATUS_LABELS[chart.data.status]}
+                      >
                         {STATUS_LABELS[chart.data.status]}
                       </span>
                     </span>

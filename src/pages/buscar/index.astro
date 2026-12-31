@@ -23,10 +23,10 @@ const base = import.meta.env.BASE_URL;
   description="Buscador instantáneo de canciones, artistas, álbumes, tonalidades, capo e instrumentos en Open Chords."
   activeNav="buscar"
 >
-  <section class="page-hero shell">
-    <p class="eyebrow">Buscador del catálogo</p>
-    <h1>Buscar canciones y acordes</h1>
-    <p class="intro">
+  <section class="page-hero shell" data-i18n-title="page.search.title">
+    <p class="eyebrow" data-i18n="search.eyebrow">Buscador del catálogo</p>
+    <h1 data-i18n="search.h1">Buscar canciones y acordes</h1>
+    <p class="intro" data-i18n="search.intro" data-i18n-args={JSON.stringify({ count: allCharts.length })}>
       Filtra instantáneamente las {allCharts.length} fichas disponibles por título, artista, álbum,
       año, instrumento, tonalidad, capo o dificultad.
     </p>
@@ -36,9 +36,13 @@ const base = import.meta.env.BASE_URL;
     <div class="shell">
       <div class="catalog-head">
         <div>
-          <h2 id="catalog-title">Todas las canciones</h2>
+          <h2 id="catalog-title" data-i18n="search.allSongs">Todas las canciones</h2>
         </div>
-        <span class="catalog-count">
+        <span
+          class="catalog-count"
+          data-i18n="search.countMeta"
+          data-i18n-args={JSON.stringify({ charts: String(allCharts.length).padStart(2, '0'), artists: artists.length })}
+        >
           {String(allCharts.length).padStart(2, '0')} fichas · {artists.length} artistas
         </span>
       </div>
@@ -46,7 +50,7 @@ const base = import.meta.env.BASE_URL;
       <search class="search-panel">
         <form action={`${base}buscar/`} method="get" id="catalog-search-form" class="search-form">
           <div class="search-main">
-            <label class="search-label" for="chart-search">
+            <label class="search-label" for="chart-search" data-i18n="search.inputLabel">
               Buscar por canción, artista, álbum, año, tonalidad, capo o etiqueta
             </label>
             <div class="search-box">
@@ -55,7 +59,8 @@ const base = import.meta.env.BASE_URL;
                 id="chart-search"
                 type="search"
                 name="q"
-                placeholder="Ej. “Here Comes the Sun”, “Abbey Road”, “José Madero”, “capo 7”, “Am”…"
+                placeholder="Ej. “Wonderwall”, “Sin miedo a nada”, “De música ligera”, “capo 2”, “Am”…"
+                data-i18n-attr="placeholder:search.placeholder"
                 autocomplete="off"
                 autocorrect="off"
                 autocapitalize="none"
@@ -67,9 +72,9 @@ const base = import.meta.env.BASE_URL;
 
           <div class="filters-grid">
             <div class="filter-field">
-              <label for="filter-artist">Artista</label>
-              <select id="filter-artist" name="artista">
-                <option value="">Todos los artistas</option>
+              <label for="filter-artist" data-i18n="search.filterArtist">Artista</label>
+              <select id="filter-artist" name="artista" data-searchable-select>
+                <option value="" data-i18n="search.allArtists">Todos los artistas</option>
                 {artists.map((artist) => (
                   <option value={artist.artistSlug}>
                     {artist.artist} ({artist.charts.length})
@@ -79,9 +84,9 @@ const base = import.meta.env.BASE_URL;
             </div>
 
             <div class="filter-field">
-              <label for="filter-album">Álbum / Lanzamiento</label>
-              <select id="filter-album" name="album">
-                <option value="">Todos los álbumes</option>
+              <label for="filter-album" data-i18n="search.filterAlbum">Álbum / Lanzamiento</label>
+              <select id="filter-album" name="album" data-searchable-select>
+                <option value="" data-i18n="search.allAlbums">Todos los álbumes</option>
                 {allAlbums.map((album) => (
                   <option value={album.albumSlug} data-artist={album.artistSlug}>
                     {album.album} ({album.year}) — {album.charts.length}
@@ -91,13 +96,13 @@ const base = import.meta.env.BASE_URL;
             </div>
 
             <div class="filter-field">
-              <label for="filter-instrument">Instrumento</label>
-              <select id="filter-instrument" name="instrumento">
-                <option value="">Todos los instrumentos</option>
+              <label for="filter-instrument" data-i18n="search.filterInstrument">Instrumento</label>
+              <select id="filter-instrument" name="instrumento" data-searchable-select>
+                <option value="" data-i18n="search.allInstruments">Todos los instrumentos</option>
                 {INSTRUMENTS.map((inst) => {
                   const count = allCharts.filter((c) => c.data.instrument === inst.id).length;
                   return (
-                    <option value={inst.id}>
+                    <option value={inst.id} data-i18n-term={inst.name} data-i18n-suffix={` (${count})`}>
                       {inst.name} ({count})
                     </option>
                   );
@@ -106,41 +111,49 @@ const base = import.meta.env.BASE_URL;
             </div>
 
             <div class="filter-field">
-              <label for="filter-type">Formato</label>
-              <select id="filter-type" name="tipo">
-                <option value="">Todos</option>
-                <option value="Acordes">Acordes</option>
-                <option value="Tablatura">Tablatura</option>
-                <option value="Acordes y tablatura">Acordes y tablatura</option>
+              <label for="filter-type" data-i18n="search.filterType">Formato</label>
+              <select id="filter-type" name="tipo" data-searchable-select>
+                <option value="" data-i18n="search.allTypes">Todos</option>
+                <option value="Acordes" data-i18n-term="Acordes">Acordes</option>
+                <option value="Tablatura" data-i18n-term="Tablatura">Tablatura</option>
+                <option value="Acordes y tablatura" data-i18n-term="Acordes y tablatura">Acordes y tablatura</option>
               </select>
             </div>
 
             <div class="filter-field">
-              <label for="filter-level">Dificultad</label>
-              <select id="filter-level" name="nivel">
-                <option value="">Todas</option>
-                <option value="Principiante">Principiante</option>
-                <option value="Intermedio">Intermedio</option>
-                <option value="Avanzado">Avanzado</option>
+              <label for="filter-level" data-i18n="search.filterLevel">Dificultad</label>
+              <select id="filter-level" name="nivel" data-searchable-select>
+                <option value="" data-i18n="search.allLevels">Todas</option>
+                <option value="Principiante" data-i18n-term="Principiante">Principiante</option>
+                <option value="Intermedio" data-i18n-term="Intermedio">Intermedio</option>
+                <option value="Avanzado" data-i18n-term="Avanzado">Avanzado</option>
               </select>
             </div>
 
             <div class="filter-field">
-              <label for="sort-charts">Ordenar por</label>
-              <select id="sort-charts" name="orden">
-                <option value="album">Álbum y número de pista</option>
-                <option value="year-desc">Año (más reciente primero)</option>
-                <option value="title">Título (A–Z)</option>
-                <option value="level">Dificultad</option>
+              <label for="sort-charts" data-i18n="search.sortLabel">Ordenar por</label>
+              <select id="sort-charts" name="orden" data-searchable-select>
+                <option value="album" data-i18n="search.sortAlbum">Álbum y número de pista</option>
+                <option value="year-desc" data-i18n="search.sortYearDesc">Año (más reciente primero)</option>
+                <option value="title" data-i18n="search.sortTitle">Título (A–Z)</option>
+                <option value="level" data-i18n="search.sortLevel">Dificultad</option>
               </select>
             </div>
           </div>
 
           <div class="search-footer">
-            <p class="results" id="search-status" role="status" aria-live="polite" aria-atomic="true">
+            <p
+              class="results"
+              id="search-status"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              data-i18n="search.statusAll"
+              data-i18n-args={JSON.stringify({ total: allCharts.length })}
+            >
               Mostrando las {allCharts.length} fichas del catálogo
             </p>
-            <button type="button" id="clear-filters" class="btn-link" hidden>
+            <button type="button" id="clear-filters" class="btn-link" data-i18n="search.clearFilters" hidden>
               Limpiar filtros
             </button>
           </div>
@@ -175,8 +188,14 @@ const base = import.meta.env.BASE_URL;
                     <span class="accent-dot" aria-hidden="true"></span>
                     {chart.data.album} ({chart.data.year})
                   </span>
-                  <span class="badge badge-inst">{inst.shortName}</span>
-                  <span class="badge badge-key">Tono {chart.data.key}</span>
+                  <span class="badge badge-inst" data-i18n-term={inst.shortName}>{inst.shortName}</span>
+                  <span
+                    class="badge badge-key"
+                    data-i18n="chart.keyBadge"
+                    data-i18n-args={JSON.stringify({ key: chart.data.key })}
+                  >
+                    Tono {chart.data.key}
+                  </span>
                   {chart.data.capo > 0 && (
                     <span class="badge badge-capo">Capo {chart.data.capo}</span>
                   )}
@@ -184,13 +203,23 @@ const base = import.meta.env.BASE_URL;
                 <h3>
                   {chart.data.title}
                   {chart.data.featuring && (
-                    <span class="feat"> (con {chart.data.featuring})</span>
+                    <span
+                      class="feat"
+                      data-i18n="chart.feat"
+                      data-i18n-args={JSON.stringify({ name: chart.data.featuring })}
+                    >
+                      {' '}(con {chart.data.featuring})
+                    </span>
                   )}
                 </h3>
                 <p class="row-meta-line">
-                  <span>{chart.data.artist}</span> · <span>{chart.data.chartType}</span> ·{' '}
-                  <span>{chart.data.level}</span> ·{' '}
-                  <span class={`status-text status-${chart.data.status}`}>
+                  <span>{chart.data.artist}</span> ·{' '}
+                  <span data-i18n-term={chart.data.chartType}>{chart.data.chartType}</span> ·{' '}
+                  <span data-i18n-term={chart.data.level}>{chart.data.level}</span> ·{' '}
+                  <span
+                    class={`status-text status-${chart.data.status}`}
+                    data-i18n-term={STATUS_LABELS[chart.data.status]}
+                  >
                     {STATUS_LABELS[chart.data.status]}
                   </span>
                 </p>
@@ -200,15 +229,27 @@ const base = import.meta.env.BASE_URL;
           );
         })}
         <div class="empty" id="empty-state" hidden>
-          <p>
+          <p data-i18n="search.emptyText">
             No encontramos fichas con esos filtros. Prueba con otro término, limpia los filtros o
             colabora añadiendo la canción al repositorio.
           </p>
           <div class="empty-actions">
-            <a class="btn btn-secondary" href={buildRequestSongIssueUrl()} target="_blank" rel="noopener noreferrer">
+            <a
+              class="btn btn-secondary"
+              href={buildRequestSongIssueUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="search.requestSong"
+            >
               Solicitar canción (Issue) ↗
             </a>
-            <a class="btn btn-ghost" href={`${REPO_URL}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">
+            <a
+              class="btn btn-ghost"
+              href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="search.howToPr"
+            >
               Cómo enviar un PR ↗
             </a>
           </div>

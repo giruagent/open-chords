@@ -36,6 +36,28 @@ const base = import.meta.env.BASE_URL;
             window.matchMedia('(prefers-color-scheme: dark)').matches);
         var tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute('content', dark ? '#0c181d' : '#f4f8f6');
+
+        var storedLang = localStorage.getItem('open-chords-lang');
+        var lang =
+          storedLang === 'es' || storedLang === 'en' || storedLang === 'fr'
+            ? storedLang
+            : null;
+        if (!lang) {
+          var langs =
+            navigator.languages && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language || 'es'];
+          for (var i = 0; i < langs.length; i++) {
+            var c = String(langs[i]).toLowerCase().slice(0, 2);
+            if (c === 'es' || c === 'en' || c === 'fr') {
+              lang = c;
+              break;
+            }
+          }
+          if (!lang) lang = 'en';
+        }
+        document.documentElement.lang = lang;
+        document.documentElement.dataset.i18nReady = '1';
       } catch (e) {}
     </script>
     <meta name="description" content={description} />
@@ -52,10 +74,10 @@ const base = import.meta.env.BASE_URL;
   </head>
   <body class={hasScrollDock ? 'has-scroll-dock' : undefined}>
     <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
-    <a class="skip-link" href="#main">Saltar al contenido principal</a>
+    <a class="skip-link" href="#main" data-i18n="skip.main">Saltar al contenido principal</a>
     <header class="topbar" id="site-header">
       <div class="nav-shell shell" id="header-inner">
-        <a class="brand" href={base} aria-label="Open Chords — inicio">
+        <a class="brand" href={base} aria-label="Open Chords">
           <img
             class="brand-logo"
             src={`${base}icons/logo-96.png`}
@@ -66,12 +88,12 @@ const base = import.meta.env.BASE_URL;
           />
           <span class="brand-text">
             <span>Open Chords</span>
-            <span class="brand-sub">Sin anuncios · Open source</span>
+            <span class="brand-sub" data-i18n="brand.sub">Sin anuncios · Open source</span>
           </span>
         </a>
 
         <div class="header-right">
-          <nav class="site-nav" aria-label="Navegación principal">
+          <nav class="site-nav" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.aria">
             <button
               type="button"
               id="menu-button"
@@ -96,7 +118,7 @@ const base = import.meta.env.BASE_URL;
                 <line class="menu-line menu-line-mid" x1="4" y1="12" x2="20" y2="12" />
                 <line class="menu-line menu-line-bot" x1="4" y1="17.5" x2="20" y2="17.5" />
               </svg>
-              <span>Menú</span>
+              <span data-i18n="nav.menu">Menú</span>
             </button>
 
             <div id="site-menu" class="site-menu" popover="auto">
@@ -104,7 +126,7 @@ const base = import.meta.env.BASE_URL;
                 <div class="site-menu-brand">
                   <img src={`${base}icons/logo-96.png`} alt="" width="28" height="28" />
                   <div>
-                    <span class="site-menu-title">Navegación</span>
+                    <span class="site-menu-title" data-i18n="nav.title">Navegación</span>
                     <span class="version">v{version}</span>
                   </div>
                 </div>
@@ -115,6 +137,7 @@ const base = import.meta.env.BASE_URL;
                   popovertarget="site-menu"
                   popovertargetaction="hide"
                   aria-label="Cerrar menú"
+                  data-i18n-attr="aria-label:nav.close"
                 >
                   <span aria-hidden="true">✕</span>
                 </button>
@@ -123,8 +146,8 @@ const base = import.meta.env.BASE_URL;
               <ul class="nav-list" id="site-nav-list">
                 <li>
                   <a href={base} aria-current={activeNav === 'catalogo' ? 'page' : undefined}>
-                    <span class="nav-link-title">Inicio</span>
-                    <span class="nav-link-desc">Artistas recientes y novedades</span>
+                    <span class="nav-link-title" data-i18n="nav.home">Inicio</span>
+                    <span class="nav-link-desc" data-i18n="nav.homeDesc">Artistas recientes y novedades</span>
                   </a>
                 </li>
                 <li>
@@ -132,8 +155,8 @@ const base = import.meta.env.BASE_URL;
                     href={`${base}buscar/`}
                     aria-current={activeNav === 'buscar' ? 'page' : undefined}
                   >
-                    <span class="nav-link-title">Buscar</span>
-                    <span class="nav-link-desc">Buscador y filtros del catálogo</span>
+                    <span class="nav-link-title" data-i18n="nav.search">Buscar</span>
+                    <span class="nav-link-desc" data-i18n="nav.searchDesc">Buscador y filtros del catálogo</span>
                   </a>
                 </li>
                 <li>
@@ -141,8 +164,8 @@ const base = import.meta.env.BASE_URL;
                     href={`${base}artistas/`}
                     aria-current={activeNav === 'artistas' ? 'page' : undefined}
                   >
-                    <span class="nav-link-title">Artistas</span>
-                    <span class="nav-link-desc">Discografías completas</span>
+                    <span class="nav-link-title" data-i18n="nav.artists">Artistas</span>
+                    <span class="nav-link-desc" data-i18n="nav.artistsDesc">Discografías completas</span>
                   </a>
                 </li>
                 <li>
@@ -150,8 +173,8 @@ const base = import.meta.env.BASE_URL;
                     href={`${base}afinador/`}
                     aria-current={activeNav === 'afinador' ? 'page' : undefined}
                   >
-                    <span class="nav-link-title">Afinador</span>
-                    <span class="nav-link-desc">Afinador en vivo y tonos guía</span>
+                    <span class="nav-link-title" data-i18n="nav.tuner">Afinador</span>
+                    <span class="nav-link-desc" data-i18n="nav.tunerDesc">Afinador en vivo y tonos guía</span>
                   </a>
                 </li>
                 <li>
@@ -159,8 +182,8 @@ const base = import.meta.env.BASE_URL;
                     href={`${base}instrumentos/`}
                     aria-current={activeNav === 'instrumentos' ? 'page' : undefined}
                   >
-                    <span class="nav-link-title">Instrumentos</span>
-                    <span class="nav-link-desc">Guitarra, ukelele, bajo y más</span>
+                    <span class="nav-link-title" data-i18n="nav.instruments">Instrumentos</span>
+                    <span class="nav-link-desc" data-i18n="nav.instrumentsDesc">Guitarra, ukelele, bajo y más</span>
                   </a>
                 </li>
                 <li>
@@ -168,17 +191,28 @@ const base = import.meta.env.BASE_URL;
                     href={`${base}colaborar/`}
                     aria-current={activeNav === 'colaborar' ? 'page' : undefined}
                   >
-                    <span class="nav-link-title">Colaborar</span>
-                    <span class="nav-link-desc">Aportar acordes o corregir</span>
+                    <span class="nav-link-title" data-i18n="nav.contribute">Colaborar</span>
+                    <span class="nav-link-desc" data-i18n="nav.contributeDesc">Aportar acordes o corregir</span>
                   </a>
                 </li>
               </ul>
+
+              <div class="site-menu-lang">
+                <span class="site-menu-lang-label" data-i18n="lang.label">Idioma</span>
+                <div class="site-menu-lang-pills" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.aria">
+                  <button type="button" class="lang-pill-btn" data-set-lang="es" aria-pressed="false">ES</button>
+                  <button type="button" class="lang-pill-btn" data-set-lang="en" aria-pressed="false">EN</button>
+                  <button type="button" class="lang-pill-btn" data-set-lang="fr" aria-pressed="false">FR</button>
+                  <button type="button" class="lang-pill-btn" data-set-lang="auto" aria-pressed="false">Auto</button>
+                </div>
+              </div>
 
               <div class="site-menu-actions">
                 <button
                   type="button"
                   class="util-btn util-btn-install menu-action-btn"
                   data-pwa-install
+                  data-i18n="nav.installPwa"
                   hidden
                 >
                   Instalar app (PWA)
@@ -188,6 +222,7 @@ const base = import.meta.env.BASE_URL;
                   href={REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-i18n="nav.viewGithub"
                 >
                   Ver código en GitHub ↗
                 </a>
@@ -201,15 +236,69 @@ const base = import.meta.env.BASE_URL;
               id="pwa-install-btn"
               class="util-btn util-btn-install util-btn-desktop-install"
               data-pwa-install
+              data-i18n="nav.installShort"
               hidden
             >
               Instalar app
             </button>
+
+            <div class="lang-switcher">
+              <button
+                type="button"
+                id="lang-button"
+                class="util-btn util-btn-lang"
+                popovertarget="lang-menu"
+                popovertargetaction="toggle"
+                aria-controls="lang-menu"
+                aria-expanded="false"
+                aria-label="Cambiar idioma de la interfaz"
+                data-i18n-attr="aria-label:lang.aria"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9.5" />
+                  <path d="M2.5 12h19" />
+                  <path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19" />
+                </svg>
+                <span id="lang-current-code">ES</span>
+              </button>
+
+              <div id="lang-menu" class="lang-menu" popover="auto">
+                <button type="button" class="lang-menu-item" data-set-lang="es" aria-pressed="false">
+                  <span>Español</span>
+                  <span class="lang-menu-code">ES</span>
+                </button>
+                <button type="button" class="lang-menu-item" data-set-lang="en" aria-pressed="false">
+                  <span>English</span>
+                  <span class="lang-menu-code">EN</span>
+                </button>
+                <button type="button" class="lang-menu-item" data-set-lang="fr" aria-pressed="false">
+                  <span>Français</span>
+                  <span class="lang-menu-code">FR</span>
+                </button>
+                <hr class="lang-menu-sep" />
+                <button type="button" class="lang-menu-item" data-set-lang="auto" aria-pressed="false">
+                  <span data-i18n="lang.auto">Automático (sistema)</span>
+                  <span class="lang-menu-code">OS</span>
+                </button>
+              </div>
+            </div>
+
             <button
               type="button"
               id="theme-toggle"
               class="util-btn util-btn-icon"
               aria-label="Cambiar tema claro u oscuro"
+              data-i18n-attr="aria-label:nav.themeToggle"
             >
               <span class="theme-icon theme-icon-light" aria-hidden="true">☀</span>
               <span class="theme-icon theme-icon-dark" aria-hidden="true">☾</span>
@@ -220,6 +309,7 @@ const base = import.meta.env.BASE_URL;
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Ver código en GitHub"
+              data-i18n-attr="aria-label:nav.viewGithub"
             >
               GitHub ↗
             </a>
@@ -243,14 +333,14 @@ const base = import.meta.env.BASE_URL;
             height="28"
             loading="lazy"
           />
-          <p class="footer-copy">
+          <p class="footer-copy" data-i18n="footer.copy">
             Catálogo abierto, gratuito, instalable (PWA) y sin anuncios de acordes y tablaturas.
           </p>
         </div>
         <p class="footer-meta">
           Open Chords · <span class="version">v{version}</span> ·{' '}
-          <a href={`${base}colaborar/`}>Cómo colaborar</a> ·{' '}
-          <a href={REPO_URL} target="_blank" rel="noopener noreferrer">Código fuente</a>
+          <a href={`${base}colaborar/`} data-i18n="footer.contribute">Cómo colaborar</a> ·{' '}
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" data-i18n="footer.source">Código fuente</a>
         </p>
       </div>
     </footer>
@@ -261,10 +351,11 @@ const base = import.meta.env.BASE_URL;
         id="back-to-top"
         class="back-to-top"
         aria-label="Volver arriba"
+        data-i18n-attr="aria-label:backToTop.aria"
         hidden
       >
         <span aria-hidden="true">↑</span>
-        <span class="back-to-top-label">Subir</span>
+        <span class="back-to-top-label" data-i18n="backToTop.label">Subir</span>
       </button>
     )}
 
@@ -273,21 +364,21 @@ const base = import.meta.env.BASE_URL;
         <div class="pwa-dialog-head">
           <img src={`${base}icons/icon-192.png`} alt="" width="48" height="48" />
           <div>
-            <h2 id="pwa-dialog-title">Instalar Open Chords</h2>
-            <p class="meta">Aplicación web progresiva (PWA)</p>
+            <h2 id="pwa-dialog-title" data-i18n="pwa.title">Instalar Open Chords</h2>
+            <p class="meta" data-i18n="pwa.subtitle">Aplicación web progresiva (PWA)</p>
           </div>
         </div>
-        <p>
+        <p data-i18n="pwa.body">
           Instala Open Chords en tu pantalla de inicio para abrirla a pantalla completa y consultar
           tus canciones guardadas incluso sin conexión.
         </p>
         <ol class="pwa-steps">
-          <li>Toca el botón <strong>Compartir</strong> en la barra de Safari.</li>
-          <li>Selecciona <strong>Añadir a pantalla de inicio</strong>.</li>
-          <li>Confirma tocando <strong>Añadir</strong>.</li>
+          <li data-i18n="pwa.step1">Toca el botón Compartir en la barra de Safari.</li>
+          <li data-i18n="pwa.step2">Selecciona Añadir a pantalla de inicio.</li>
+          <li data-i18n="pwa.step3">Confirma tocando Añadir.</li>
         </ol>
         <div class="pwa-dialog-actions">
-          <button type="submit" class="btn btn-primary btn-full">Entendido</button>
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="pwa.ok">Entendido</button>
         </div>
       </form>
     </dialog>

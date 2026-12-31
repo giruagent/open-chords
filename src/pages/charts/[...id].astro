@@ -55,9 +55,9 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
   hasScrollDock={true}
 >
   <section class="detail-hero shell" style={`--album-accent: ${albumAccent};`}>
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
-        <li><a href={base}>Catálogo</a></li>
+        <li><a href={base} data-i18n="crumb.catalog">Catálogo</a></li>
         <li><a href={`${base}artistas/${chart.data.artistSlug}/`}>{chart.data.artist}</a></li>
         <li>
           <a href={`${base}artistas/${chart.data.artistSlug}/${chart.data.albumSlug}/`}>
@@ -70,16 +70,26 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
     </nav>
 
     <p class="eyebrow">
-      {inst.name} · {chart.data.chartType} · {chart.data.level}
+      <span data-i18n-term={inst.name}>{inst.name}</span> ·{' '}
+      <span data-i18n-term={chart.data.chartType}>{chart.data.chartType}</span> ·{' '}
+      <span data-i18n-term={chart.data.level}>{chart.data.level}</span>
     </p>
     <h1>
       {chart.data.title}
-      {chart.data.featuring && <span class="detail-feat"> (con {chart.data.featuring})</span>}
+      {chart.data.featuring && (
+        <span
+          class="detail-feat"
+          data-i18n="chart.feat"
+          data-i18n-args={JSON.stringify({ name: chart.data.featuring })}
+        >
+          {' '}(con {chart.data.featuring})
+        </span>
+      )}
     </h1>
     <p class="detail-description">{chart.data.description}</p>
 
-    <div class="version-bar" aria-label="Versiones por instrumento">
-      <span class="version-bar-label">Versiones:</span>
+    <div class="version-bar" aria-label="Versions">
+      <span class="version-bar-label" data-i18n="chart.versions">Versiones:</span>
       <ul class="version-tabs">
         {siblingVersions.map((ver) => {
           const verInst = getInstrumentMeta(ver.data.instrument);
@@ -90,6 +100,7 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
                 class={`version-tab ${isCurrent ? 'is-active' : ''}`}
                 href={`${base}charts/${ver.id}/`}
                 aria-current={isCurrent ? 'page' : undefined}
+                data-i18n-term={verInst.name}
               >
                 {verInst.name}
               </a>
@@ -102,6 +113,7 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
             href={addInstrumentUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n="chart.addInstrument"
           >
             + Añadir instrumento (PR) ↗
           </a>
@@ -110,34 +122,34 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
     </div>
   </section>
 
-  <section class="detail-main shell" aria-label="Acordes, herramientas y ficha técnica">
-    <div class="tools-bar" role="toolbar" aria-label="Herramientas de lectura y transposición">
+  <section class="detail-main shell" aria-label="Chart & tools">
+    <div class="tools-bar" role="toolbar" aria-label="Tools">
       <div class="tool-group">
-        <span class="tool-label">Transponer</span>
-        <button type="button" class="tool-btn" id="transpose-down" aria-label="Bajar un semitono">
+        <span class="tool-label" data-i18n="chart.transpose">Transponer</span>
+        <button type="button" class="tool-btn" id="transpose-down" aria-label="-1">
           −1
         </button>
-        <span class="tool-value" id="transpose-readout" aria-live="polite">Original (0)</span>
-        <button type="button" class="tool-btn" id="transpose-up" aria-label="Subir un semitono">
+        <span class="tool-value" id="transpose-readout" aria-live="polite" data-i18n="chart.original">Original (0)</span>
+        <button type="button" class="tool-btn" id="transpose-up" aria-label="+1">
           +1
         </button>
-        <button type="button" class="tool-btn tool-btn-subtle" id="transpose-reset">
+        <button type="button" class="tool-btn tool-btn-subtle" id="transpose-reset" data-i18n="chart.reset">
           Restablecer
         </button>
       </div>
 
       <div class="tool-group">
-        <span class="tool-label">Texto</span>
-        <button type="button" class="tool-btn" id="font-down" aria-label="Reducir tamaño de texto">
+        <span class="tool-label" data-i18n="chart.text">Texto</span>
+        <button type="button" class="tool-btn" id="font-down" aria-label="A-">
           A−
         </button>
-        <button type="button" class="tool-btn" id="font-up" aria-label="Aumentar tamaño de texto">
+        <button type="button" class="tool-btn" id="font-up" aria-label="A+">
           A+
         </button>
       </div>
 
       <div class="tool-group tool-group-end">
-        <button type="button" class="tool-btn" id="print-chart">Imprimir</button>
+        <button type="button" class="tool-btn" id="print-chart" data-i18n="chart.print">Imprimir</button>
       </div>
     </div>
 
@@ -145,22 +157,17 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
       <article class="prose" data-instrument={chart.data.instrument}>
         {chart.data.status === 'borrador' && (
           <div class="status-banner" role="note">
-            <strong>Ficha colaborativa en borrador:</strong> esta progresión inicial está abierta a
-            revisión auditiva de la comunidad. Si encuentras mejores voicings, capo o arreglos de
-            guitarra, puedes{' '}
-            <a href={issueUrl} target="_blank" rel="noopener noreferrer">
-              reportar una corrección
-            </a>{' '}
-            o{' '}
-            <a href={editUrl} target="_blank" rel="noopener noreferrer">
-              proponer un Pull Request
-            </a>
-            .
+            <strong data-i18n="chart.draftStrong">Ficha colaborativa en borrador:</strong>{' '}
+            <span data-i18n="chart.draftBody">
+              esta progresión inicial está abierta a revisión auditiva de la comunidad. Si encuentras
+              mejores voicings, capo o arreglos de guitarra, puedes reportar una corrección o proponer
+              un Pull Request.
+            </span>
           </div>
         )}
 
-        <div class="chord-summary" aria-label="Acordes principales de la canción">
-          <span class="chord-summary-label">Acordes usados:</span>
+        <div class="chord-summary" aria-label="Chords used">
+          <span class="chord-summary-label" data-i18n="chart.chordsUsed">Acordes usados:</span>
           <div id="chord-pill-strip" class="chord-pill-strip" hidden></div>
         </div>
 
@@ -172,8 +179,8 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
         >
           <div class="chord-diagrams-head">
             <div class="chord-diagrams-heading">
-              <h2 id="chord-diagrams-title">Diagramas de acordes</h2>
-              <span class="chord-diagrams-sub" id="chord-diagrams-sub">
+              <h2 id="chord-diagrams-title" data-i18n="chart.diagramsTitle">Diagramas de acordes</h2>
+              <span class="chord-diagrams-sub" id="chord-diagrams-sub" data-i18n="chart.diagramsSub">
                 Guitarra · E A D G B e
               </span>
             </div>
@@ -183,7 +190,7 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
                 id="chord-lefty-toggle"
                 class="tool-btn tool-btn-subtle chord-ctrl-btn"
                 aria-pressed="false"
-                title="Invertir diagramas para guitarristas zurdos"
+                data-i18n="chart.lefty"
               >
                 Zurdo
               </button>
@@ -193,6 +200,7 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
                 class="tool-btn tool-btn-subtle chord-ctrl-btn"
                 aria-expanded="true"
                 aria-controls="chord-diagrams-grid"
+                data-i18n="chart.hide"
               >
                 Ocultar
               </button>
@@ -205,10 +213,10 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
       </article>
 
       <aside class="facts" aria-labelledby="facts-title" style={`--album-accent: ${albumAccent};`}>
-        <h2 id="facts-title">Ficha técnica</h2>
+        <h2 id="facts-title" data-i18n="chart.factsTitle">Ficha técnica</h2>
         <dl>
           <div class="fact">
-            <dt>Artista</dt>
+            <dt data-i18n="chart.factArtist">Artista</dt>
             <dd>
               <a class="source-link" href={`${base}artistas/${chart.data.artistSlug}/`}>
                 {chart.data.artist}
@@ -216,7 +224,7 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
             </dd>
           </div>
           <div class="fact">
-            <dt>Álbum / Lanzamiento</dt>
+            <dt data-i18n="chart.factAlbum">Álbum / Lanzamiento</dt>
             <dd>
               <a
                 class="source-link"
@@ -229,16 +237,19 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
           </div>
           {chart.data.track && (
             <div class="fact">
-              <dt>Pista</dt>
-              <dd>#{chart.data.track} · {chart.data.albumType}</dd>
+              <dt data-i18n="chart.factTrack">Pista</dt>
+              <dd>
+                #{chart.data.track} ·{' '}
+                <span data-i18n-term={chart.data.albumType}>{chart.data.albumType}</span>
+              </dd>
             </div>
           )}
           <div class="fact">
-            <dt>Instrumento</dt>
+            <dt data-i18n="chart.factInstrument">Instrumento</dt>
             <dd>{chart.data.instrumentDetail ?? inst.name}</dd>
           </div>
           <div class="fact">
-            <dt>Tonalidad</dt>
+            <dt data-i18n="chart.factKey">Tonalidad</dt>
             <dd>
               <strong id="current-key" data-original-key={chart.data.key}>
                 {chart.data.key}
@@ -246,9 +257,9 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
             </dd>
           </div>
           <div class="fact">
-            <dt>Afinación</dt>
+            <dt data-i18n="chart.factTuning">Afinación</dt>
             <dd>
-              {chart.data.tuning}{' '}
+              <span data-i18n-term={chart.data.tuning}>{chart.data.tuning}</span>{' '}
               <a
                 class="source-link"
                 href={`${base}afinador/${
@@ -256,52 +267,66 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
                     ? '?afinacion=drop-d'
                     : /eb|medio tono/i.test(chart.data.tuning)
                       ? '?afinacion=eb-estandar'
-                      : /dadgad/i.test(chart.data.tuning)
-                        ? '?afinacion=dadgad'
-                        : /open\s*g/i.test(chart.data.tuning)
-                          ? '?afinacion=open-g'
-                          : ''
+                      : /d\s*standard|un tono/i.test(chart.data.tuning)
+                        ? '?afinacion=d-estandar'
+                        : /dadgad/i.test(chart.data.tuning)
+                          ? '?afinacion=dadgad'
+                          : /open\s*g/i.test(chart.data.tuning)
+                            ? '?afinacion=open-g'
+                            : ''
                 }`}
+                data-i18n="chart.tuneLink"
               >
                 · Afinar →
               </a>
             </dd>
           </div>
           <div class="fact">
-            <dt>Capo</dt>
-            <dd>{chart.data.capo > 0 ? `Traste ${chart.data.capo}` : 'Sin capo'}</dd>
+            <dt data-i18n="chart.factCapo">Capo</dt>
+            <dd>
+              {chart.data.capo > 0 ? (
+                <span data-i18n="chart.fret" data-i18n-args={JSON.stringify({ n: chart.data.capo })}>
+                  Traste {chart.data.capo}
+                </span>
+              ) : (
+                <span data-i18n="chart.noCapo">Sin capo</span>
+              )}
+            </dd>
           </div>
           {chart.data.bpm && (
             <div class="fact">
-              <dt>Tempo</dt>
+              <dt data-i18n="chart.factTempo">Tempo</dt>
               <dd>{chart.data.bpm} BPM</dd>
             </div>
           )}
           {chart.data.duration && (
             <div class="fact">
-              <dt>Duración</dt>
+              <dt data-i18n="chart.factDuration">Duración</dt>
               <dd>{chart.data.duration}</dd>
             </div>
           )}
           <div class="fact">
-            <dt>Dificultad</dt>
-            <dd>{chart.data.level}</dd>
+            <dt data-i18n="chart.factLevel">Dificultad</dt>
+            <dd data-i18n-term={chart.data.level}>{chart.data.level}</dd>
           </div>
           <div class="fact">
-            <dt>Estado</dt>
+            <dt data-i18n="chart.factStatus">Estado</dt>
             <dd>
-              <span class={`badge badge-status status-${chart.data.status}`}>
+              <span
+                class={`badge badge-status status-${chart.data.status}`}
+                data-i18n-term={STATUS_LABELS[chart.data.status]}
+              >
                 {STATUS_LABELS[chart.data.status]}
               </span>
             </dd>
           </div>
           <div class="fact">
-            <dt>Colaborador</dt>
+            <dt data-i18n="chart.factContributor">Colaborador</dt>
             <dd>{chart.data.contributor}</dd>
           </div>
           <div class="fact">
-            <dt>Licencia de la ficha</dt>
-            <dd>{chart.data.license} · Act. {updatedStr}</dd>
+            <dt data-i18n="chart.factLicense">Licencia de la ficha</dt>
+            <dd>{chart.data.license} · {updatedStr}</dd>
           </div>
         </dl>
 
@@ -311,6 +336,7 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
             href={issueUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n="chart.reportIssue"
           >
             Reportar corrección (Issue) ↗
           </a>
@@ -319,6 +345,7 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
             href={editUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n="chart.editPr"
           >
             Editar / mejorar ficha (PR) ↗
           </a>
@@ -327,10 +354,10 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
     </div>
 
     {(prevTrack || nextTrack) && (
-      <nav class="track-pager" aria-label="Otras canciones del mismo álbum">
+      <nav class="track-pager" aria-label="Album tracks">
         {prevTrack ? (
           <a class="pager-link" href={`${base}charts/${prevTrack.id}/`}>
-            <span class="meta">← Pista anterior</span>
+            <span class="meta" data-i18n="chart.prevTrack">← Pista anterior</span>
             <strong>{prevTrack.data.title}</strong>
           </a>
         ) : (
@@ -338,7 +365,7 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
         )}
         {nextTrack && (
           <a class="pager-link pager-next" href={`${base}charts/${nextTrack.id}/`}>
-            <span class="meta">Siguiente pista →</span>
+            <span class="meta" data-i18n="chart.nextTrack">Siguiente pista →</span>
             <strong>{nextTrack.data.title}</strong>
           </a>
         )}
@@ -352,7 +379,7 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
     class="scroll-dock"
     data-state="idle"
     data-bpm={chart.data.bpm ?? 0}
-    aria-label="Control flotante de autoscroll"
+    aria-label="Auto-scroll"
   >
     <div class="scroll-dock-inner">
       <button
@@ -362,7 +389,7 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
         aria-pressed="false"
       >
         <span class="dock-play-icon" aria-hidden="true">▶</span>
-        <span id="scroll-toggle-label">Auto-scroll</span>
+        <span id="scroll-toggle-label" data-i18n="chart.autoscroll">Auto-scroll</span>
       </button>
 
       <div class="dock-speed-group">
@@ -370,11 +397,11 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
           type="button"
           id="scroll-speed-down"
           class="dock-step-btn"
-          aria-label="Reducir velocidad de scroll"
+          aria-label="Slower"
         >
           −
         </button>
-        <label class="visually-hidden" for="scroll-speed">Velocidad de desplazamiento</label>
+        <label class="visually-hidden" for="scroll-speed">Scroll speed</label>
         <input
           id="scroll-speed"
           class="dock-slider"
@@ -388,7 +415,7 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
           type="button"
           id="scroll-speed-up"
           class="dock-step-btn"
-          aria-label="Aumentar velocidad de scroll"
+          aria-label="Faster"
         >
           +
         </button>
@@ -401,18 +428,18 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
           id="scroll-countdown-toggle"
           class="dock-mini-btn"
           aria-pressed="false"
-          aria-label="Activar cuenta regresiva de 3 segundos"
+          aria-label="3s countdown"
         >
           3s
         </button>
-        <span id="wake-lock-badge" class="dock-wake-badge" hidden aria-label="Pantalla activa">
+        <span id="wake-lock-badge" class="dock-wake-badge" hidden data-i18n="chart.screenLock">
           Pantalla fija
         </span>
         <button
           type="button"
           id="dock-top-btn"
           class="dock-mini-btn"
-          aria-label="Volver al inicio de la canción"
+          aria-label="Top"
         >
           ↑
         </button>

@@ -1,4 +1,11 @@
-export {};
+import {
+  applyTranslations,
+  getActiveLocale,
+  isLocale,
+  setLocale,
+  STORAGE_KEY as LANG_STORAGE_KEY,
+} from '../lib/i18n';
+import { initAllSearchableSelects } from './searchable-select';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -6,6 +13,13 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const base = import.meta.env.BASE_URL;
+
+// 0. Initialize multilingual interface (OS default + manual switcher) & searchable selects
+const initialLocale = getActiveLocale();
+document.documentElement.lang = initialLocale;
+document.documentElement.dataset.i18nReady = '1';
+applyTranslations(document, initialLocale);
+initAllSearchableSelects(document);
 
 // 1. Register Service Worker for offline PWA support
 if ('serviceWorker' in navigator) {
@@ -154,7 +168,74 @@ if (siteHeader && headerInner && menuBtn && siteMenu) {
   if (document.fonts && typeof document.fonts.ready?.then === 'function') {
     document.fonts.ready.then(() => syncNavLayout(true));
   }
+
+  window.addEventListener('open-chords:lang-change', () => {
+    syncNavLayout(true);
+  });
 }
+
+// 2b. Language switcher (desktop popover + mobile drawer pills + cross-tab storage sync)
+const langBtn = document.querySelector<HTMLButtonElement>('#lang-button');
+const langMenu = document.querySelector<HTMLElement>('#lang-menu');
+
+function closeLangMenu() {
+  if (!langMenu) return;
+  if (supportsPopover && typeof langMenu.hidePopover === 'function') {
+    try {
+      if (langMenu.matches(':popover-open')) langMenu.hidePopover();
+    } catch {
+      // Ignore
+    }
+  } else {
+    langMenu.classList.remove(':popover-open');
+    langBtn?.setAttribute('aria-expanded', 'false');
+  }
+}
+
+if (langBtn && langMenu) {
+  if (supportsPopover) {
+    langMenu.addEventListener('toggle', (event) => {
+      const toggleEvent = event as ToggleEvent;
+      langBtn.setAttribute('aria-expanded', String(toggleEvent.newState === 'open'));
+    });
+  } else {
+    langBtn.addEventListener('click', () => {
+      const open = !langMenu.classList.contains(':popover-open');
+      langMenu.classList.toggle(':popover-open', open);
+      langBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (event) => {
+      const target = event.target as Node | null;
+      if (
+        langMenu.classList.contains(':popover-open') &&
+        target &&
+        !langMenu.contains(target) &&
+        !langBtn.contains(target)
+      ) {
+        closeLangMenu();
+      }
+    });
+  }
+}
+
+for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-set-lang]')) {
+  btn.addEventListener('click', () => {
+    const val = btn.dataset.setLang;
+    if (val === 'auto' || isLocale(val)) {
+      setLocale(val);
+      closeLangMenu();
+    }
+  });
+}
+
+window.addEventListener('storage', (event) => {
+  if (event.key === LANG_STORAGE_KEY) {
+    const next = getActiveLocale();
+    document.documentElement.lang = next;
+    applyTranslations(document, next);
+    window.dispatchEvent(new CustomEvent('open-chords:lang-change', { detail: { lang: next } }));
+  }
+});
 
 // 3. Install PWA buttons (desktop header + mobile menu; native prompt + iOS Safari dialog fallback)
 const installBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-pwa-install]'));

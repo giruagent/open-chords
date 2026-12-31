@@ -10,13 +10,13 @@ const base = import.meta.env.BASE_URL;
   description="Aprende a añadir canciones y versiones por instrumento con Pull Requests o reportar correcciones de acordes mediante Issues en GitHub."
   activeNav="colaborar"
 >
-  <section class="page-hero shell">
-    <p class="eyebrow">Comunidad abierta en GitHub</p>
-    <h1>Cómo colaborar en Open Chords</h1>
-    <p class="intro">
+  <section class="page-hero shell" data-i18n-title="page.collab.title">
+    <p class="eyebrow" data-i18n="collab.eyebrow">Comunidad abierta en GitHub</p>
+    <h1 data-i18n="collab.h1">Cómo colaborar en Open Chords</h1>
+    <p class="intro" data-i18n="collab.intro">
       Open Chords se mantiene 100 % en GitHub y se despliega automáticamente en GitHub Pages en
-      cada cambio aceptado en <code>main</code>. Puedes sumar canciones, corregir acordes o aportar
-      nuevos instrumentos.
+      cada cambio aceptado en main. Puedes sumar canciones, corregir acordes o aportar nuevos
+      instrumentos.
     </p>
     <div class="hero-actions">
       <a
@@ -24,6 +24,7 @@ const base = import.meta.env.BASE_URL;
         href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
         target="_blank"
         rel="noopener noreferrer"
+        data-i18n="collab.readContributing"
       >
         Leer CONTRIBUTING.md ↗
       </a>
@@ -32,6 +33,7 @@ const base = import.meta.env.BASE_URL;
         href={buildRequestSongIssueUrl()}
         target="_blank"
         rel="noopener noreferrer"
+        data-i18n="collab.requestSong"
       >
         Solicitar una canción (Issue) ↗
       </a>
@@ -40,6 +42,7 @@ const base = import.meta.env.BASE_URL;
         href={`${REPO_URL}/issues/new?template=corregir-cancion.yml`}
         target="_blank"
         rel="noopener noreferrer"
+        data-i18n="collab.reportFix"
       >
         Reportar corrección (Issue) ↗
       </a>
@@ -49,54 +52,53 @@ const base = import.meta.env.BASE_URL;
   <section class="section-band">
     <div class="shell collab-grid">
       <article class="prose">
-        <h2>1. Añadir una canción o un instrumento (Pull Request)</h2>
-        <p>
+        <h2 data-i18n="collab.s1Title">1. Añadir una canción o un instrumento (Pull Request)</h2>
+        <p data-i18n="collab.s1P1">
           Cada ficha es un archivo Markdown organizado por artista, álbum, canción e instrumento:
         </p>
-        <pre tabindex="0" role="region" aria-label="Estructura de carpetas para fichas"><code>src/content/charts/&lt;artista&gt;/&lt;album&gt;/&lt;cancion&gt;/&lt;instrumento&gt;.md
+        <pre tabindex="0" role="region" aria-label="Folder structure"><code>src/content/charts/&lt;artista&gt;/&lt;album&gt;/&lt;cancion&gt;/&lt;instrumento&gt;.md
 
-Ejemplo:
 src/content/charts/jose-madero/carmesi/plural-siendo-singular/guitarra.md
 src/content/charts/jose-madero/carmesi/plural-siendo-singular/ukulele.md
 src/content/charts/jose-madero/carmesi/plural-siendo-singular/bajo.md</code></pre>
-        <p>
+        <p data-i18n="collab.s1P2">
           Al agregar un archivo con otro nombre de instrumento en la misma carpeta, el sitio
           genera automáticamente un selector de versiones en la página de la canción.
         </p>
 
-        <h2>2. Reportar errores o proponer mejoras (Issues)</h2>
-        <p>
-          En la parte lateral de cada canción encontrarás el botón{' '}
-          <strong>Reportar corrección (Issue)</strong>, que prellena el formulario de GitHub con el
-          nombre de la canción, el instrumento y la ruta exacta del archivo. Úsalo para señalar:
+        <h2 data-i18n="collab.s2Title">2. Reportar errores o proponer mejoras (Issues)</h2>
+        <p data-i18n="collab.s2P1">
+          En la parte lateral de cada canción encontrarás el botón Reportar corrección (Issue), que
+          prellena el formulario de GitHub con el nombre de la canción, el instrumento y la ruta
+          exacta del archivo. Úsalo para señalar:
         </p>
         <ul>
-          <li>Acordes incorrectos, tonalidad real o posición de capo.</li>
-          <li>Secciones faltantes (intro, puente, solo, outro) o tablaturas de riffs.</li>
-          <li>Errores de afinación, tempo (BPM) o metadatos del álbum.</li>
+          <li data-i18n="collab.s2Li1">Acordes incorrectos, tonalidad real o posición de capo.</li>
+          <li data-i18n="collab.s2Li2">Secciones faltantes (intro, puente, solo, outro) o tablaturas de riffs.</li>
+          <li data-i18n="collab.s2Li3">Errores de afinación, tempo (BPM) o metadatos del álbum.</li>
         </ul>
 
-        <h2>3. Política de contenido sin letras con copyright</h2>
-        <p>
+        <h2 data-i18n="collab.s3Title">3. Política de contenido sin letras con copyright</h2>
+        <p data-i18n="collab.s3P1">
           Para mantener el proyecto legal, libre y sostenible como código abierto, las fichas de
-          Open Chords se enfocan en <strong>progresiones armónicas por sección</strong>, diagramas
-          de acordes, patrones de rasgueo, guías rítmicas y tablaturas originales de referencia,{' '}
-          <strong>sin reproducir letras completas protegidas por derechos de autor</strong>.
+          Open Chords se enfocan en progresiones armónicas por sección, diagramas de acordes,
+          patrones de rasgueo, guías rítmicas y tablaturas originales de referencia, sin reproducir
+          letras completas protegidas por derechos de autor.
         </p>
 
-        <h2>4. Validación automática antes de desplegar</h2>
-        <p>
-          Todos los Pull Requests pasan por GitHub Actions (<code>bun run check</code> y{' '}
-          <code>bun run build</code>) para validar el esquema del frontmatter, los enlaces y la
-          compilación estática antes de integrarse y publicarse en GitHub Pages.
+        <h2 data-i18n="collab.s4Title">4. Validación automática antes de desplegar</h2>
+        <p data-i18n="collab.s4P1">
+          Todos los Pull Requests pasan por GitHub Actions (bun run check y bun run build) para
+          validar el esquema del frontmatter, los enlaces y la compilación estática antes de
+          integrarse y publicarse en GitHub Pages.
         </p>
       </article>
 
       <aside class="facts" aria-labelledby="collab-links-title">
-        <h2 id="collab-links-title">Accesos rápidos</h2>
+        <h2 id="collab-links-title" data-i18n="collab.quickLinks">Accesos rápidos</h2>
         <dl>
           <div class="fact">
-            <dt>Repositorio</dt>
+            <dt data-i18n="collab.repo">Repositorio</dt>
             <dd>
               <a class="source-link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
                 kikindb/open-chords ↗
@@ -104,35 +106,37 @@ src/content/charts/jose-madero/carmesi/plural-siendo-singular/bajo.md</code></pr
             </dd>
           </div>
           <div class="fact">
-            <dt>Plantilla de corrección</dt>
+            <dt data-i18n="collab.fixTemplate">Plantilla de corrección</dt>
             <dd>
               <a
                 class="source-link"
                 href={`${REPO_URL}/issues/new?template=corregir-cancion.yml`}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-i18n="collab.openFixIssue"
               >
                 Abrir Issue de corrección ↗
               </a>
             </dd>
           </div>
           <div class="fact">
-            <dt>Solicitar canción</dt>
+            <dt data-i18n="collab.requestLabel">Solicitar canción</dt>
             <dd>
               <a
                 class="source-link"
                 href={buildRequestSongIssueUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-i18n="collab.openRequestIssue"
               >
                 Abrir Issue de solicitud ↗
               </a>
             </dd>
           </div>
           <div class="fact">
-            <dt>Instrumentos admitidos</dt>
+            <dt data-i18n="collab.supportedInst">Instrumentos admitidos</dt>
             <dd>
-              <a class="source-link" href={`${base}instrumentos/`}>
+              <a class="source-link" href={`${base}instrumentos/`} data-i18n="collab.seeFullList">
                 Ver lista completa →
               </a>
             </dd>

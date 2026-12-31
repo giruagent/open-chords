@@ -14,10 +14,10 @@ const base = import.meta.env.BASE_URL;
   description="Explora el catálogo de Open Chords organizado por artista y discografía."
   activeNav="artistas"
 >
-  <section class="page-hero shell">
-    <p class="eyebrow">Directorio por artista</p>
-    <h1>Artistas en el catálogo</h1>
-    <p class="intro">
+  <section class="page-hero shell" data-i18n-title="page.artists.title">
+    <p class="eyebrow" data-i18n="artists.eyebrow">Directorio por artista</p>
+    <h1 data-i18n="artists.h1">Artistas en el catálogo</h1>
+    <p class="intro" data-i18n="artists.intro">
       Cada artista agrupa sus álbumes, EPs y sencillos ordenados cronológicamente con todas las
       versiones por instrumento disponibles.
     </p>
@@ -26,52 +26,64 @@ const base = import.meta.env.BASE_URL;
   <section class="section-band">
     <div class="shell">
       <div class="artist-directory-grid">
-        {artists.map((artist) => (
-          <article class="directory-card">
-            <div class="directory-card-head">
-              <div>
-                <p class="eyebrow">{artist.yearRange}</p>
-                <h2>
-                  <a href={`${base}artistas/${artist.artistSlug}/`}>{artist.artist}</a>
-                </h2>
-              </div>
-              <a class="btn btn-secondary" href={`${base}artistas/${artist.artistSlug}/`}>
-                Ver discografía →
-              </a>
-            </div>
-            <p class="directory-stats">
-              {artist.albums.length} lanzamientos · {artist.charts.length} canciones · Instrumentos:{' '}
-              {artist.instruments.map((id) => getInstrumentMeta(id).name).join(', ')}
-            </p>
-            <div class="album-cards-mini">
-              {artist.albums.map((album) => (
-                <a
-                  class="album-mini-card"
-                  href={`${base}artistas/${artist.artistSlug}/${album.albumSlug}/`}
-                  style={`--album-accent: ${getAlbumAccent(album.albumSlug)};`}
-                >
-                  <span class="tag tag-accent">
-                    <span class="accent-dot" aria-hidden="true"></span>
-                    {album.year} · {album.albumType}
-                  </span>
-                  <strong>{album.album}</strong>
-                  <span class="meta">{album.charts.length} canciones</span>
+        {artists.map((artist) => {
+          const instList = artist.instruments.map((id) => getInstrumentMeta(id).name).join(', ');
+          return (
+            <article class="directory-card">
+              <div class="directory-card-head">
+                <div>
+                  <p class="eyebrow">{artist.yearRange}</p>
+                  <h2>
+                    <a href={`${base}artistas/${artist.artistSlug}/`}>{artist.artist}</a>
+                  </h2>
+                </div>
+                <a class="btn btn-secondary" href={`${base}artistas/${artist.artistSlug}/`} data-i18n="artists.viewDiscography">
+                  Ver discografía →
                 </a>
-              ))}
-            </div>
-          </article>
-        ))}
+              </div>
+              <p
+                class="directory-stats"
+                data-i18n="artists.directoryStats"
+                data-i18n-args={JSON.stringify({ albums: artist.albums.length, songs: artist.charts.length, list: instList })}
+              >
+                {artist.albums.length} lanzamientos · {artist.charts.length} canciones · Instrumentos: {instList}
+              </p>
+              <div class="album-cards-mini">
+                {artist.albums.map((album) => (
+                  <a
+                    class="album-mini-card"
+                    href={`${base}artistas/${artist.artistSlug}/${album.albumSlug}/`}
+                    style={`--album-accent: ${getAlbumAccent(album.albumSlug)};`}
+                  >
+                    <span class="tag tag-accent">
+                      <span class="accent-dot" aria-hidden="true"></span>
+                      {album.year} · <span data-i18n-term={album.albumType}>{album.albumType}</span>
+                    </span>
+                    <strong>{album.album}</strong>
+                    <span
+                      class="meta"
+                      data-i18n="artists.songCount"
+                      data-i18n-args={JSON.stringify({ count: album.charts.length })}
+                    >
+                      {album.charts.length} canciones
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </article>
+          );
+        })}
       </div>
 
       <div class="collab-callout">
-        <h2>¿Quieres agregar otro artista?</h2>
-        <p>
-          Open Chords es un repositorio abierto. Crea una carpeta para el artista y sus álbumes bajo{' '}
-          <code>src/content/charts/&lt;artista&gt;/&lt;album&gt;/</code> y abre un Pull Request.
+        <h2 data-i18n="artists.addTitle">¿Quieres agregar otro artista?</h2>
+        <p data-i18n="artists.addBody">
+          Open Chords es un repositorio abierto. Crea una carpeta para el artista y sus álbumes bajo
+          src/content/charts/&lt;artista&gt;/&lt;album&gt;/ y abre un Pull Request.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href={`${base}colaborar/`}>Ver guía de colaboración</a>
-          <a class="btn btn-ghost" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-primary" href={`${base}colaborar/`} data-i18n="artists.seeGuide">Ver guía de colaboración</a>
+          <a class="btn btn-ghost" href={REPO_URL} target="_blank" rel="noopener noreferrer" data-i18n="artists.goGithub">
             Ir al repositorio en GitHub ↗
           </a>
         </div>

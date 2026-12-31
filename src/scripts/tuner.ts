@@ -1,3 +1,4 @@
+import { getActiveLocale, t, TUNER_PRESET_I18N } from '../lib/i18n';
 import {
   centsBetween,
   detectPitchYin,
@@ -8,6 +9,18 @@ import {
   type StringDef,
   type TuningPreset,
 } from '../lib/pitch';
+
+function getPresetMeta(preset: TuningPreset) {
+  const loc = getActiveLocale();
+  const translated = TUNER_PRESET_I18N[preset.id]?.[loc];
+  return (
+    translated ?? {
+      name: preset.name,
+      instrument: preset.instrument,
+      description: preset.description,
+    }
+  );
+}
 
 type TunerMode = 'auto' | 'chromatic' | 'manual';
 
@@ -182,20 +195,19 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
     if (octaveEl) octaveEl.textContent = '';
     if (freqEl) freqEl.textContent = '0.0 Hz';
     if (centsEl) centsEl.textContent = '0¢';
+    const meta = getPresetMeta(currentPreset);
     if (targetEl) {
       if (mode === 'manual' && lockedStringNumber !== null) {
         const s = currentPreset.strings.find((st) => st.number === lockedStringNumber);
         if (s) {
-          targetEl.textContent = `Cuerda ${s.number} · ${s.note}${s.octave} (${midiToFrequency(s.midi, a4).toFixed(1)} Hz)`;
+          targetEl.textContent = `${t('tuner.stringNum', { n: s.number })} · ${s.note}${s.octave} (${midiToFrequency(s.midi, a4).toFixed(1)} Hz)`;
         }
       } else {
-        targetEl.textContent = `${currentPreset.name} · A4 = ${a4} Hz`;
+        targetEl.textContent = `${meta.name} · A4 = ${a4} Hz`;
       }
     }
     if (statusEl) {
-      statusEl.textContent = listening
-        ? 'Toca una cuerda al aire…'
-        : 'Activa el micrófono o pulsa una cuerda para escuchar el tono guía';
+      statusEl.textContent = listening ? t('tuner.statusListening') : t('tuner.statusIdle');
     }
   }
 
@@ -212,8 +224,9 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
     stringsGrid.replaceChildren();
     stringsGrid.dataset.count = String(currentPreset.strings.length);
 
+    const meta = getPresetMeta(currentPreset);
     if (presetDescEl) {
-      presetDescEl.textContent = `${currentPreset.instrument} · ${currentPreset.description}`;
+      presetDescEl.textContent = `${meta.instrument} · ${meta.description}`;
     }
 
     for (const s of currentPreset.strings) {
@@ -231,12 +244,12 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
       btn.dataset.stringNum = String(s.number);
       btn.setAttribute(
         'aria-label',
-        `Cuerda ${s.number}, nota ${s.note}${s.octave}, ${freq.toFixed(1)} Hz. Pulsa para escuchar tono guía${mode === 'manual' ? ' y seleccionar esta cuerda' : ''}.`,
+        `${t('tuner.stringNum', { n: s.number })}, ${s.note}${s.octave}, ${freq.toFixed(1)} Hz`,
       );
 
       const numSpan = document.createElement('span');
       numSpan.className = 'tuner-string-num';
-      numSpan.textContent = `${s.number}ª`;
+      numSpan.textContent = `#${s.number}`;
 
       const noteSpan = document.createElement('strong');
       noteSpan.className = 'tuner-string-note';
@@ -251,7 +264,11 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
 
       const badgeSpan = document.createElement('span');
       badgeSpan.className = 'tuner-string-badge';
-      badgeSpan.textContent = isTuned ? '✓ Afinada' : isLocked ? 'Objetivo' : '♪ Tono';
+      badgeSpan.textContent = isTuned
+        ? t('tuner.badgeTuned')
+        : isLocked
+          ? t('tuner.badgeTarget')
+          : t('tuner.badgeTone');
 
       btn.append(numSpan, noteSpan, freqSpan, badgeSpan);
 
@@ -262,14 +279,17 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
           renderStrings(detectedStringNum);
           if (!listening) setIdleDisplay();
         } else {
-          // Briefly show the reference note in the display if mic is idle
           if (!listening) {
             if (noteEl) noteEl.textContent = s.note;
             if (octaveEl) octaveEl.textContent = String(s.octave);
             if (freqEl) freqEl.textContent = `${freq.toFixed(1)} Hz`;
-            if (centsEl) centsEl.textContent = 'Tono guía';
-            if (targetEl) targetEl.textContent = `Cuerda ${s.number} · ${currentPreset.shortLabel}`;
-            if (statusEl) statusEl.textContent = `Reproduciendo tono de referencia (${s.note}${s.octave}) ♪`;
+            if (centsEl) centsEl.textContent = t('tuner.refTag');
+            if (targetEl) {
+              targetEl.textContent = `${t('tuner.stringNum', { n: s.number })} · ${currentPreset.shortLabel}`;
+            }
+            if (statusEl) {
+              statusEl.textContent = t('tuner.statusPlayingRef', { note: `${s.note}${s.octave}` });
+            }
           }
         }
       });
@@ -292,10 +312,10 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
       if (badge) {
         const isLocked = mode === 'manual' && lockedStringNumber === num;
         badge.textContent = tunedStrings.has(num)
-          ? '✓ Afinada'
+          ? t('tuner.badgeTuned')
           : isLocked
-            ? 'Objetivo'
-            : '♪ Tono';
+            ? t('tuner.badgeTarget')
+            : t('tuner.badgeTone');
       }
     }
     if (resetTunedBtn) {
@@ -359,7 +379,6 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
         rawCents = closest.cents;
       }
 
-      // Smooth needle movement while remaining snappy on big jumps
       if (Math.abs(rawCents - smoothedCents) > 35) {
         smoothedCents = rawCents;
       } else {
@@ -372,16 +391,15 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
 
       if (absCents <= 5) {
         state = 'in-tune';
-        hint = '¡Afinada! ✓';
+        hint = t('tuner.statusInTune');
       } else if (smoothedCents < 0) {
         state = absCents <= 15 ? 'close' : 'flat';
-        hint = absCents <= 15 ? 'Casi lista · sube un poco ↑' : 'Muy grave · sube la tensión ↑';
+        hint = absCents <= 15 ? t('tuner.statusCloseFlat') : t('tuner.statusFlat');
       } else {
         state = absCents <= 15 ? 'close' : 'sharp';
-        hint = absCents <= 15 ? 'Casi lista · baja un poco ↓' : 'Muy aguda · afloja un poco ↓';
+        hint = absCents <= 15 ? t('tuner.statusCloseSharp') : t('tuner.statusSharp');
       }
 
-      // Mark string as tuned after holding within ±5 cents for 700ms
       if (matchedString && absCents <= 5) {
         if (inTuneStringNum !== matchedString.number) {
           inTuneStringNum = matchedString.number;
@@ -405,8 +423,8 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
       }
       if (targetEl) {
         targetEl.textContent = matchedString
-          ? `Cuerda ${matchedString.number} · Objetivo ${targetFreq.toFixed(1)} Hz`
-          : `Cromático · Objetivo ${targetFreq.toFixed(1)} Hz`;
+          ? `${t('tuner.stringNum', { n: matchedString.number })} · ${t('tuner.targetFreq', { hz: targetFreq.toFixed(1) })}`
+          : `${t('tuner.modeChromatic')} · ${t('tuner.targetFreq', { hz: targetFreq.toFixed(1) })}`;
       }
       if (statusEl) statusEl.textContent = hint;
 
@@ -416,7 +434,7 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
       inTuneStringNum = null;
       smoothedCents *= 0.85;
       setGaugeVisual('listening', smoothedCents);
-      if (statusEl) statusEl.textContent = 'Escuchando… toca una cuerda al aire';
+      if (statusEl) statusEl.textContent = t('tuner.statusListeningHold');
       updateStringHighlights(null);
     }
 
@@ -427,16 +445,13 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
     showError(null);
 
     if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
-      showError(
-        'Tu navegador no permite acceso al micrófono en este contexto. Asegúrate de abrir Open Chords con HTTPS o usa los tonos guía de cada cuerda.',
-      );
+      showError(t('tuner.errUnsupported'));
       return;
     }
 
-    // Create & resume AudioContext synchronously inside user gesture for iOS Safari / PWA
     const ctx = ensureAudioContext();
     if (!ctx) {
-      showError('Web Audio API no está disponible en este navegador.');
+      showError(t('tuner.errNoWebAudio'));
       return;
     }
 
@@ -464,7 +479,7 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
 
       micBtn!.setAttribute('aria-pressed', 'true');
       micBtn!.classList.add('is-live');
-      if (micLabel) micLabel.textContent = 'Detener micrófono';
+      if (micLabel) micLabel.textContent = t('tuner.micStop');
 
       setIdleDisplay();
       requestWakeLock();
@@ -472,17 +487,11 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
     } catch (err) {
       const name = err instanceof DOMException ? err.name : '';
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-        showError(
-          'Permiso de micrófono denegado. Habilita el micrófono para este sitio en los ajustes de tu navegador (o usa los tonos guía de cada cuerda).',
-        );
+        showError(t('tuner.errDenied'));
       } else if (name === 'NotFoundError') {
-        showError(
-          'No se detectó ningún micrófono conectado. Puedes usar igualmente los tonos de referencia pulsando cada cuerda.',
-        );
+        showError(t('tuner.errNotFound'));
       } else {
-        showError(
-          'No se pudo iniciar el micrófono. Intenta nuevamente o utiliza los tonos de referencia de cada cuerda.',
-        );
+        showError(t('tuner.errGeneric'));
       }
       stopMic();
     }
@@ -508,13 +517,12 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
 
     micBtn!.setAttribute('aria-pressed', 'false');
     micBtn!.classList.remove('is-live');
-    if (micLabel) micLabel.textContent = 'Activar micrófono';
+    if (micLabel) micLabel.textContent = t('tuner.micStart');
 
     setIdleDisplay();
     updateStringHighlights(null);
   }
 
-  // Event listeners
   micBtn.addEventListener('click', () => {
     if (listening) {
       stopMic();
@@ -532,7 +540,6 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
     renderStrings(null);
     if (!listening) setIdleDisplay();
 
-    // Sync query param cleanly
     const params = new URLSearchParams(window.location.search);
     if (next.id === 'estandar') {
       params.delete('afinacion');
@@ -573,6 +580,13 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
     renderStrings(null);
   });
 
+  window.addEventListener('open-chords:lang-change', () => {
+    if (micLabel) micLabel.textContent = listening ? t('tuner.micStop') : t('tuner.micStart');
+    renderStrings(null);
+    if (!listening) setIdleDisplay();
+    presetSelect.dispatchEvent(new CustomEvent('ss:sync'));
+  });
+
   window.addEventListener('pagehide', () => {
     if (listening) stopMic();
   });
@@ -583,8 +597,8 @@ if (consoleEl && presetSelect && micBtn && stringsGrid) {
     }
   });
 
-  // Initial render
   updateModeButtons();
   renderStrings(null);
   setIdleDisplay();
+  presetSelect.dispatchEvent(new CustomEvent('ss:sync'));
 }

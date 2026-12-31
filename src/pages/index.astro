@@ -23,20 +23,23 @@ const base = import.meta.env.BASE_URL;
   description="Biblioteca colaborativa, instalable (PWA) y gratuita de acordes y tablaturas organizada por artista, álbum e instrumento. Sin anuncios y mantenida por la comunidad en GitHub."
   activeNav="catalogo"
 >
-  <section class="hero shell" aria-labelledby="hero-title">
+  <section class="hero shell" aria-labelledby="hero-title" data-i18n-title="page.home.title">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Biblioteca comunitaria · PWA offline · Sin anuncios</p>
-        <h1 id="hero-title">Acordes y tablaturas.<br /><em>Abiertos para todos.</em></h1>
-        <p class="intro">
+        <p class="eyebrow" data-i18n="home.eyebrow">Biblioteca comunitaria · PWA offline · Sin anuncios</p>
+        <h1 id="hero-title">
+          <span data-i18n="home.h1Line1">Acordes y tablaturas.</span><br />
+          <em data-i18n="home.h1Line2">Abiertos para todos.</em>
+        </h1>
+        <p class="intro" data-i18n="home.intro">
           Un catálogo estático, gratuito e instalable organizado por artista, álbum e instrumento.
           Toca sin distracciones con diagramas de acordes, transpositor, modo oscuro y autoscroll
           manos libres, y ayuda a crecer el repertorio con Pull Requests e Issues.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href={`${base}buscar/`}>Buscar canciones</a>
-          <a class="btn btn-secondary" href={`${base}artistas/`}>Ver todos los artistas</a>
-          <a class="btn btn-ghost" href={`${base}colaborar/`}>Añadir canción (PR)</a>
+          <a class="btn btn-primary" href={`${base}buscar/`} data-i18n="home.ctaSearch">Buscar canciones</a>
+          <a class="btn btn-secondary" href={`${base}artistas/`} data-i18n="home.ctaArtists">Ver todos los artistas</a>
+          <a class="btn btn-ghost" href={`${base}colaborar/`} data-i18n="home.ctaAdd">Añadir canción (PR)</a>
         </div>
       </div>
 
@@ -50,8 +53,8 @@ const base = import.meta.env.BASE_URL;
             fetchpriority="high"
           />
           <div class="hero-emblem-meta">
-            <span class="pill">100 % Open Source</span>
-            <span class="meta">Offline PWA · Modo oscuro</span>
+            <span class="pill" data-i18n="home.emblemPill">100 % Open Source</span>
+            <span class="meta" data-i18n="home.emblemMeta">Offline PWA · Modo oscuro</span>
           </div>
         </div>
       </div>
@@ -59,20 +62,29 @@ const base = import.meta.env.BASE_URL;
 
     <dl class="stats-bar" aria-label="Resumen del catálogo">
       <div class="stat">
-        <dt>Fichas</dt>
+        <dt data-i18n="home.statCharts">Fichas</dt>
         <dd>{allCharts.length}</dd>
       </div>
       <div class="stat">
-        <dt>Artistas</dt>
+        <dt data-i18n="home.statArtists">Artistas</dt>
         <dd>{artists.length}</dd>
       </div>
       <div class="stat">
-        <dt>Álbumes y lanzamientos</dt>
+        <dt data-i18n="home.statAlbums">Álbumes y lanzamientos</dt>
         <dd>{allAlbums.length}</dd>
       </div>
       <div class="stat">
-        <dt>Instrumentos soportados</dt>
-        <dd>{INSTRUMENTS.length} <span class="stat-sub">({activeInstruments.size} activo)</span></dd>
+        <dt data-i18n="home.statInstruments">Instrumentos soportados</dt>
+        <dd>
+          {INSTRUMENTS.length}{' '}
+          <span
+            class="stat-sub"
+            data-i18n="home.statActive"
+            data-i18n-args={JSON.stringify({ count: activeInstruments.size })}
+          >
+            ({activeInstruments.size} activo)
+          </span>
+        </dd>
       </div>
     </dl>
   </section>
@@ -80,66 +92,76 @@ const base = import.meta.env.BASE_URL;
   <section class="artist-strip shell" aria-labelledby="artists-strip-title">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Recién llegados</p>
-        <h2 id="artists-strip-title">Artistas agregados recientemente</h2>
+        <p class="eyebrow" data-i18n="home.recentEyebrow">Recién llegados</p>
+        <h2 id="artists-strip-title" data-i18n="home.recentTitle">Artistas agregados recientemente</h2>
       </div>
       <div class="section-head-links">
-        <a class="text-link" href={`${base}buscar/`}>Ir al buscador →</a>
-        <a class="text-link" href={`${base}artistas/`}>Directorio completo →</a>
+        <a class="text-link" href={`${base}buscar/`} data-i18n="home.goSearch">Ir al buscador →</a>
+        <a class="text-link" href={`${base}artistas/`} data-i18n="home.fullDirectory">Directorio completo →</a>
       </div>
     </div>
 
     <div class="artist-grid">
-      {recentArtists.map((artist) => (
-        <article class="artist-card">
-          <div class="artist-card-top">
-            <span class="pill">{artist.yearRange}</span>
-            <span class="meta">
-              {artist.albums.length} lanzamientos · {artist.charts.length} canciones
-            </span>
-          </div>
-          <h3>
-            <a href={`${base}artistas/${artist.artistSlug}/`}>{artist.artist}</a>
-          </h3>
-          <p class="artist-inst-line">
-            Instrumentos: {artist.instruments.map((id) => getInstrumentMeta(id).name).join(', ')}
-          </p>
-          <ul class="album-chip-list" aria-label={`Álbumes de ${artist.artist}`}>
-            {artist.albums.map((album) => (
-              <li>
-                <a
-                  class="chip"
-                  href={`${base}artistas/${artist.artistSlug}/${album.albumSlug}/`}
-                  style={`--album-accent: ${getAlbumAccent(album.albumSlug)};`}
-                >
-                  <span class="accent-dot" aria-hidden="true"></span>
-                  {album.album} <span class="chip-year">{album.year}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div class="artist-card-foot">
-            <a class="text-link" href={`${base}artistas/${artist.artistSlug}/`}>
-              Explorar discografía →
-            </a>
-            <a class="text-link" href={`${base}buscar/?artista=${artist.artistSlug}`}>
-              Buscar sus canciones ↗
-            </a>
-          </div>
-        </article>
-      ))}
+      {recentArtists.map((artist) => {
+        const instList = artist.instruments.map((id) => getInstrumentMeta(id).name).join(', ');
+        return (
+          <article class="artist-card">
+            <div class="artist-card-top">
+              <span class="pill">{artist.yearRange}</span>
+              <span
+                class="meta"
+                data-i18n="home.releasesAndSongs"
+                data-i18n-args={JSON.stringify({ albums: artist.albums.length, songs: artist.charts.length })}
+              >
+                {artist.albums.length} lanzamientos · {artist.charts.length} canciones
+              </span>
+            </div>
+            <h3>
+              <a href={`${base}artistas/${artist.artistSlug}/`}>{artist.artist}</a>
+            </h3>
+            <p
+              class="artist-inst-line"
+              data-i18n="home.instrumentsLabel"
+              data-i18n-args={JSON.stringify({ list: instList })}
+            >
+              Instrumentos: {instList}
+            </p>
+            <ul class="album-chip-list" aria-label={artist.artist}>
+              {artist.albums.map((album) => (
+                <li>
+                  <a
+                    class="chip"
+                    href={`${base}artistas/${artist.artistSlug}/${album.albumSlug}/`}
+                    style={`--album-accent: ${getAlbumAccent(album.albumSlug)};`}
+                  >
+                    <span class="accent-dot" aria-hidden="true"></span>
+                    {album.album} <span class="chip-year">{album.year}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="artist-card-foot">
+              <a class="text-link" href={`${base}artistas/${artist.artistSlug}/`} data-i18n="home.exploreDiscography">
+                Explorar discografía →
+              </a>
+              <a class="text-link" href={`${base}buscar/?artista=${artist.artistSlug}`} data-i18n="home.searchArtistSongs">
+                Buscar sus canciones ↗
+              </a>
+            </div>
+          </article>
+        );
+      })}
     </div>
 
     <div class="collab-callout">
-      <h2>¿Buscas una canción o quieres sumar otro artista?</h2>
-      <p>
-        Usa el <a href={`${base}buscar/`}>buscador completo</a> para filtrar entre las{' '}
-        {allCharts.length} fichas del catálogo o abre un Pull Request en GitHub para aportar nuevas
-        canciones, correcciones e instrumentos.
+      <h2 data-i18n="home.collabTitle">¿Buscas una canción o quieres sumar otro artista?</h2>
+      <p data-i18n="home.collabBody" data-i18n-args={JSON.stringify({ count: allCharts.length })}>
+        Usa el buscador completo para filtrar entre las {allCharts.length} fichas del catálogo o abre
+        un Pull Request en GitHub para aportar nuevas canciones, correcciones e instrumentos.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href={`${base}buscar/`}>Abrir buscador</a>
-        <a class="btn btn-secondary" href={`${base}colaborar/`}>Guía de colaboración</a>
+        <a class="btn btn-primary" href={`${base}buscar/`} data-i18n="home.openSearch">Abrir buscador</a>
+        <a class="btn btn-secondary" href={`${base}colaborar/`} data-i18n="home.collabGuide">Guía de colaboración</a>
         <a class="btn btn-ghost" href={REPO_URL} target="_blank" rel="noopener noreferrer">
           GitHub ↗
         </a>
