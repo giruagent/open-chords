@@ -15,6 +15,7 @@ No usa bases de datos, cuentas de usuario, rastreadores ni publicidad: todo el c
 - **Arquitectura multi-instrumento:** soporta cualquier instrumento que use acordes o tablaturas (`guitarra`, `bajo`, `ukulele`, `piano`, `mandolina`, `banjo`, `charango`, `cuatro`, `acordeon`, `otro`). Cada canción puede incluir varias versiones en paralelo con selector automático de instrumento.
 - **Buscador rápido en página dedicada (`/buscar/`):** búsqueda instantánea sin distinción de acentos ni signos (`jose` encuentra `José Madero`, `beatles` encuentra `The Beatles`), filtros combinables (artista, álbum, instrumento, formato, dificultad), ordenamiento y sincronización en la URL (`?q=...&artista=...`).
 - **Herramientas para tocar en vivo:**
+  - **Afinador de guitarra (`/afinador/`):** detección en tiempo real por micrófono (algoritmo YIN), aguja de precisión en cents, tonos guía sintetizados 100 % offline, calibración `A4` y afinaciones preestablecidas (Estándar, Drop D, Eb, D Standard, DADGAD, Open G y Ukulele).
   - **Diagramas visuales SVG de acordes** sincronizados en tiempo real con el transpositor, selector de digitaciones alternativas (abierto / fácil / cejilla) y **modo Zurdo**.
   - **Transpositor de acordes** (`−1` / `+1` semitono y restablecer) con resumen interactivo de acordes usados, sin alterar líneas de tablatura.
   - **Dock flotante de autoscroll** manos libres con velocidad continua (calibrada por BPM), cuenta regresiva de 3 s, pausa inteligente al tocar/desplazar, atajo `Espacio` y bloqueo de pantalla activa (*Screen Wake Lock*).

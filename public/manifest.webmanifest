@@ -46,6 +46,12 @@
       "icons": [{ "src": "/open-chords/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
+      "name": "Afinador de guitarra",
+      "short_name": "Afinador",
+      "url": "/open-chords/afinador/",
+      "icons": [{ "src": "/open-chords/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
       "name": "Artistas y discografías",
       "short_name": "Artistas",
       "url": "/open-chords/artistas/",

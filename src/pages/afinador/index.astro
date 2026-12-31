@@ -1,0 +1,246 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { TUNING_PRESETS } from '../../lib/pitch';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<SiteLayout
+  title="Afinador de guitarra cromático y por cuerda — Open Chords"
+  description="Afinador de guitarra gratuito, sin anuncios y 100 % offline con micrófono en tiempo real, tonos de referencia y afinaciones estándar, Drop D, Eb, DADGAD, Open G y ukulele."
+  activeNav="afinador"
+>
+  <section class="page-hero shell">
+    <p class="eyebrow">Herramienta en vivo · 100 % offline · Sin anuncios</p>
+    <h1>Afinador de guitarra</h1>
+    <p class="intro">
+      Afina con el micrófono de tu dispositivo en tiempo real o toca cada cuerda para escuchar su
+      tono de referencia. Todo se procesa localmente en tu navegador, incluso sin conexión.
+    </p>
+  </section>
+
+  <section class="section-band">
+    <div class="shell tuner-shell">
+      <div id="tuner-console" class="tuner-console" data-state="idle">
+        <div class="tuner-top-controls">
+          <div class="tuner-control-group">
+            <label class="tuner-label" for="tuner-preset">Afinación</label>
+            <select id="tuner-preset" class="tuner-select">
+              {TUNING_PRESETS.map((preset) => (
+                <option value={preset.id}>{preset.name}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="tuner-control-group">
+            <span class="tuner-label">Modo</span>
+            <div class="tuner-segmented" role="group" aria-label="Modo de afinación">
+              <button
+                type="button"
+                class="tuner-seg-btn is-active"
+                data-tuner-mode="auto"
+                aria-pressed="true"
+              >
+                Auto
+              </button>
+              <button
+                type="button"
+                class="tuner-seg-btn"
+                data-tuner-mode="manual"
+                aria-pressed="false"
+              >
+                Fijar cuerda
+              </button>
+              <button
+                type="button"
+                class="tuner-seg-btn"
+                data-tuner-mode="chromatic"
+                aria-pressed="false"
+              >
+                Cromático
+              </button>
+            </div>
+          </div>
+
+          <div class="tuner-control-group">
+            <span class="tuner-label">Calibración</span>
+            <div class="tuner-a4-controls">
+              <button
+                type="button"
+                id="tuner-a4-down"
+                class="tool-btn tuner-mini-btn"
+                aria-label="Bajar frecuencia de referencia A4 en 1 Hz"
+              >
+                −
+              </button>
+              <button
+                type="button"
+                id="tuner-a4-readout"
+                class="tool-btn tool-btn-subtle tuner-a4-btn"
+                title="Pulsa para restablecer a 440 Hz"
+              >
+                A4 = 440 Hz
+              </button>
+              <button
+                type="button"
+                id="tuner-a4-up"
+                class="tool-btn tuner-mini-btn"
+                aria-label="Subir frecuencia de referencia A4 en 1 Hz"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p id="tuner-preset-desc" class="tuner-preset-desc">
+          Guitarra (6 cuerdas) · Afinación universal usada en la mayoría de canciones del catálogo.
+        </p>
+
+        <div class="tuner-gauge-wrap">
+          <svg
+            class="tuner-gauge-svg"
+            viewBox="0 0 320 178"
+            role="img"
+            aria-label="Medidor de afinación en cents de menos cincuenta a más cincuenta"
+          >
+            <!-- Background arc (-65deg to +65deg around center 160,156 radius 122) -->
+            <path
+              class="tuner-arc-bg"
+              d="M 49.4 104.4 A 122 122 0 0 1 270.6 104.4"
+              fill="none"
+            />
+            <!-- Sweet spot green arc (±5 cents ≈ ±6.5deg) -->
+            <path
+              class="tuner-arc-sweet"
+              d="M 146.2 34.8 A 122 122 0 0 1 173.8 34.8"
+              fill="none"
+            />
+
+            <!-- Scale tick marks -->
+            <g class="tuner-ticks" aria-hidden="true">
+              <line x1="160" y1="24" x2="160" y2="44" class="tuner-tick-center" />
+              <line x1="160" y1="28" x2="160" y2="40" transform="rotate(-65 160 156)" class="tuner-tick-major" />
+              <line x1="160" y1="30" x2="160" y2="40" transform="rotate(-52 160 156)" class="tuner-tick" />
+              <line x1="160" y1="30" x2="160" y2="40" transform="rotate(-39 160 156)" class="tuner-tick" />
+              <line x1="160" y1="28" x2="160" y2="40" transform="rotate(-26 160 156)" class="tuner-tick-major" />
+              <line x1="160" y1="30" x2="160" y2="40" transform="rotate(-13 160 156)" class="tuner-tick" />
+              <line x1="160" y1="30" x2="160" y2="40" transform="rotate(13 160 156)" class="tuner-tick" />
+              <line x1="160" y1="28" x2="160" y2="40" transform="rotate(26 160 156)" class="tuner-tick-major" />
+              <line x1="160" y1="30" x2="160" y2="40" transform="rotate(39 160 156)" class="tuner-tick" />
+              <line x1="160" y1="30" x2="160" y2="40" transform="rotate(52 160 156)" class="tuner-tick" />
+              <line x1="160" y1="28" x2="160" y2="40" transform="rotate(65 160 156)" class="tuner-tick-major" />
+            </g>
+
+            <!-- Scale labels -->
+            <text x="40" y="96" class="tuner-scale-label" text-anchor="middle">−50¢</text>
+            <text x="98" y="39" class="tuner-scale-label" text-anchor="middle">♭</text>
+            <text x="160" y="18" class="tuner-scale-zero" text-anchor="middle">0</text>
+            <text x="222" y="39" class="tuner-scale-label" text-anchor="middle">♯</text>
+            <text x="280" y="96" class="tuner-scale-label" text-anchor="middle">+50¢</text>
+
+            <!-- Animated needle -->
+            <g id="tuner-needle" class="tuner-needle">
+              <line x1="160" y1="156" x2="160" y2="40" class="tuner-needle-shaft" />
+              <circle cx="160" cy="40" r="4" class="tuner-needle-tip" />
+            </g>
+            <circle cx="160" cy="156" r="9" class="tuner-pivot" />
+            <circle cx="160" cy="156" r="4" class="tuner-pivot-inner" />
+          </svg>
+
+          <div class="tuner-readout">
+            <div class="tuner-note-row">
+              <span id="tuner-note" class="tuner-note">—</span>
+              <span id="tuner-octave" class="tuner-octave"></span>
+            </div>
+            <p id="tuner-status" class="tuner-status" role="status" aria-live="polite">
+              Activa el micrófono o pulsa una cuerda para escuchar el tono guía
+            </p>
+            <div class="tuner-metrics">
+              <span id="tuner-freq" class="tuner-metric-pill">0.0 Hz</span>
+              <span id="tuner-cents" class="tuner-metric-pill">0¢</span>
+              <span id="tuner-target" class="tuner-metric-pill tuner-metric-target">
+                Estándar (E A D G B E) · A4 = 440 Hz
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tuner-mic-bar">
+          <button
+            type="button"
+            id="tuner-mic-btn"
+            class="btn btn-primary tuner-mic-btn"
+            aria-pressed="false"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="9" y="2" width="6" height="12" rx="3" />
+              <path d="M5 10a7 7 0 0 0 14 0" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+            </svg>
+            <span id="tuner-mic-label">Activar micrófono</span>
+          </button>
+          <p class="tuner-privacy">
+            El audio se procesa en tiempo real dentro de tu dispositivo y nunca se graba ni se envía
+            a ningún servidor.
+          </p>
+        </div>
+
+        <p id="tuner-error" class="tuner-error" role="alert" hidden></p>
+
+        <div class="tuner-strings-section">
+          <div class="tuner-strings-head">
+            <div>
+              <h2>Cuerdas y tonos de referencia</h2>
+              <p class="meta">Toca una cuerda para escuchar su nota guía (6ª grave → 1ª aguda)</p>
+            </div>
+            <button type="button" id="tuner-reset-tuned" class="btn-link" hidden>
+              Reiniciar marcas ✓
+            </button>
+          </div>
+          <div id="tuner-strings-grid" class="tuner-strings-grid"></div>
+        </div>
+      </div>
+
+      <div class="tuner-tips">
+        <article class="tuner-tip-card">
+          <h3>Consejo de precisión</h3>
+          <p>
+            Si la nota está demasiado aguda, afloja un poco por debajo del tono objetivo y vuelve a
+            <strong>subir apretando la clavija</strong>; así la cuerda mantiene mejor la afinación.
+          </p>
+        </article>
+        <article class="tuner-tip-card">
+          <h3>Sonido limpio</h3>
+          <p>
+            Acerca el micrófono a la boca o pastillas de la guitarra y toca una sola cuerda al aire
+            a la vez, silenciando las demás con la mano.
+          </p>
+        </article>
+        <article class="tuner-tip-card">
+          <h3>¿Ya estás afinado?</h3>
+          <p>
+            Explora el <a href={`${base}buscar/`}>buscador de canciones</a> o los{' '}
+            <a href={`${base}artistas/`}>artistas del catálogo</a> con diagramas visuales y
+            autoscroll manos libres.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../../scripts/tuner';
+  </script>
+</SiteLayout>

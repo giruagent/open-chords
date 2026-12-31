@@ -247,7 +247,25 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
           </div>
           <div class="fact">
             <dt>Afinación</dt>
-            <dd>{chart.data.tuning}</dd>
+            <dd>
+              {chart.data.tuning}{' '}
+              <a
+                class="source-link"
+                href={`${base}afinador/${
+                  /drop\s*d/i.test(chart.data.tuning)
+                    ? '?afinacion=drop-d'
+                    : /eb|medio tono/i.test(chart.data.tuning)
+                      ? '?afinacion=eb-estandar'
+                      : /dadgad/i.test(chart.data.tuning)
+                        ? '?afinacion=dadgad'
+                        : /open\s*g/i.test(chart.data.tuning)
+                          ? '?afinacion=open-g'
+                          : ''
+                }`}
+              >
+                · Afinar →
+              </a>
+            </dd>
           </div>
           <div class="fact">
             <dt>Capo</dt>

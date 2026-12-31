@@ -6,7 +6,7 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
-  activeNav?: 'catalogo' | 'buscar' | 'artistas' | 'instrumentos' | 'colaborar';
+  activeNav?: 'catalogo' | 'buscar' | 'artistas' | 'afinador' | 'instrumentos' | 'colaborar';
   hasScrollDock?: boolean;
 }
 
@@ -143,6 +143,15 @@ const base = import.meta.env.BASE_URL;
                   >
                     <span class="nav-link-title">Artistas</span>
                     <span class="nav-link-desc">Discografías completas</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`${base}afinador/`}
+                    aria-current={activeNav === 'afinador' ? 'page' : undefined}
+                  >
+                    <span class="nav-link-title">Afinador</span>
+                    <span class="nav-link-desc">Afinador en vivo y tonos guía</span>
                   </a>
                 </li>
                 <li>

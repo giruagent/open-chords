@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'open-chords-v0.5.0';
+const CACHE_VERSION = 'open-chords-v0.6.0';
 const BASE = '/open-chords/';
 const OFFLINE_URL = `${BASE}offline/`;
 
@@ -6,6 +6,7 @@ const PRECACHE_URLS = [
   BASE,
   `${BASE}buscar/`,
   `${BASE}artistas/`,
+  `${BASE}afinador/`,
   `${BASE}instrumentos/`,
   `${BASE}colaborar/`,
   OFFLINE_URL,
