@@ -7,9 +7,10 @@ interface Props {
   title: string;
   description: string;
   activeNav?: 'catalogo' | 'artistas' | 'instrumentos' | 'colaborar';
+  hasScrollDock?: boolean;
 }
 
-const { title, description, activeNav } = Astro.props;
+const { title, description, activeNav, hasScrollDock = false } = Astro.props;
 const version = packageJson.version;
 const base = import.meta.env.BASE_URL;
 ---
@@ -18,77 +19,135 @@ const base = import.meta.env.BASE_URL;
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#132e3a" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        var s = localStorage.getItem('color-scheme');
+        if (s === 'light' || s === 'dark') {
+          var m = document.querySelector('meta[name="color-scheme"]');
+          if (m) m.setAttribute('content', s);
+        }
+      } catch (e) {}
+    </script>
+    <meta name="theme-color" content="#113946" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Open Chords" />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <link rel="icon" type="image/png" sizes="64x64" href={`${base}icons/favicon-64.png`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${base}icons/favicon-32.png`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${base}icons/apple-touch-icon.png`} />
     <title>{title}</title>
   </head>
-  <body>
+  <body class={hasScrollDock ? 'has-scroll-dock' : undefined}>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Saltar al contenido principal</a>
     <header class="topbar">
       <div class="nav-shell shell">
         <a class="brand" href={base} aria-label="Open Chords — inicio">
-          <span class="brand-mark" aria-hidden="true">OC</span>
+          <img
+            class="brand-logo"
+            src={`${base}icons/logo-96.png`}
+            alt=""
+            width="40"
+            height="40"
+            decoding="async"
+          />
           <span class="brand-text">
             <span>Open Chords</span>
             <span class="brand-sub">Sin anuncios · Open source</span>
           </span>
         </a>
-        <nav class="main-nav" aria-label="Navegación principal">
-          <ul class="nav-list">
-            <li>
-              <a href={base} aria-current={activeNav === 'catalogo' ? 'page' : undefined}>
-                Catálogo
-              </a>
-            </li>
-            <li>
-              <a
-                href={`${base}artistas/`}
-                aria-current={activeNav === 'artistas' ? 'page' : undefined}
-              >
-                Artistas
-              </a>
-            </li>
-            <li>
-              <a
-                href={`${base}instrumentos/`}
-                aria-current={activeNav === 'instrumentos' ? 'page' : undefined}
-              >
-                Instrumentos
-              </a>
-            </li>
-            <li>
-              <a
-                href={`${base}colaborar/`}
-                aria-current={activeNav === 'colaborar' ? 'page' : undefined}
-              >
-                Colaborar
-              </a>
-            </li>
-            <li>
-              <a
-                class="nav-cta"
-                href={REPO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub ↗
-              </a>
-            </li>
-          </ul>
-        </nav>
+
+        <div class="header-right">
+          <nav class="main-nav" aria-label="Navegación principal">
+            <ul class="nav-list">
+              <li>
+                <a href={base} aria-current={activeNav === 'catalogo' ? 'page' : undefined}>
+                  Catálogo
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`${base}artistas/`}
+                  aria-current={activeNav === 'artistas' ? 'page' : undefined}
+                >
+                  Artistas
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`${base}instrumentos/`}
+                  aria-current={activeNav === 'instrumentos' ? 'page' : undefined}
+                >
+                  Instrumentos
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`${base}colaborar/`}
+                  aria-current={activeNav === 'colaborar' ? 'page' : undefined}
+                >
+                  Colaborar
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="header-utils">
+            <button
+              type="button"
+              id="pwa-install-btn"
+              class="util-btn util-btn-install"
+              hidden
+            >
+              Instalar app
+            </button>
+            <button
+              type="button"
+              id="theme-toggle"
+              class="util-btn util-btn-icon"
+              aria-label="Cambiar tema claro u oscuro"
+            >
+              <span class="theme-icon theme-icon-light" aria-hidden="true">☀</span>
+              <span class="theme-icon theme-icon-dark" aria-hidden="true">☾</span>
+            </button>
+            <a
+              class="util-btn util-btn-gh"
+              href={REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ver código en GitHub"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </div>
       </div>
     </header>
+
     <main id="main" tabindex="-1">
       <slot />
     </main>
+
     <footer class="footer">
       <div class="footer-inner shell">
-        <p class="footer-copy">
-          Catálogo abierto, gratuito y sin anuncios de acordes y tablaturas para cualquier instrumento.
-        </p>
+        <div class="footer-brand">
+          <img
+            class="footer-logo"
+            src={`${base}icons/logo-96.png`}
+            alt=""
+            width="28"
+            height="28"
+            loading="lazy"
+          />
+          <p class="footer-copy">
+            Catálogo abierto, gratuito, instalable (PWA) y sin anuncios de acordes y tablaturas.
+          </p>
+        </div>
         <p class="footer-meta">
           Open Chords · <span class="version">v{version}</span> ·{' '}
           <a href={`${base}colaborar/`}>Cómo colaborar</a> ·{' '}
@@ -96,5 +155,46 @@ const base = import.meta.env.BASE_URL;
         </p>
       </div>
     </footer>
+
+    {!hasScrollDock && (
+      <button
+        type="button"
+        id="back-to-top"
+        class="back-to-top"
+        aria-label="Volver arriba"
+        hidden
+      >
+        <span aria-hidden="true">↑</span>
+        <span class="back-to-top-label">Subir</span>
+      </button>
+    )}
+
+    <dialog id="pwa-ios-dialog" class="pwa-dialog" aria-labelledby="pwa-dialog-title">
+      <form method="dialog" class="pwa-dialog-card">
+        <div class="pwa-dialog-head">
+          <img src={`${base}icons/icon-192.png`} alt="" width="48" height="48" />
+          <div>
+            <h2 id="pwa-dialog-title">Instalar Open Chords</h2>
+            <p class="meta">Aplicación web progresiva (PWA)</p>
+          </div>
+        </div>
+        <p>
+          Instala Open Chords en tu pantalla de inicio para abrirla a pantalla completa y consultar
+          tus canciones guardadas incluso sin conexión.
+        </p>
+        <ol class="pwa-steps">
+          <li>Toca el botón <strong>Compartir</strong> en la barra de Safari.</li>
+          <li>Selecciona <strong>Añadir a pantalla de inicio</strong>.</li>
+          <li>Confirma tocando <strong>Añadir</strong>.</li>
+        </ol>
+        <div class="pwa-dialog-actions">
+          <button type="submit" class="btn btn-primary btn-full">Entendido</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script>
+      import '../scripts/pwa';
+    </script>
   </body>
 </html>

@@ -34,6 +34,24 @@ export const STATUS_LABELS: Record<ChartEntry['data']['status'], string> = {
   borrador: 'Borrador abierto',
 };
 
+const ALBUM_ACCENTS: Record<string, string> = {
+  carmesi: '#b2293d',
+  'carmesi-deluxe': '#942032',
+  noche: '#334854',
+  alba: '#b9aa8c',
+  psalmos: '#2b6175',
+  giallo: '#d49a1a',
+  aurora: '#d97652',
+  sarajevo: '#7d4694',
+  'canciones-miseras': '#54706a',
+  querido: '#943550',
+  'sencillos-independientes': '#1a6875',
+};
+
+export function getAlbumAccent(albumSlug: string): string {
+  return ALBUM_ACCENTS[albumSlug] ?? '#1a6875';
+}
+
 export function normalizeText(value: string): string {
   return value
     .normalize('NFD')

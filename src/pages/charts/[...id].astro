@@ -5,6 +5,7 @@ import {
   buildAddInstrumentUrl,
   buildCorrectionIssueUrl,
   buildEditChartUrl,
+  getAlbumAccent,
   getSongKey,
   sortCharts,
   STATUS_LABELS,
@@ -44,20 +45,23 @@ const issueUrl = buildCorrectionIssueUrl(chart);
 const editUrl = buildEditChartUrl(chart);
 const addInstrumentUrl = buildAddInstrumentUrl(chart);
 const updatedStr = chart.data.updatedAt.toISOString().slice(0, 10);
+const albumAccent = getAlbumAccent(chart.data.albumSlug);
 ---
 
 <SiteLayout
   title={`${chart.data.title} (${inst.shortName}) — ${chart.data.artist} | Open Chords`}
   description={chart.data.description}
   activeNav="catalogo"
+  hasScrollDock={true}
 >
-  <section class="detail-hero shell">
+  <section class="detail-hero shell" style={`--album-accent: ${albumAccent};`}>
     <nav class="breadcrumbs" aria-label="Ruta de navegación">
       <ol>
         <li><a href={base}>Catálogo</a></li>
         <li><a href={`${base}artistas/${chart.data.artistSlug}/`}>{chart.data.artist}</a></li>
         <li>
           <a href={`${base}artistas/${chart.data.artistSlug}/${chart.data.albumSlug}/`}>
+            <span class="accent-dot" aria-hidden="true"></span>
             {chart.data.album} ({chart.data.year})
           </a>
         </li>
@@ -75,7 +79,7 @@ const updatedStr = chart.data.updatedAt.toISOString().slice(0, 10);
     <p class="detail-description">{chart.data.description}</p>
 
     <div class="version-bar" aria-label="Versiones por instrumento">
-      <span class="version-bar-label">Versiones disponibles:</span>
+      <span class="version-bar-label">Versiones:</span>
       <ul class="version-tabs">
         {siblingVersions.map((ver) => {
           const verInst = getInstrumentMeta(ver.data.instrument);
@@ -99,7 +103,7 @@ const updatedStr = chart.data.updatedAt.toISOString().slice(0, 10);
             target="_blank"
             rel="noopener noreferrer"
           >
-            + Añadir otro instrumento (PR) ↗
+            + Añadir instrumento (PR) ↗
           </a>
         </li>
       </ul>
@@ -132,18 +136,6 @@ const updatedStr = chart.data.updatedAt.toISOString().slice(0, 10);
         </button>
       </div>
 
-      <div class="tool-group">
-        <button type="button" class="tool-btn" id="scroll-toggle" aria-pressed="false">
-          Autoscroll
-        </button>
-        <label class="visually-hidden" for="scroll-speed">Velocidad de autoscroll</label>
-        <select id="scroll-speed" class="tool-select">
-          <option value="16">Lento</option>
-          <option value="28" selected>Medio</option>
-          <option value="45">Rápido</option>
-        </select>
-      </div>
-
       <div class="tool-group tool-group-end">
         <button type="button" class="tool-btn" id="print-chart">Imprimir</button>
       </div>
@@ -166,10 +158,16 @@ const updatedStr = chart.data.updatedAt.toISOString().slice(0, 10);
             .
           </div>
         )}
+
+        <div class="chord-summary" aria-label="Acordes principales de la canción">
+          <span class="chord-summary-label">Acordes usados:</span>
+          <div id="chord-pill-strip" class="chord-pill-strip" hidden></div>
+        </div>
+
         <Content />
       </article>
 
-      <aside class="facts" aria-labelledby="facts-title">
+      <aside class="facts" aria-labelledby="facts-title" style={`--album-accent: ${albumAccent};`}>
         <h2 id="facts-title">Ficha técnica</h2>
         <dl>
           <div class="fact">
@@ -187,6 +185,7 @@ const updatedStr = chart.data.updatedAt.toISOString().slice(0, 10);
                 class="source-link"
                 href={`${base}artistas/${chart.data.artistSlug}/${chart.data.albumSlug}/`}
               >
+                <span class="accent-dot" aria-hidden="true"></span>
                 {chart.data.album} ({chart.data.year})
               </a>
             </dd>
@@ -291,6 +290,80 @@ const updatedStr = chart.data.updatedAt.toISOString().slice(0, 10);
       </nav>
     )}
   </section>
+
+  <!-- Floating Hands-Free Autoscroll Dock -->
+  <aside
+    id="scroll-dock"
+    class="scroll-dock"
+    data-state="idle"
+    data-bpm={chart.data.bpm ?? 0}
+    aria-label="Control flotante de autoscroll"
+  >
+    <div class="scroll-dock-inner">
+      <button
+        type="button"
+        id="scroll-toggle"
+        class="dock-play-btn"
+        aria-pressed="false"
+      >
+        <span class="dock-play-icon" aria-hidden="true">▶</span>
+        <span id="scroll-toggle-label">Auto-scroll</span>
+      </button>
+
+      <div class="dock-speed-group">
+        <button
+          type="button"
+          id="scroll-speed-down"
+          class="dock-step-btn"
+          aria-label="Reducir velocidad de scroll"
+        >
+          −
+        </button>
+        <label class="visually-hidden" for="scroll-speed">Velocidad de desplazamiento</label>
+        <input
+          id="scroll-speed"
+          class="dock-slider"
+          type="range"
+          min="10"
+          max="100"
+          step="2"
+          value="28"
+        />
+        <button
+          type="button"
+          id="scroll-speed-up"
+          class="dock-step-btn"
+          aria-label="Aumentar velocidad de scroll"
+        >
+          +
+        </button>
+        <span id="scroll-speed-value" class="dock-speed-readout" aria-live="polite">1.0×</span>
+      </div>
+
+      <div class="dock-actions">
+        <button
+          type="button"
+          id="scroll-countdown-toggle"
+          class="dock-mini-btn"
+          aria-pressed="false"
+          aria-label="Activar cuenta regresiva de 3 segundos"
+        >
+          3s
+        </button>
+        <span id="wake-lock-badge" class="dock-wake-badge" hidden aria-label="Pantalla activa">
+          Pantalla fija
+        </span>
+        <button
+          type="button"
+          id="dock-top-btn"
+          class="dock-mini-btn"
+          aria-label="Volver al inicio de la canción"
+        >
+          ↑
+        </button>
+      </div>
+    </div>
+  </aside>
 
   <script>
     import '../../scripts/chart-tools';

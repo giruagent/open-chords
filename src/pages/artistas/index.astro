@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { groupByArtist, REPO_URL } from '../../lib/catalog';
+import { getAlbumAccent, groupByArtist, REPO_URL } from '../../lib/catalog';
 import { getInstrumentMeta } from '../../lib/instruments';
 
 const charts = await getCollection('charts');
@@ -48,8 +48,12 @@ const base = import.meta.env.BASE_URL;
                 <a
                   class="album-mini-card"
                   href={`${base}artistas/${artist.artistSlug}/${album.albumSlug}/`}
+                  style={`--album-accent: ${getAlbumAccent(album.albumSlug)};`}
                 >
-                  <span class="tag">{album.year} · {album.albumType}</span>
+                  <span class="tag tag-accent">
+                    <span class="accent-dot" aria-hidden="true"></span>
+                    {album.year} · {album.albumType}
+                  </span>
                   <strong>{album.album}</strong>
                   <span class="meta">{album.charts.length} canciones</span>
                 </a>

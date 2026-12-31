@@ -61,18 +61,35 @@ function transposeBlockText(original: string, semitones: number, preferFlats: bo
     .split('\n')
     .map((line) => {
       if (isTabLine(line) || isStrumLine(line)) return line;
-      // Preserve spacing, bars, parentheses, hyphens, and section labels while transposing chords
-      return line.replace(/(^|[\s|(\[-])([A-G](?:#|b)?[a-zA-Z0-9#/+]*)(?=$|[\s|)\],-])/g, (full, prefix, candidate) => {
-        if (!CHORD_TOKEN_REGEX.test(candidate)) return full;
-        // Skip single-letter Spanish/English words if surrounded by lowercase prose
-        if (candidate === 'A' && /[a-záéíóúñ]\s+A\s+[a-záéíóúñ]/i.test(line)) return full;
-        return `${prefix}${transposeChordToken(candidate, semitones, preferFlats)}`;
-      });
+      return line.replace(
+        /(^|[\s|(\[-])([A-G](?:#|b)?[a-zA-Z0-9#/+]*)(?=$|[\s|)\],-])/g,
+        (full, prefix, candidate) => {
+          if (!CHORD_TOKEN_REGEX.test(candidate)) return full;
+          if (candidate === 'A' && /[a-záéíóúñ]\s+A\s+[a-záéíóúñ]/i.test(line)) return full;
+          return `${prefix}${transposeChordToken(candidate, semitones, preferFlats)}`;
+        },
+      );
     })
     .join('\n');
 }
 
+function extractUniqueChords(text: string): string[] {
+  const seen = new Set<string>();
+  for (const line of text.split('\n')) {
+    if (isTabLine(line) || isStrumLine(line) || /^\s*#/.test(line)) continue;
+    const matches = line.matchAll(/(^|[\s|(\[-])([A-G](?:#|b)?[a-zA-Z0-9#/+]*)(?=$|[\s|)\],-])/g);
+    for (const match of matches) {
+      const candidate = match[2];
+      if (!CHORD_TOKEN_REGEX.test(candidate)) continue;
+      if (candidate === 'A' && /[a-záéíóúñ]\s+A\s+[a-záéíóúñ]/i.test(line)) continue;
+      seen.add(candidate);
+    }
+  }
+  return [...seen];
+}
+
 const prose = document.querySelector<HTMLElement>('.prose');
+const chordStrip = document.querySelector<HTMLElement>('#chord-pill-strip');
 const transposeDownBtn = document.querySelector<HTMLButtonElement>('#transpose-down');
 const transposeUpBtn = document.querySelector<HTMLButtonElement>('#transpose-up');
 const transposeResetBtn = document.querySelector<HTMLButtonElement>('#transpose-reset');
@@ -80,9 +97,19 @@ const transposeReadout = document.querySelector<HTMLElement>('#transpose-readout
 const keyReadout = document.querySelector<HTMLElement>('#current-key');
 const fontDownBtn = document.querySelector<HTMLButtonElement>('#font-down');
 const fontUpBtn = document.querySelector<HTMLButtonElement>('#font-up');
-const scrollToggleBtn = document.querySelector<HTMLButtonElement>('#scroll-toggle');
-const scrollSpeedSelect = document.querySelector<HTMLSelectElement>('#scroll-speed');
 const printBtn = document.querySelector<HTMLButtonElement>('#print-chart');
+
+// Floating Autoscroll Dock controls
+const dock = document.querySelector<HTMLElement>('#scroll-dock');
+const scrollToggleBtn = document.querySelector<HTMLButtonElement>('#scroll-toggle');
+const scrollToggleLabel = document.querySelector<HTMLElement>('#scroll-toggle-label');
+const scrollSpeedInput = document.querySelector<HTMLInputElement>('#scroll-speed');
+const scrollSpeedValue = document.querySelector<HTMLElement>('#scroll-speed-value');
+const speedDownBtn = document.querySelector<HTMLButtonElement>('#scroll-speed-down');
+const speedUpBtn = document.querySelector<HTMLButtonElement>('#scroll-speed-up');
+const countdownToggleBtn = document.querySelector<HTMLButtonElement>('#scroll-countdown-toggle');
+const dockTopBtn = document.querySelector<HTMLButtonElement>('#dock-top-btn');
+const wakeBadge = document.querySelector<HTMLElement>('#wake-lock-badge');
 
 if (prose) {
   const codeBlocks = [...prose.querySelectorAll<HTMLElement>('pre > code')];
@@ -90,7 +117,7 @@ if (prose) {
   const baseKey = keyReadout?.dataset.originalKey ?? '';
   const preferFlats = /b/.test(baseKey);
 
-  // Enhance scrollable <pre> blocks for keyboard accessibility
+  // Accessible scrollable code regions
   for (const pre of prose.querySelectorAll<HTMLElement>('pre')) {
     pre.setAttribute('tabindex', '0');
     pre.setAttribute('role', 'region');
@@ -100,6 +127,20 @@ if (prose) {
   }
 
   let semitones = 0;
+
+  function renderChordStrip() {
+    if (!chordStrip || codeBlocks.length === 0) return;
+    const transposedFirst = transposeBlockText(originals[0] ?? '', semitones, preferFlats);
+    const chords = extractUniqueChords(transposedFirst);
+    chordStrip.replaceChildren();
+    for (const chord of chords) {
+      const span = document.createElement('span');
+      span.className = 'chord-pill';
+      span.textContent = chord;
+      chordStrip.appendChild(span);
+    }
+    chordStrip.hidden = chords.length === 0;
+  }
 
   function renderTransposition() {
     for (let i = 0; i < codeBlocks.length; i += 1) {
@@ -117,7 +158,11 @@ if (prose) {
         : baseKey;
       keyReadout.textContent = transposedKey;
     }
+
+    renderChordStrip();
   }
+
+  renderChordStrip();
 
   transposeDownBtn?.addEventListener('click', () => {
     semitones = semitones <= -6 ? 6 : semitones - 1;
@@ -150,29 +195,110 @@ if (prose) {
     updateFontScale();
   });
 
-  // Autoscroll control
-  let scrolling = false;
+  printBtn?.addEventListener('click', () => {
+    window.print();
+  });
+
+  // =========================================================================
+  // Upgraded Hands-Free Autoscroll System (Sub-pixel RAF + Countdown + WakeLock)
+  // =========================================================================
+  type ScrollState = 'idle' | 'countdown' | 'playing' | 'paused';
+  let state: ScrollState = 'idle';
   let rafId = 0;
   let lastTimestamp = 0;
   let carryPx = 0;
+  let countdownTimer = 0;
+  let touchResumeTimer = 0;
+  let touchPaused = false;
+  let useCountdown = false;
+  let wakeLock: { release: () => Promise<void> } | null = null;
 
-  function stopAutoScroll() {
-    scrolling = false;
-    window.cancelAnimationFrame(rafId);
-    if (scrollToggleBtn) {
-      scrollToggleBtn.setAttribute('aria-pressed', 'false');
-      scrollToggleBtn.textContent = 'Autoscroll';
+  // Initialize BPM-aware default speed
+  const songBpm = Number(dock?.dataset.bpm ?? 0);
+  const initialSpeed = songBpm > 0 ? Math.min(56, Math.max(16, Math.round(songBpm * 0.25))) : 28;
+  if (scrollSpeedInput) {
+    scrollSpeedInput.value = String(initialSpeed);
+  }
+
+  function getSpeedPxPerSec(): number {
+    return Number(scrollSpeedInput?.value ?? initialSpeed);
+  }
+
+  function updateSpeedReadout() {
+    const px = getSpeedPxPerSec();
+    const mult = (px / 28).toFixed(1);
+    if (scrollSpeedValue) {
+      scrollSpeedValue.textContent = `${mult}×`;
+    }
+  }
+  updateSpeedReadout();
+
+  async function requestWakeLock() {
+    if (!('wakeLock' in navigator)) return;
+    try {
+      const nav = navigator as Navigator & {
+        wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
+      };
+      wakeLock = (await nav.wakeLock?.request('screen')) ?? null;
+      if (wakeBadge && wakeLock) wakeBadge.hidden = false;
+    } catch {
+      // Ignore if denied or unsupported in current context
     }
   }
 
+  async function releaseWakeLock() {
+    if (wakeLock) {
+      try {
+        await wakeLock.release();
+      } catch {
+        // Ignore
+      }
+      wakeLock = null;
+    }
+    if (wakeBadge) wakeBadge.hidden = true;
+  }
+
+  function setDockState(nextState: ScrollState, labelText?: string) {
+    state = nextState;
+    dock?.setAttribute('data-state', nextState);
+    if (scrollToggleBtn) {
+      scrollToggleBtn.setAttribute('aria-pressed', String(nextState === 'playing' || nextState === 'countdown'));
+    }
+    if (scrollToggleLabel) {
+      if (labelText) {
+        scrollToggleLabel.textContent = labelText;
+      } else if (nextState === 'playing') {
+        scrollToggleLabel.textContent = 'Pausar';
+      } else if (nextState === 'paused') {
+        scrollToggleLabel.textContent = 'Reanudar';
+      } else {
+        scrollToggleLabel.textContent = 'Auto-scroll';
+      }
+    }
+  }
+
+  function stopAutoScroll(finalState: 'idle' | 'paused' = 'idle') {
+    window.cancelAnimationFrame(rafId);
+    window.clearInterval(countdownTimer);
+    window.clearTimeout(touchResumeTimer);
+    touchPaused = false;
+    setDockState(finalState);
+    void releaseWakeLock();
+  }
+
   function stepScroll(timestamp: number) {
-    if (!scrolling) return;
+    if (state !== 'playing') return;
+    if (touchPaused) {
+      lastTimestamp = timestamp;
+      rafId = window.requestAnimationFrame(stepScroll);
+      return;
+    }
+
     if (!lastTimestamp) lastTimestamp = timestamp;
-    const elapsed = (timestamp - lastTimestamp) / 1000;
+    const elapsed = Math.min(0.1, (timestamp - lastTimestamp) / 1000);
     lastTimestamp = timestamp;
 
-    const pxPerSec = Number(scrollSpeedSelect?.value ?? 26);
-    carryPx += pxPerSec * elapsed;
+    carryPx += getSpeedPxPerSec() * elapsed;
     if (carryPx >= 1) {
       const move = Math.floor(carryPx);
       carryPx -= move;
@@ -182,31 +308,137 @@ if (prose) {
     const reachedBottom =
       window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
     if (reachedBottom) {
-      stopAutoScroll();
+      stopAutoScroll('idle');
       return;
     }
 
     rafId = window.requestAnimationFrame(stepScroll);
   }
 
-  scrollToggleBtn?.addEventListener('click', () => {
-    if (scrolling) {
-      stopAutoScroll();
-      return;
-    }
-    scrolling = true;
+  function beginScrolling() {
     lastTimestamp = 0;
     carryPx = 0;
-    scrollToggleBtn.setAttribute('aria-pressed', 'true');
-    scrollToggleBtn.textContent = 'Pausar scroll';
+    touchPaused = false;
+    setDockState('playing');
+    void requestWakeLock();
     rafId = window.requestAnimationFrame(stepScroll);
+  }
+
+  function startWithOptionalCountdown() {
+    if (!useCountdown) {
+      beginScrolling();
+      return;
+    }
+    let remaining = 3;
+    setDockState('countdown', `En ${remaining}…`);
+    window.clearInterval(countdownTimer);
+    countdownTimer = window.setInterval(() => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        window.clearInterval(countdownTimer);
+        beginScrolling();
+      } else {
+        setDockState('countdown', `En ${remaining}…`);
+      }
+    }, 1000);
+  }
+
+  scrollToggleBtn?.addEventListener('click', () => {
+    if (state === 'playing' || state === 'countdown') {
+      stopAutoScroll('paused');
+    } else {
+      startWithOptionalCountdown();
+    }
   });
 
-  window.addEventListener('wheel', () => {
-    if (scrolling) stopAutoScroll();
-  }, { passive: true });
+  scrollSpeedInput?.addEventListener('input', updateSpeedReadout);
 
-  printBtn?.addEventListener('click', () => {
-    window.print();
+  speedDownBtn?.addEventListener('click', () => {
+    if (!scrollSpeedInput) return;
+    const next = Math.max(Number(scrollSpeedInput.min), getSpeedPxPerSec() - 6);
+    scrollSpeedInput.value = String(next);
+    updateSpeedReadout();
+  });
+
+  speedUpBtn?.addEventListener('click', () => {
+    if (!scrollSpeedInput) return;
+    const next = Math.min(Number(scrollSpeedInput.max), getSpeedPxPerSec() + 6);
+    scrollSpeedInput.value = String(next);
+    updateSpeedReadout();
+  });
+
+  countdownToggleBtn?.addEventListener('click', () => {
+    useCountdown = !useCountdown;
+    countdownToggleBtn.setAttribute('aria-pressed', String(useCountdown));
+  });
+
+  dockTopBtn?.addEventListener('click', () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    stopAutoScroll('idle');
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  });
+
+  // Yield gently to user touch drag without losing active playback
+  window.addEventListener(
+    'touchstart',
+    (event) => {
+      if (state !== 'playing') return;
+      if (dock?.contains(event.target as Node)) return;
+      touchPaused = true;
+      window.clearTimeout(touchResumeTimer);
+    },
+    { passive: true },
+  );
+
+  window.addEventListener(
+    'touchend',
+    () => {
+      if (state !== 'playing' || !touchPaused) return;
+      window.clearTimeout(touchResumeTimer);
+      touchResumeTimer = window.setTimeout(() => {
+        touchPaused = false;
+        lastTimestamp = 0;
+      }, 900);
+    },
+    { passive: true },
+  );
+
+  // Mouse wheel pauses smoothly so user takes control immediately
+  window.addEventListener(
+    'wheel',
+    () => {
+      if (state === 'playing') stopAutoScroll('paused');
+    },
+    { passive: true },
+  );
+
+  // Re-acquire Wake Lock if tab returns to foreground while playing
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && state === 'playing') {
+      void requestWakeLock();
+    }
+  });
+
+  // Spacebar shortcut on desktop to Play/Pause autoscroll (when not typing in an input)
+  window.addEventListener('keydown', (event) => {
+    if (event.code !== 'Space' || event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target as HTMLElement | null;
+    if (
+      target &&
+      (target.tagName === 'INPUT' ||
+        target.tagName === 'TEXTAREA' ||
+        target.tagName === 'SELECT' ||
+        target.tagName === 'BUTTON' ||
+        target.tagName === 'A' ||
+        target.isContentEditable)
+    ) {
+      return;
+    }
+    event.preventDefault();
+    if (state === 'playing' || state === 'countdown') {
+      stopAutoScroll('paused');
+    } else {
+      startWithOptionalCountdown();
+    }
   });
 }

@@ -4,6 +4,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import {
   buildRequestSongIssueUrl,
   buildSearchIndex,
+  getAlbumAccent,
   groupByArtist,
   REPO_URL,
   sortCharts,
@@ -20,22 +21,43 @@ const base = import.meta.env.BASE_URL;
 
 <SiteLayout
   title="Open Chords — Acordes y tablaturas gratis, sin anuncios y open source"
-  description="Biblioteca colaborativa y gratuita de acordes y tablaturas organizada por artista, álbum e instrumento. Sin anuncios y mantenida por la comunidad en GitHub."
+  description="Biblioteca colaborativa, instalable (PWA) y gratuita de acordes y tablaturas organizada por artista, álbum e instrumento. Sin anuncios y mantenida por la comunidad en GitHub."
   activeNav="catalogo"
 >
   <section class="hero shell" aria-labelledby="hero-title">
-    <p class="eyebrow">Biblioteca comunitaria · Sin anuncios · Código abierto</p>
-    <h1 id="hero-title">Acordes y tablaturas.<br /><em>Abiertos para todos.</em></h1>
-    <p class="intro">
-      Un catálogo estático y gratuito organizado por artista, álbum e instrumento. Diseñado para
-      tocar sin distracciones, transponer al instante y crecer con Pull Requests e Issues de la
-      comunidad.
-    </p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#catalogo">Explorar catálogo</a>
-      <a class="btn btn-secondary" href={`${base}artistas/`}>Ver por artista y álbum</a>
-      <a class="btn btn-ghost" href={`${base}colaborar/`}>Añadir canción (PR)</a>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Biblioteca comunitaria · PWA offline · Sin anuncios</p>
+        <h1 id="hero-title">Acordes y tablaturas.<br /><em>Abiertos para todos.</em></h1>
+        <p class="intro">
+          Un catálogo estático, gratuito e instalable organizado por artista, álbum e instrumento.
+          Toca sin distracciones con transpositor, modo oscuro y autoscroll manos libres, y ayuda a
+          crecer el repertorio con Pull Requests e Issues.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalogo">Explorar catálogo</a>
+          <a class="btn btn-secondary" href={`${base}artistas/`}>Ver por artista y álbum</a>
+          <a class="btn btn-ghost" href={`${base}colaborar/`}>Añadir canción (PR)</a>
+        </div>
+      </div>
+
+      <div class="hero-emblem" aria-hidden="true">
+        <div class="hero-emblem-card">
+          <img
+            src={`${base}icons/icon-512.png`}
+            alt=""
+            width="164"
+            height="164"
+            fetchpriority="high"
+          />
+          <div class="hero-emblem-meta">
+            <span class="pill">100 % Open Source</span>
+            <span class="meta">Offline PWA · Modo oscuro</span>
+          </div>
+        </div>
+      </div>
     </div>
+
     <dl class="stats-bar" aria-label="Resumen del catálogo">
       <div class="stat">
         <dt>Fichas</dt>
@@ -77,7 +99,12 @@ const base = import.meta.env.BASE_URL;
           <ul class="album-chip-list" aria-label={`Álbumes de ${artist.artist}`}>
             {artist.albums.map((album) => (
               <li>
-                <a class="chip" href={`${base}artistas/${artist.artistSlug}/${album.albumSlug}/`}>
+                <a
+                  class="chip"
+                  href={`${base}artistas/${artist.artistSlug}/${album.albumSlug}/`}
+                  style={`--album-accent: ${getAlbumAccent(album.albumSlug)};`}
+                >
+                  <span class="accent-dot" aria-hidden="true"></span>
                   {album.album} <span class="chip-year">{album.year}</span>
                 </a>
               </li>
@@ -211,6 +238,7 @@ const base = import.meta.env.BASE_URL;
             <a
               class="chart-row"
               href={`${base}charts/${chart.id}/`}
+              style={`--album-accent: ${getAlbumAccent(chart.data.albumSlug)};`}
               data-default-order={index}
               data-search={buildSearchIndex(chart)}
               data-artist={chart.data.artistSlug}
@@ -227,7 +255,10 @@ const base = import.meta.env.BASE_URL;
               </span>
               <span class="row-content">
                 <span class="row-badges">
-                  <span class="tag">{chart.data.album} ({chart.data.year})</span>
+                  <span class="tag tag-accent">
+                    <span class="accent-dot" aria-hidden="true"></span>
+                    {chart.data.album} ({chart.data.year})
+                  </span>
                   <span class="badge badge-inst">{inst.shortName}</span>
                   <span class="badge badge-key">Tono {chart.data.key}</span>
                   {chart.data.capo > 0 && (

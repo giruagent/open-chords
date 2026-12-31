@@ -15,10 +15,12 @@ No usa bases de datos, cuentas de usuario, rastreadores ni publicidad: todo el c
 - **Arquitectura multi-instrumento:** soporta cualquier instrumento que use acordes o tablaturas (`guitarra`, `bajo`, `ukulele`, `piano`, `mandolina`, `banjo`, `charango`, `cuatro`, `acordeon`, `otro`). Cada canción puede incluir varias versiones en paralelo con selector automático de instrumento.
 - **Buscador rápido en el navegador:** búsqueda instantánea sin distinción de acentos ni signos (`jose` encuentra `José Madero`, `carmesi` encuentra `Carmesí`), filtros combinables (artista, álbum, instrumento, formato, dificultad), ordenamiento y sincronización en la URL (`?q=...&artista=...`).
 - **Herramientas para tocar en vivo:**
-  - **Transpositor de acordes** (`−1` / `+1` semitono y restablecer) que actualiza la tonalidad y las progresiones sin alterar las líneas de tablatura.
-  - **Control de tamaño de texto** (`A−` / `A+`).
-  - **Autoscroll** manos libres con selector de velocidad.
-  - **Vista optimizada para impresión / PDF**.
+  - **Transpositor de acordes** (`−1` / `+1` semitono y restablecer) con resumen dinámico de acordes usados, sin alterar líneas de tablatura.
+  - **Dock flotante de autoscroll** manos libres con velocidad continua (calibrada por BPM), cuenta regresiva de 3 s, pausa inteligente al tocar/desplazar, atajo `Espacio` y bloqueo de pantalla activa (*Screen Wake Lock*).
+  - **Barra de progreso de lectura** y botón rápido para subir en páginas largas.
+  - **Tema claro / oscuro** automático según el sistema con cambio manual sin parpadeo.
+  - **Control de tamaño de texto** (`A−` / `A+`) y vista optimizada para impresión / PDF.
+- **PWA instalable y soporte offline:** cuenta con manifiesto web (`manifest.webmanifest`), iconos propios en todos los tamaños (incluyendo iOS y maskable) y *Service Worker* (`sw.js`) que guarda en caché el catálogo y las canciones que abres para tocar incluso sin conexión.
 - **Colaboración directa desde cada canción:** cada ficha incluye botones prellenados para **reportar una corrección mediante Issue** o **editar/mejorar la ficha mediante Pull Request**.
 
 ---

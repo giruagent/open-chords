@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<SiteLayout
+  title="Sin conexión — Open Chords"
+  description="Estás sin conexión a internet. Las canciones que ya abriste siguen disponibles en caché."
+>
+  <section class="page-hero shell">
+    <p class="eyebrow">Modo sin conexión (PWA)</p>
+    <h1>Sin conexión en este momento</h1>
+    <p class="intro">
+      No pudimos cargar esta página porque no hay conexión a internet. Todas las fichas de
+      canciones que ya abriste antes se guardan automáticamente para que puedas seguir tocando sin
+      señal.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href={base}>Ir al catálogo guardado</a>
+      <button type="button" class="btn btn-secondary" id="offline-retry">Reintentar</button>
+    </div>
+  </section>
+
+  <script>
+    const retryBtn = document.querySelector<HTMLButtonElement>('#offline-retry');
+    retryBtn?.addEventListener('click', () => window.location.reload());
+  </script>
+</SiteLayout>
