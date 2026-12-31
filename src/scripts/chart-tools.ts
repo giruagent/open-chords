@@ -55,34 +55,83 @@ function isStrumLine(line: string): boolean {
   return /[↓↑]/.test(line) && !/[A-G]/.test(line);
 }
 
+function isSectionHeader(line: string): boolean {
+  return /^\s*\[[^\]]+\]\s*$/.test(line);
+}
+
+function isChordLine(line: string): boolean {
+  const trimmed = line.trim();
+  if (!trimmed || trimmed.startsWith('#') || isSectionHeader(trimmed)) return false;
+  // Strip bar dividers, repeat markers (x2), and parentheses to inspect tokens
+  const tokens = trimmed
+    .replace(/[|]/g, ' ')
+    .replace(/\(x\d+\)/gi, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+  if (tokens.length === 0) return false;
+  let chordCount = 0;
+  for (const raw of tokens) {
+    const clean = raw.replace(/^[(\[]|[)\],.:;-]$/g, '');
+    if (CHORD_TOKEN_REGEX.test(clean)) {
+      chordCount += 1;
+    } else if (/^[x0-9]{6}$/i.test(clean)) {
+      // Fret voicing line like "Am  x02210"
+      continue;
+    } else {
+      return false;
+    }
+  }
+  return chordCount > 0;
+}
+
+function transposeLine(line: string, semitones: number, preferFlats: boolean): string {
+  if (isTabLine(line) || isStrumLine(line) || isSectionHeader(line)) return line;
+
+  // Support inline ChordPro notation such as "[Am]Verso [G]ejemplo"
+  if (/\[[A-G](?:#|b)?[^\]]*\]/.test(line)) {
+    return line.replace(/\[([^\]]+)\]/g, (full, inner) => {
+      if (!CHORD_TOKEN_REGEX.test(inner)) return full;
+      return `[${transposeChordToken(inner, semitones, preferFlats)}]`;
+    });
+  }
+
+  // Only transpose lines made of chords (chord bars, chord-over-lyric lines, or voicing tables)
+  if (!isChordLine(line)) return line;
+
+  return line.replace(
+    /(^|[\s|(\[-])([A-G](?:#|b)?[a-zA-Z0-9#/+]*)(?=$|[\s|)\],-])/g,
+    (full, prefix, candidate) => {
+      if (!CHORD_TOKEN_REGEX.test(candidate)) return full;
+      return `${prefix}${transposeChordToken(candidate, semitones, preferFlats)}`;
+    },
+  );
+}
+
 function transposeBlockText(original: string, semitones: number, preferFlats: boolean): string {
   if (semitones === 0) return original;
   return original
     .split('\n')
-    .map((line) => {
-      if (isTabLine(line) || isStrumLine(line)) return line;
-      return line.replace(
-        /(^|[\s|(\[-])([A-G](?:#|b)?[a-zA-Z0-9#/+]*)(?=$|[\s|)\],-])/g,
-        (full, prefix, candidate) => {
-          if (!CHORD_TOKEN_REGEX.test(candidate)) return full;
-          if (candidate === 'A' && /[a-záéíóúñ]\s+A\s+[a-záéíóúñ]/i.test(line)) return full;
-          return `${prefix}${transposeChordToken(candidate, semitones, preferFlats)}`;
-        },
-      );
-    })
+    .map((line) => transposeLine(line, semitones, preferFlats))
     .join('\n');
 }
 
 function extractUniqueChords(text: string): string[] {
   const seen = new Set<string>();
   for (const line of text.split('\n')) {
-    if (isTabLine(line) || isStrumLine(line) || /^\s*#/.test(line)) continue;
+    if (isTabLine(line) || isStrumLine(line) || isSectionHeader(line) || /^\s*#/.test(line)) {
+      continue;
+    }
+    if (/\[[A-G](?:#|b)?[^\]]*\]/.test(line)) {
+      for (const match of line.matchAll(/\[([^\]]+)\]/g)) {
+        if (CHORD_TOKEN_REGEX.test(match[1])) seen.add(match[1]);
+      }
+      continue;
+    }
+    if (!isChordLine(line)) continue;
     const matches = line.matchAll(/(^|[\s|(\[-])([A-G](?:#|b)?[a-zA-Z0-9#/+]*)(?=$|[\s|)\],-])/g);
     for (const match of matches) {
       const candidate = match[2];
-      if (!CHORD_TOKEN_REGEX.test(candidate)) continue;
-      if (candidate === 'A' && /[a-záéíóúñ]\s+A\s+[a-záéíóúñ]/i.test(line)) continue;
-      seen.add(candidate);
+      if (CHORD_TOKEN_REGEX.test(candidate)) seen.add(candidate);
     }
   }
   return [...seen];
@@ -200,24 +249,44 @@ if (prose) {
   });
 
   // =========================================================================
-  // Upgraded Hands-Free Autoscroll System (Sub-pixel RAF + Countdown + WakeLock)
+  // iOS-Safe Hands-Free Autoscroll Engine (virtualY + instant scrollTo + WakeLock)
   // =========================================================================
   type ScrollState = 'idle' | 'countdown' | 'playing' | 'paused';
   let state: ScrollState = 'idle';
   let rafId = 0;
   let lastTimestamp = 0;
-  let carryPx = 0;
+  let virtualY = 0;
   let countdownTimer = 0;
   let touchResumeTimer = 0;
   let touchPaused = false;
   let useCountdown = false;
   let wakeLock: { release: () => Promise<void> } | null = null;
 
-  // Initialize BPM-aware default speed
   const songBpm = Number(dock?.dataset.bpm ?? 0);
   const initialSpeed = songBpm > 0 ? Math.min(56, Math.max(16, Math.round(songBpm * 0.25))) : 28;
   if (scrollSpeedInput) {
     scrollSpeedInput.value = String(initialSpeed);
+  }
+
+  function getScrollTop(): number {
+    return window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  }
+
+  function getMaxScroll(): number {
+    const viewportHeight = Math.min(
+      window.innerHeight || Infinity,
+      document.documentElement.clientHeight || Infinity,
+    );
+    const docHeight = Math.max(
+      document.documentElement.scrollHeight,
+      document.body.scrollHeight,
+    );
+    return Math.max(0, docHeight - viewportHeight);
+  }
+
+  function setInstantScrollTop(y: number) {
+    // Use direct coordinate scrollTo without smooth behavior so iOS Safari/PWA never stalls
+    window.scrollTo(0, y);
   }
 
   function getSpeedPxPerSec(): number {
@@ -242,7 +311,7 @@ if (prose) {
       wakeLock = (await nav.wakeLock?.request('screen')) ?? null;
       if (wakeBadge && wakeLock) wakeBadge.hidden = false;
     } catch {
-      // Ignore if denied or unsupported in current context
+      // Ignore if denied or unsupported
     }
   }
 
@@ -262,7 +331,10 @@ if (prose) {
     state = nextState;
     dock?.setAttribute('data-state', nextState);
     if (scrollToggleBtn) {
-      scrollToggleBtn.setAttribute('aria-pressed', String(nextState === 'playing' || nextState === 'countdown'));
+      scrollToggleBtn.setAttribute(
+        'aria-pressed',
+        String(nextState === 'playing' || nextState === 'countdown'),
+      );
     }
     if (scrollToggleLabel) {
       if (labelText) {
@@ -290,6 +362,7 @@ if (prose) {
     if (state !== 'playing') return;
     if (touchPaused) {
       lastTimestamp = timestamp;
+      virtualY = getScrollTop();
       rafId = window.requestAnimationFrame(stepScroll);
       return;
     }
@@ -298,16 +371,15 @@ if (prose) {
     const elapsed = Math.min(0.1, (timestamp - lastTimestamp) / 1000);
     lastTimestamp = timestamp;
 
-    carryPx += getSpeedPxPerSec() * elapsed;
-    if (carryPx >= 1) {
-      const move = Math.floor(carryPx);
-      carryPx -= move;
-      window.scrollBy(0, move);
+    const maxScroll = getMaxScroll();
+    virtualY = Math.min(maxScroll, virtualY + getSpeedPxPerSec() * elapsed);
+    const targetY = Math.round(virtualY);
+
+    if (targetY !== Math.round(getScrollTop())) {
+      setInstantScrollTop(targetY);
     }
 
-    const reachedBottom =
-      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    if (reachedBottom) {
+    if (virtualY >= maxScroll - 2) {
       stopAutoScroll('idle');
       return;
     }
@@ -316,8 +388,15 @@ if (prose) {
   }
 
   function beginScrolling() {
+    const maxScroll = getMaxScroll();
+    let currentY = getScrollTop();
+    // If already at the bottom when tapping Play, restart from top cleanly
+    if (maxScroll > 0 && currentY >= maxScroll - 8) {
+      setInstantScrollTop(0);
+      currentY = 0;
+    }
+    virtualY = currentY;
     lastTimestamp = 0;
-    carryPx = 0;
     touchPaused = false;
     setDockState('playing');
     void requestWakeLock();
@@ -378,32 +457,28 @@ if (prose) {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   });
 
-  // Yield gently to user touch drag without losing active playback
-  window.addEventListener(
-    'touchstart',
-    (event) => {
-      if (state !== 'playing') return;
-      if (dock?.contains(event.target as Node)) return;
-      touchPaused = true;
-      window.clearTimeout(touchResumeTimer);
-    },
-    { passive: true },
-  );
+  // Yield gently to user touch drag on iOS/Android, including touchcancel safety
+  function pauseForTouch(event: TouchEvent) {
+    if (state !== 'playing') return;
+    if (dock?.contains(event.target as Node)) return;
+    touchPaused = true;
+    window.clearTimeout(touchResumeTimer);
+  }
 
-  window.addEventListener(
-    'touchend',
-    () => {
-      if (state !== 'playing' || !touchPaused) return;
-      window.clearTimeout(touchResumeTimer);
-      touchResumeTimer = window.setTimeout(() => {
-        touchPaused = false;
-        lastTimestamp = 0;
-      }, 900);
-    },
-    { passive: true },
-  );
+  function resumeAfterTouch() {
+    if (state !== 'playing' || !touchPaused) return;
+    window.clearTimeout(touchResumeTimer);
+    touchResumeTimer = window.setTimeout(() => {
+      virtualY = getScrollTop();
+      lastTimestamp = 0;
+      touchPaused = false;
+    }, 750);
+  }
 
-  // Mouse wheel pauses smoothly so user takes control immediately
+  window.addEventListener('touchstart', pauseForTouch, { passive: true });
+  window.addEventListener('touchend', resumeAfterTouch, { passive: true });
+  window.addEventListener('touchcancel', resumeAfterTouch, { passive: true });
+
   window.addEventListener(
     'wheel',
     () => {
@@ -412,14 +487,14 @@ if (prose) {
     { passive: true },
   );
 
-  // Re-acquire Wake Lock if tab returns to foreground while playing
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && state === 'playing') {
+      virtualY = getScrollTop();
+      lastTimestamp = 0;
       void requestWakeLock();
     }
   });
 
-  // Spacebar shortcut on desktop to Play/Pause autoscroll (when not typing in an input)
   window.addEventListener('keydown', (event) => {
     if (event.code !== 'Space' || event.metaKey || event.ctrlKey || event.altKey) return;
     const target = event.target as HTMLElement | null;

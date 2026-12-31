@@ -77,6 +77,7 @@ updatedAt: 2026-12-31
 Escribe las progresiones y tablaturas dentro de bloques de código (` ```text `) para conservar la alineación monoespaciada.
 
 - Usa notación americana (`C`, `D`, `E`, `F`, `G`, `A`, `B`, `#`, `b`, `m`, `7`, `maj7`, `sus4`, `D/F#`) para que el **transpositor automático** del sitio reconozca y transponga cada acorde correctamente.
+- Para canciones propias, de dominio público o con autorización explícita para incluir letra, el transpositor soporta tanto **acordes en línea superior** (una línea de acordes arriba de cada verso) como **notación ChordPro** (`[Am]Verso de ejemplo [G]aquí`) sin alterar palabras en español.
 - Separa las secciones con encabezados claros entre corchetes (`[Intro]`, `[Verso]`, `[Pre-coro]`, `[Coro]`, `[Puente]`, `[Solo]`, `[Outro]`).
 - Para tablaturas de guitarra/bajo/ukulele, usa líneas estándar (`e|...|`, `B|...|`, `G|...|`, `D|...|`, `A|...|`, `E|...|`). El transpositor respeta las líneas de tablatura sin alterarlas.
 

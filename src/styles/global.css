@@ -60,7 +60,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-block-start: 88px;
   scroll-padding-block-end: calc(5.5rem + env(safe-area-inset-bottom, 0px));
 }
@@ -72,6 +71,7 @@ body {
   background: var(--paper);
   line-height: 1.55;
   overflow-wrap: break-word;
+  -webkit-overflow-scrolling: touch;
 }
 
 body.has-scroll-dock {
@@ -194,6 +194,7 @@ h3 {
   position: sticky;
   z-index: 30;
   inset-block-start: 0;
+  padding-block-start: env(safe-area-inset-top, 0px);
   border-block-end: 1px solid var(--border-soft);
   background: var(--header-bg);
   backdrop-filter: blur(14px);
@@ -1712,6 +1713,7 @@ h3 {
   min-inline-size: 72px;
   accent-color: var(--mint);
   cursor: pointer;
+  touch-action: none;
 }
 
 .dock-speed-readout {
