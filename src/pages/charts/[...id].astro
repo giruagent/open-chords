@@ -10,10 +10,19 @@ import {
   sortCharts,
   STATUS_LABELS,
 } from '../../lib/catalog';
+import {
+  analyzeChordSequence,
+  buildChartSignature,
+  extractChordsFromMarkdown,
+  findSimilarCharts,
+} from '../../lib/chord-analysis';
 import { getInstrumentMeta } from '../../lib/instruments';
 
 export async function getStaticPaths() {
   const allCharts = sortCharts(await getCollection('charts'));
+  const allSignatures = allCharts.map((c) => buildChartSignature(c));
+  const sigById = new Map(allSignatures.map((s) => [s.id, s]));
+
   return allCharts.map((chart) => {
     const songKey = getSongKey(chart);
     const siblingVersions = allCharts.filter((c) => getSongKey(c) === songKey);
@@ -30,14 +39,17 @@ export async function getStaticPaths() {
         ? albumTracks[currentIndex + 1]
         : null;
 
+    const targetSig = sigById.get(chart.id);
+    const similarCharts = targetSig ? findSimilarCharts(targetSig, allSignatures, 6) : [];
+
     return {
       params: { id: chart.id },
-      props: { chart, siblingVersions, prevTrack, nextTrack },
+      props: { chart, siblingVersions, prevTrack, nextTrack, similarCharts },
     };
   });
 }
 
-const { chart, siblingVersions, prevTrack, nextTrack } = Astro.props;
+const { chart, siblingVersions, prevTrack, nextTrack, similarCharts } = Astro.props;
 const { Content } = await render(chart);
 const inst = getInstrumentMeta(chart.data.instrument);
 const base = import.meta.env.BASE_URL;
@@ -46,6 +58,19 @@ const editUrl = buildEditChartUrl(chart);
 const addInstrumentUrl = buildAddInstrumentUrl(chart);
 const updatedStr = chart.data.updatedAt.toISOString().slice(0, 10);
 const albumAccent = getAlbumAccent(chart.data.albumSlug);
+
+const { sections, flatChords } = extractChordsFromMarkdown(chart.body ?? '');
+const initialAnalysis = analyzeChordSequence(flatChords, { currentCapo: chart.data.capo });
+const practicePayload = {
+  title: chart.data.title,
+  artist: chart.data.artist,
+  bpm: chart.data.bpm ?? 100,
+  youtubeId: chart.data.youtubeId,
+  timeline: chart.data.chordTimeline,
+  sections,
+  mainLoop: initialAnalysis.mainLoop?.chords,
+  preferFlats: /b/.test(chart.data.key),
+};
 ---
 
 <SiteLayout
@@ -139,6 +164,16 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
       </div>
 
       <div class="tool-group">
+        <button
+          type="button"
+          class="tool-btn tool-btn-subtle"
+          id="easy-mode-toggle"
+          aria-pressed="false"
+          data-i18n="chart.easyMode"
+          hidden
+        >
+          Nivel sencillo
+        </button>
         <span class="tool-label" data-i18n="chart.text">Texto</span>
         <button type="button" class="tool-btn" id="font-down" aria-label="A-">
           A−
@@ -154,7 +189,7 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
     </div>
 
     <div class="detail-layout">
-      <article class="prose" data-instrument={chart.data.instrument}>
+      <article class="prose" data-instrument={chart.data.instrument} data-capo={chart.data.capo}>
         {chart.data.status === 'borrador' && (
           <div class="status-banner" role="note">
             <strong data-i18n="chart.draftStrong">Ficha colaborativa en borrador:</strong>{' '}
@@ -165,6 +200,131 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
             </span>
           </div>
         )}
+
+        <section id="song-insights" class="song-insights" aria-labelledby="insights-essential-headline" hidden>
+          <div class="insights-head">
+            <span class="eyebrow" data-i18n="insights.eyebrow">Análisis de acordes</span>
+            <h2 id="insights-essential-headline"></h2>
+          </div>
+          <div id="insights-bar" class="insights-bar" aria-hidden="true"></div>
+          <div id="insights-breakdown" class="insights-breakdown"></div>
+          <div id="insights-loop-wrap" class="insights-block" hidden></div>
+          <div id="insights-transitions-wrap" class="insights-block" hidden></div>
+          <div id="insights-capo-wrap" class="insights-capo" hidden></div>
+        </section>
+
+        <section id="practice-studio" class="practice-studio" aria-labelledby="practice-title">
+          <div class="practice-head">
+            <div>
+              <span class="eyebrow" data-i18n="practice.eyebrow">Estudio interactivo</span>
+              <h2 id="practice-title" data-i18n="practice.title">Reproductor y práctica en vivo</h2>
+            </div>
+            <div class="practice-mode-tabs" role="group" aria-label="Practice mode">
+              {chart.data.youtubeId && (
+                <button
+                  type="button"
+                  class="tool-btn tool-btn-subtle is-active"
+                  data-practice-mode="youtube"
+                  aria-pressed="true"
+                  data-i18n="practice.modeYoutube"
+                >
+                  ▶ Video YouTube
+                </button>
+              )}
+              <button
+                type="button"
+                class={`tool-btn tool-btn-subtle ${chart.data.youtubeId ? '' : 'is-active'}`}
+                data-practice-mode="metronome"
+                aria-pressed={chart.data.youtubeId ? 'false' : 'true'}
+                data-i18n="practice.modeMetronome"
+              >
+                Metrónomo offline
+              </button>
+            </div>
+          </div>
+
+          {chart.data.youtubeId && (
+            <div id="practice-yt-panel" class="practice-yt-panel">
+              <button type="button" id="practice-yt-facade" class="practice-yt-facade">
+                <img
+                  src={`https://i.ytimg.com/vi/${chart.data.youtubeId}/hqdefault.jpg`}
+                  alt={`${chart.data.title} — ${chart.data.artist}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="practice-yt-overlay">
+                  <span class="practice-yt-play-badge" aria-hidden="true">▶</span>
+                  <span data-i18n="practice.loadYoutube">Cargar video sincronizado de YouTube</span>
+                </span>
+              </button>
+              <div id="practice-yt-slot" class="practice-yt-slot" hidden></div>
+              <div class="practice-yt-meta">
+                <span data-i18n="practice.ytHint">Acordes sincronizados con el video · Bucle A–B y velocidad variable</span>
+                <a
+                  class="source-link"
+                  href={`https://www.youtube.com/watch?v=${chart.data.youtubeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="practice.openYoutube"
+                >
+                  Ver en YouTube ↗
+                </a>
+              </div>
+            </div>
+          )}
+
+          <div class="practice-spotlight">
+            <div class="practice-spotlight-text">
+              <span id="practice-current-section" class="practice-section-pill">Intro</span>
+              <div class="practice-chord-row">
+                <strong id="practice-current-chord" class="practice-current-chord">—</strong>
+                <div class="practice-next-box">
+                  <span class="meta" data-i18n="practice.next">Siguiente</span>
+                  <strong id="practice-next-chord">—</strong>
+                </div>
+              </div>
+              <div class="practice-beats" aria-hidden="true">
+                <span class="beat-dot" data-beat-dot="0"></span>
+                <span class="beat-dot" data-beat-dot="1"></span>
+                <span class="beat-dot" data-beat-dot="2"></span>
+                <span class="beat-dot" data-beat-dot="3"></span>
+              </div>
+            </div>
+            <div id="practice-mini-diagram" class="practice-mini-diagram"></div>
+          </div>
+
+          <div class="practice-controls">
+            <div class="practice-ctrl-group">
+              <button type="button" id="practice-play-btn" class="btn btn-primary practice-play-btn" aria-pressed="false">
+                <span aria-hidden="true">▶</span>
+                <span id="practice-play-label" data-i18n="practice.play">Reproducir</span>
+              </button>
+              <button type="button" id="practice-mute-btn" class="tool-btn tool-btn-subtle" aria-pressed="false" data-i18n="practice.sound">
+                Sonido
+              </button>
+              <span id="practice-bpm-readout" class="practice-bpm-readout"></span>
+            </div>
+
+            <div class="practice-ctrl-group" role="group" aria-label="Speed">
+              <span class="tool-label" data-i18n="practice.speed">Velocidad</span>
+              <button type="button" class="tool-btn tool-btn-subtle" data-practice-speed="0.5" aria-pressed="false">0.5×</button>
+              <button type="button" class="tool-btn tool-btn-subtle" data-practice-speed="0.75" aria-pressed="false">0.75×</button>
+              <button type="button" class="tool-btn tool-btn-subtle" data-practice-speed="0.85" aria-pressed="false">0.85×</button>
+              <button type="button" class="tool-btn tool-btn-subtle is-active" data-practice-speed="1" aria-pressed="true">1×</button>
+            </div>
+
+            <div class="practice-ctrl-group" role="group" aria-label="A-B Loop">
+              <span class="tool-label" data-i18n="practice.loop">Bucle A–B</span>
+              <button type="button" id="practice-loop-a" class="tool-btn tool-btn-subtle" data-i18n="practice.markA">Marcar A</button>
+              <button type="button" id="practice-loop-b" class="tool-btn tool-btn-subtle" data-i18n="practice.markB">Marcar B</button>
+              <button type="button" id="practice-loop-main" class="tool-btn tool-btn-subtle" data-i18n="practice.loopMain">Vuelta</button>
+              <button type="button" id="practice-loop-clear" class="tool-btn tool-btn-subtle" hidden data-i18n="practice.clearLoop">Limpiar</button>
+              <span id="practice-loop-status" class="practice-loop-badge" hidden></span>
+            </div>
+          </div>
+
+          <div id="practice-timeline" class="practice-timeline" aria-label="Chord timeline"></div>
+        </section>
 
         <div class="chord-summary" aria-label="Chords used">
           <span class="chord-summary-label" data-i18n="chart.chordsUsed">Acordes usados:</span>
@@ -206,10 +366,17 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
               </button>
             </div>
           </div>
+          <p id="chord-diagrams-legend" class="chord-diagrams-legend" hidden></p>
           <div id="chord-diagrams-grid" class="chord-diagrams-grid"></div>
         </section>
 
         <Content />
+
+        <section id="practice-plan" class="practice-plan" aria-labelledby="practice-plan-title" hidden>
+          <span class="eyebrow" data-i18n="plan.eyebrow">Guía de estudio</span>
+          <h2 id="practice-plan-title" data-i18n="plan.title">Tu plan para practicar esta canción</h2>
+          <ol id="practice-plan-list" class="plan-steps"></ol>
+        </section>
       </article>
 
       <aside class="facts" aria-labelledby="facts-title" style={`--album-accent: ${albumAccent};`}>
@@ -371,6 +538,39 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
         )}
       </nav>
     )}
+
+    {similarCharts.length > 0 && (
+      <section class="similar-songs" aria-labelledby="similar-songs-title">
+        <div class="similar-songs-head">
+          <div>
+            <span class="eyebrow" data-i18n="similar.eyebrow">Sigue practicando</span>
+            <h2 id="similar-songs-title" data-i18n="similar.title">Canciones con acordes parecidos</h2>
+            <p class="meta" data-i18n="similar.subtitle">
+              Comparten acordes esenciales con esta canción: lo que practiques aquí te sirve para tocarlas.
+            </p>
+          </div>
+          <a class="source-link" href={`${base}buscar/?sin-cejilla=1`} data-i18n="similar.browseNoBarre">
+            Canciones sin cejilla →
+          </a>
+        </div>
+        <div class="similar-grid">
+          {similarCharts.map((sim) => (
+            <a class="similar-card" href={`${base}charts/${sim.id}/`}>
+              <div class="similar-card-top">
+                <strong>{sim.title}</strong>
+                <span class="similar-match">{sim.matchPct}%</span>
+              </div>
+              <span class="similar-artist">{sim.artist}</span>
+              <div class="similar-chords">
+                {sim.chords.map((c) => (
+                  <span class="similar-chord-tag">{c}</span>
+                ))}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
   </section>
 
   <!-- Floating Hands-Free Autoscroll Dock -->
@@ -470,6 +670,13 @@ const albumAccent = getAlbumAccent(chart.data.albumSlug);
       </div>
     </div>
   </aside>
+
+  <script
+    id="practice-data"
+    type="application/json"
+    is:inline
+    set:html={JSON.stringify(practicePayload)}
+  ></script>
 
   <script>
     import '../../scripts/chart-tools';

@@ -18,6 +18,49 @@ level: "Principiante"
 status: "comunidad"
 tags: ["regional-mexicano", "corridos-tumbados", "fuerza-regida", "pisteando-con-la-regida-vol-4", "country-norteno", "es-de-texas", "choosin-texas", "requinto", "tablatura"]
 description: "Adaptación al español de Choosin' Texas incluida en Pisteando con la Regida, Vol. 4 (2026). Progresión abierta sin cejilla en Sol mayor (G, C, D, Am) a 130 BPM con bajeo country-norteño y requinto guía."
+youtubeId: "uZzfpyRB-C4"
+chordTimeline:
+  - { t: 0, chord: "G", section: "Intro" }
+  - { t: 4, chord: "C", section: "Intro" }
+  - { t: 8, chord: "D", section: "Intro" }
+  - { t: 12, chord: "G", section: "Intro" }
+  - { t: 16, chord: "G", section: "Verso 1" }
+  - { t: 20, chord: "C", section: "Verso 1" }
+  - { t: 24, chord: "G", section: "Verso 1" }
+  - { t: 28, chord: "D", section: "Verso 1" }
+  - { t: 32, chord: "G", section: "Verso 1" }
+  - { t: 36, chord: "C", section: "Verso 1" }
+  - { t: 40, chord: "Am", section: "Verso 1" }
+  - { t: 44, chord: "D7", section: "Verso 1" }
+  - { t: 48, chord: "C", section: "Coro" }
+  - { t: 52, chord: "G", section: "Coro" }
+  - { t: 56, chord: "D", section: "Coro" }
+  - { t: 60, chord: "Em", section: "Coro" }
+  - { t: 64, chord: "C", section: "Coro" }
+  - { t: 68, chord: "G", section: "Coro" }
+  - { t: 72, chord: "Am", section: "Coro" }
+  - { t: 76, chord: "D", section: "Coro" }
+  - { t: 80, chord: "G", section: "Coro" }
+  - { t: 84, chord: "C", section: "Requinto" }
+  - { t: 88, chord: "D", section: "Requinto" }
+  - { t: 92, chord: "G", section: "Requinto" }
+  - { t: 96, chord: "G", section: "Verso 2" }
+  - { t: 100, chord: "C", section: "Verso 2" }
+  - { t: 104, chord: "G", section: "Verso 2" }
+  - { t: 108, chord: "D", section: "Verso 2" }
+  - { t: 112, chord: "Am", section: "Verso 2" }
+  - { t: 116, chord: "C", section: "Verso 2" }
+  - { t: 120, chord: "D", section: "Verso 2" }
+  - { t: 124, chord: "D7", section: "Verso 2" }
+  - { t: 128, chord: "C", section: "Coro final" }
+  - { t: 132, chord: "G", section: "Coro final" }
+  - { t: 136, chord: "D", section: "Coro final" }
+  - { t: 140, chord: "Em", section: "Coro final" }
+  - { t: 144, chord: "C", section: "Coro final" }
+  - { t: 148, chord: "G", section: "Coro final" }
+  - { t: 152, chord: "Am", section: "Coro final" }
+  - { t: 156, chord: "D", section: "Coro final" }
+  - { t: 160, chord: "G", section: "Outro" }
 updatedAt: 2027-01-02T01:40:00Z
 ---
 

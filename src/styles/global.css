@@ -3516,3 +3516,776 @@ h3 {
   }
 }
 
+/* ==========================================================================
+   v0.12.0 — Song Insights, Interactive Practice Studio, Plan & Similar Songs
+   ========================================================================== */
+
+/* Search footer actions & No-Barre filter chip */
+.search-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 34px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.filter-toggle-chip:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.filter-toggle-chip.is-active,
+.filter-toggle-chip[aria-pressed='true'] {
+  background: var(--blue-btn-bg);
+  border-color: var(--blue-btn-bg);
+  color: var(--blue-btn-ink);
+}
+
+/* Active state for toolbar toggle buttons (e.g. Easy Mode, Practice mode/speed) */
+.tool-btn.is-active,
+.tool-btn[aria-pressed='true'] {
+  background: var(--blue-btn-bg);
+  border-color: var(--blue-btn-bg);
+  color: var(--blue-btn-ink);
+}
+
+.tool-btn.is-active:hover,
+.tool-btn[aria-pressed='true']:hover {
+  background: var(--blue-btn-hover);
+  border-color: var(--blue-btn-hover);
+  color: var(--blue-btn-ink);
+}
+
+/* 1. Song Insights Card */
+.song-insights {
+  margin-block: 0 20px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.insights-head h2 {
+  margin: 4px 0 0;
+  font-size: clamp(1.02rem, 2.2vw, 1.18rem);
+  line-height: 1.3;
+}
+
+.insights-bar {
+  display: flex;
+  block-size: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface);
+  gap: 2px;
+}
+
+.insights-bar-seg {
+  display: block;
+  block-size: 100%;
+  min-inline-size: 6px;
+  transition: width 0.25s ease;
+}
+
+.insights-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.insights-chord-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--card-subtle);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.insights-chord-chip:hover {
+  border-color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.insights-chord-chip.is-essential {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.insights-dot {
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.insights-pct {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.insights-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--border-soft);
+}
+
+.insights-sub-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.insights-loop-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.insights-loop-seq {
+  font-family: var(--mono);
+  font-size: 0.98rem;
+  color: var(--blue);
+  background: var(--surface);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.insights-loop-meta {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.insights-loop-btn {
+  margin-inline-start: auto;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  min-block-size: 34px;
+}
+
+.insights-trans-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.insights-trans-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: var(--card-subtle);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.insights-trans-chip small {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.insights-capo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.86rem;
+}
+
+.insights-capo-good {
+  font-weight: 650;
+  color: var(--blue);
+}
+
+.insights-capo-tip {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* 2. Chord Diagram Legend & Percentage Badge */
+.chord-diagrams-legend {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.chord-card-pct {
+  margin-inline-start: auto;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--blue);
+}
+
+/* 3. Interactive Practice Studio */
+.practice-studio {
+  margin-block: 0 22px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.practice-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.practice-head h2 {
+  margin: 4px 0 0;
+  font-size: clamp(1.04rem, 2.3vw, 1.2rem);
+  line-height: 1.25;
+}
+
+.practice-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Lazy-loaded YouTube Facade */
+.practice-yt-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.practice-yt-facade {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0c181d;
+  cursor: pointer;
+}
+
+.practice-yt-facade img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.78;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+.practice-yt-facade:hover img {
+  opacity: 0.92;
+  transform: scale(1.015);
+}
+
+.practice-yt-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  background: linear-gradient(180deg, rgb(12 24 29 / 20%), rgb(12 24 29 / 72%));
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-align: center;
+}
+
+.practice-yt-play-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #ffffff;
+  font-size: 1.35rem;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 35%);
+}
+
+.practice-yt-slot {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000000;
+  border: 1px solid var(--border);
+}
+
+.practice-yt-slot iframe {
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  display: block;
+}
+
+.practice-yt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Live Spotlight */
+.practice-spotlight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--card-subtle);
+}
+
+.practice-spotlight-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-inline-size: 0;
+  flex: 1 1 auto;
+}
+
+.practice-section-pill {
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--blue);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.practice-chord-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px 20px;
+}
+
+.practice-current-chord {
+  font-family: var(--mono);
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  line-height: 1;
+  color: var(--blue);
+  letter-spacing: -0.02em;
+}
+
+.practice-next-box {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.practice-next-box strong {
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.practice-beats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block-start: 2px;
+}
+
+.beat-dot {
+  inline-size: 11px;
+  block-size: 11px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: transform 0.08s ease, background 0.08s ease;
+}
+
+.beat-dot[data-beat-dot='0'] {
+  inline-size: 13px;
+  block-size: 13px;
+}
+
+.beat-dot.is-lit {
+  background: var(--coral);
+  transform: scale(1.25);
+}
+
+.practice-mini-diagram {
+  flex: 0 0 auto;
+  inline-size: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.practice-mini-diagram svg {
+  inline-size: 112px;
+  block-size: auto;
+}
+
+/* Controls */
+.practice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.practice-ctrl-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.practice-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  min-block-size: var(--target-size);
+  font-size: 0.88rem;
+}
+
+.practice-bpm-readout {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding-inline: 4px;
+}
+
+.practice-loop-badge {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+  border: 1px solid var(--amber-border);
+}
+
+/* Clickable Chord Measure Timeline */
+.practice-timeline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 8px 4px 10px;
+  border-block-start: 1px solid var(--border-soft);
+  scrollbar-width: thin;
+}
+
+.practice-sec-tag {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.practice-step {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 56px;
+  min-block-size: 46px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--card-subtle);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+}
+
+.practice-step:hover {
+  border-color: var(--blue);
+}
+
+.practice-step-chord {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.15;
+}
+
+.practice-step-time {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.practice-step.is-in-loop {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+}
+
+.practice-step.is-loop-a,
+.practice-step.is-loop-b {
+  border-width: 2px;
+  border-color: var(--coral);
+}
+
+.practice-step.is-current {
+  background: var(--blue-btn-bg);
+  border-color: var(--blue-btn-bg);
+  color: var(--blue-btn-ink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.practice-step.is-current .practice-step-time {
+  color: rgb(255 255 255 / 80%);
+}
+
+/* 4. 3-Step Personalized Practice Plan */
+.practice-plan {
+  margin-block: 26px 8px;
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card-subtle);
+}
+
+.practice-plan h2 {
+  margin: 4px 0 14px;
+  font-size: clamp(1.06rem, 2.3vw, 1.24rem);
+}
+
+.plan-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.plan-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--card);
+}
+
+.plan-step-num {
+  flex: 0 0 28px;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 50%;
+  background: var(--blue-btn-bg);
+  color: var(--blue-btn-ink);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plan-step strong {
+  display: block;
+  margin-block-end: 3px;
+  font-size: 0.95rem;
+}
+
+.plan-step p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* 5. Similar Songs Section */
+.similar-songs {
+  margin-block: 28px 10px;
+  padding-block-start: 22px;
+  border-block-start: 1px solid var(--border);
+}
+
+.similar-songs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 14px;
+}
+
+.similar-songs-head h2 {
+  margin: 4px 0 4px;
+  font-size: clamp(1.15rem, 2.5vw, 1.38rem);
+}
+
+.similar-songs-head .meta {
+  margin: 0;
+}
+
+.similar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+}
+
+.similar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 15px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.similar-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.similar-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.similar-card-top strong {
+  font-size: 0.96rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.similar-match {
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--blue);
+}
+
+.similar-artist {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.similar-chords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-block-start: 4px;
+}
+
+.similar-chord-tag {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--card-subtle);
+  border: 1px solid var(--border-soft);
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .song-insights,
+  .practice-studio,
+  .practice-plan {
+    padding: 14px;
+  }
+
+  .practice-spotlight {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .practice-mini-diagram,
+  .practice-mini-diagram svg {
+    inline-size: 94px;
+  }
+
+  .insights-loop-btn {
+    margin-inline-start: 0;
+  }
+}
+
+@media print {
+  .practice-studio,
+  .similar-songs,
+  .insights-loop-btn {
+    display: none !important;
+  }
+}
+
+

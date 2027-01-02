@@ -4,54 +4,25 @@ import {
   parseFretString,
   type ChordVoicing,
 } from '../lib/chords';
+import {
+  analyzeChordSequence,
+  CHORD_TOKEN_RE as CHORD_TOKEN_REGEX,
+  simplifyChord,
+  transposeChordToken,
+} from '../lib/chord-analysis';
 import { t, translateTerm } from '../lib/i18n';
+import { initPracticePlayer } from './practice-player';
 import { acquireWakeLockHold, releaseWakeLockHold } from './wake-lock';
 
-const SHARP_SCALE = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-const FLAT_SCALE = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
-
-const NOTE_INDEX: Record<string, number> = {
-  C: 0,
-  'B#': 0,
-  'C#': 1,
-  Db: 1,
-  D: 2,
-  'D#': 3,
-  Eb: 3,
-  E: 4,
-  Fb: 4,
-  F: 5,
-  'E#': 5,
-  'F#': 6,
-  Gb: 6,
-  G: 7,
-  'G#': 8,
-  Ab: 8,
-  A: 9,
-  'A#': 10,
-  Bb: 10,
-  B: 11,
-  Cb: 11,
-};
-
-const CHORD_TOKEN_REGEX =
-  /^([A-G](?:#|b)?)(m(?!aj)|maj|min|dim|aug|sus|add)?(\d+)?((?:sus|add|dim|aug|maj|#5|b5|#9|b9|b13|#11)\d*)*(\/[A-G](?:#|b)?)?$/;
-
-function transposeNote(note: string, semitones: number, preferFlats: boolean): string {
-  const index = NOTE_INDEX[note];
-  if (index === undefined) return note;
-  const next = (((index + semitones) % 12) + 12) % 12;
-  return preferFlats ? FLAT_SCALE[next] : SHARP_SCALE[next];
-}
-
-function transposeChordToken(token: string, semitones: number, preferFlats: boolean): string {
-  const match = token.match(CHORD_TOKEN_REGEX);
-  if (!match) return token;
-
-  const [, root, quality = '', ext = '', mods = '', bass = ''] = match;
-  const newRoot = transposeNote(root, semitones, preferFlats);
-  const newBass = bass ? `/${transposeNote(bass.slice(1), semitones, preferFlats)}` : '';
-  return `${newRoot}${quality}${ext}${mods}${newBass}`;
+function transformChordToken(
+  token: string,
+  semitones: number,
+  preferFlats: boolean,
+  easyMode: boolean,
+): string {
+  let next = transposeChordToken(token, semitones, preferFlats);
+  if (easyMode) next = simplifyChord(next);
+  return next;
 }
 
 function isTabLine(line: string): boolean {
@@ -91,34 +62,44 @@ function isChordLine(line: string): boolean {
   return chordCount > 0;
 }
 
-function transposeLine(line: string, semitones: number, preferFlats: boolean): string {
+function transformLine(
+  line: string,
+  semitones: number,
+  preferFlats: boolean,
+  easyMode: boolean,
+): string {
   if (isTabLine(line) || isStrumLine(line) || isSectionHeader(line)) return line;
 
   // Support inline ChordPro notation such as "[Am]Verso [G]ejemplo"
   if (/\[[A-G](?:#|b)?[^\]]*\]/.test(line)) {
     return line.replace(/\[([^\]]+)\]/g, (full, inner) => {
       if (!CHORD_TOKEN_REGEX.test(inner)) return full;
-      return `[${transposeChordToken(inner, semitones, preferFlats)}]`;
+      return `[${transformChordToken(inner, semitones, preferFlats, easyMode)}]`;
     });
   }
 
-  // Only transpose lines made of chords (chord bars, chord-over-lyric lines, or voicing tables)
+  // Only transform lines made of chords (chord bars, chord-over-lyric lines, or voicing tables)
   if (!isChordLine(line)) return line;
 
   return line.replace(
     /(^|[\s|(\[-])([A-G](?:#|b)?[a-zA-Z0-9#/+]*)(?=$|[\s|)\],-])/g,
     (full, prefix, candidate) => {
       if (!CHORD_TOKEN_REGEX.test(candidate)) return full;
-      return `${prefix}${transposeChordToken(candidate, semitones, preferFlats)}`;
+      return `${prefix}${transformChordToken(candidate, semitones, preferFlats, easyMode)}`;
     },
   );
 }
 
-function transposeBlockText(original: string, semitones: number, preferFlats: boolean): string {
-  if (semitones === 0) return original;
+function transformBlockText(
+  original: string,
+  semitones: number,
+  preferFlats: boolean,
+  easyMode: boolean,
+): string {
+  if (semitones === 0 && !easyMode) return original;
   return original
     .split('\n')
-    .map((line) => transposeLine(line, semitones, preferFlats))
+    .map((line) => transformLine(line, semitones, preferFlats, easyMode))
     .join('\n');
 }
 
@@ -144,6 +125,32 @@ function extractUniqueChords(text: string): string[] {
   return [...seen];
 }
 
+function extractFlatMeasureChords(blocks: string[]): string[] {
+  const flat: string[] = [];
+  for (const text of blocks) {
+    if (/^[eBGDAE]\|/m.test(text) || /^\s*E\s+A\s+D\s+G\s+B\s+e/m.test(text)) continue;
+    for (const rawLine of text.split('\n')) {
+      const line = rawLine.trim();
+      if (!line || isTabLine(line) || isStrumLine(line) || isSectionHeader(line) || line.startsWith('#')) {
+        continue;
+      }
+      if (!isChordLine(line)) continue;
+      // Skip voicing lines like "Am   x02210"
+      if (/\b[xX0-9]{6}\b/.test(line)) continue;
+      const repMatch = line.match(/\(x(\d+)\)/i);
+      const repeat = repMatch ? Math.min(8, Math.max(1, Number(repMatch[1]))) : 1;
+      const cleaned = line.replace(/\(x\d+\)/gi, ' ').replace(/[|/:,]+/g, ' ');
+      const lineChords = cleaned
+        .split(/\s+/)
+        .filter((tok) => CHORD_TOKEN_REGEX.test(tok));
+      for (let r = 0; r < repeat; r += 1) {
+        flat.push(...lineChords);
+      }
+    }
+  }
+  return flat;
+}
+
 function extractCustomVoicings(blocks: string[]): Map<string, ChordVoicing> {
   const custom = new Map<string, ChordVoicing>();
   for (const block of blocks) {
@@ -152,7 +159,7 @@ function extractCustomVoicings(blocks: string[]): Map<string, ChordVoicing> {
       if (!match) continue;
       const [, chord, spec] = match;
       if (!CHORD_TOKEN_REGEX.test(chord)) continue;
-      const parsed = parseFretString(spec);
+      const parsed = parseFretString(spec, chord);
       if (parsed && !custom.has(chord)) {
         custom.set(chord, parsed);
       }
@@ -166,8 +173,10 @@ const chordStrip = document.querySelector<HTMLElement>('#chord-pill-strip');
 const diagramsSection = document.querySelector<HTMLElement>('#chord-diagrams-section');
 const diagramsGrid = document.querySelector<HTMLElement>('#chord-diagrams-grid');
 const diagramsSub = document.querySelector<HTMLElement>('#chord-diagrams-sub');
+const diagramsLegend = document.querySelector<HTMLElement>('#chord-diagrams-legend');
 const diagramsToggleBtn = document.querySelector<HTMLButtonElement>('#chord-diagrams-toggle');
 const leftyToggleBtn = document.querySelector<HTMLButtonElement>('#chord-lefty-toggle');
+const easyModeToggleBtn = document.querySelector<HTMLButtonElement>('#easy-mode-toggle');
 const transposeDownBtn = document.querySelector<HTMLButtonElement>('#transpose-down');
 const transposeUpBtn = document.querySelector<HTMLButtonElement>('#transpose-up');
 const transposeResetBtn = document.querySelector<HTMLButtonElement>('#transpose-reset');
@@ -176,6 +185,17 @@ const keyReadout = document.querySelector<HTMLElement>('#current-key');
 const fontDownBtn = document.querySelector<HTMLButtonElement>('#font-down');
 const fontUpBtn = document.querySelector<HTMLButtonElement>('#font-up');
 const printBtn = document.querySelector<HTMLButtonElement>('#print-chart');
+
+// Song Insights & Practice Plan containers
+const insightsSection = document.querySelector<HTMLElement>('#song-insights');
+const insightsTitle = document.querySelector<HTMLElement>('#insights-essential-headline');
+const insightsBar = document.querySelector<HTMLElement>('#insights-bar');
+const insightsBreakdown = document.querySelector<HTMLElement>('#insights-breakdown');
+const insightsLoopWrap = document.querySelector<HTMLElement>('#insights-loop-wrap');
+const insightsTransWrap = document.querySelector<HTMLElement>('#insights-transitions-wrap');
+const insightsCapoWrap = document.querySelector<HTMLElement>('#insights-capo-wrap');
+const practicePlanSection = document.querySelector<HTMLElement>('#practice-plan');
+const practicePlanList = document.querySelector<HTMLElement>('#practice-plan-list');
 
 // Floating Autoscroll Dock controls
 const dock = document.querySelector<HTMLElement>('#scroll-dock');
@@ -188,12 +208,15 @@ const speedUpBtn = document.querySelector<HTMLButtonElement>('#scroll-speed-up')
 const countdownToggleBtn = document.querySelector<HTMLButtonElement>('#scroll-countdown-toggle');
 const dockTopBtn = document.querySelector<HTMLButtonElement>('#dock-top-btn');
 
+const BAR_COLORS = ['#1d6b7a', '#d95f43', '#2e8b6e', '#c98a1e', '#6f5ca6', '#567385'];
+
 if (prose) {
   const codeBlocks = [...prose.querySelectorAll<HTMLElement>('pre > code')];
   const originals = codeBlocks.map((block) => block.textContent ?? '');
   const customVoicings = extractCustomVoicings(originals);
   const instrument = prose.dataset.instrument ?? 'guitarra';
   const baseKey = keyReadout?.dataset.originalKey ?? '';
+  const baseCapo = Number(prose.dataset.capo ?? 0);
   const preferFlats = /b/.test(baseKey);
 
   // Accessible scrollable code regions
@@ -206,6 +229,7 @@ if (prose) {
   }
 
   let semitones = 0;
+  let easyMode = false;
   let diagramsCollapsed = false;
   let leftHanded = false;
   try {
@@ -218,7 +242,7 @@ if (prose) {
   function getVoicingsForChord(chord: string): ChordVoicing[] {
     if (instrument !== 'guitarra') return [];
     const standard = getGuitarVoicings(chord);
-    if (semitones !== 0) return standard;
+    if (semitones !== 0 || easyMode) return standard;
 
     const custom = customVoicings.get(chord);
     if (!custom) return standard;
@@ -261,7 +285,12 @@ if (prose) {
     }
   }
 
-  function renderChordCardContent(card: HTMLElement, chord: string, voicings: ChordVoicing[]) {
+  function renderChordCardContent(
+    card: HTMLElement,
+    chord: string,
+    voicings: ChordVoicing[],
+    pct?: number,
+  ) {
     const idx = (voicingIndexByChord.get(chord) ?? 0) % voicings.length;
     const voicing = voicings[idx];
     card.replaceChildren();
@@ -274,7 +303,12 @@ if (prose) {
     name.textContent = chord;
     head.appendChild(name);
 
-    if (voicing.label) {
+    if (pct !== undefined && pct > 0) {
+      const pctBadge = document.createElement('span');
+      pctBadge.className = 'chord-card-pct';
+      pctBadge.textContent = `${pct}%`;
+      head.appendChild(pctBadge);
+    } else if (voicing.label) {
       const badge = document.createElement('span');
       badge.className = 'chord-card-label';
       badge.textContent = translateTerm(voicing.label);
@@ -292,26 +326,267 @@ if (prose) {
       cycleBtn.setAttribute('aria-label', `${chord} (${idx + 1}/${voicings.length})`);
       cycleBtn.addEventListener('click', () => {
         voicingIndexByChord.set(chord, (idx + 1) % voicings.length);
-        renderChordCardContent(card, chord, voicings);
+        renderChordCardContent(card, chord, voicings, pct);
       });
       card.appendChild(cycleBtn);
     }
   }
 
-  function collectActiveChords(): string[] {
+  function getTransformedBlocks(): string[] {
+    return originals.map((orig) => transformBlockText(orig, semitones, preferFlats, easyMode));
+  }
+
+  function collectActiveChords(transformedBlocks: string[]): string[] {
     const merged = new Set<string>();
-    for (const orig of originals) {
-      const transposed = transposeBlockText(orig, semitones, preferFlats);
-      for (const c of extractUniqueChords(transposed)) {
+    for (const block of transformedBlocks) {
+      for (const c of extractUniqueChords(block)) {
         merged.add(c);
       }
     }
     return [...merged];
   }
 
+  function renderInsightsAndPlan(transformedBlocks: string[]) {
+    const flatChords = extractFlatMeasureChords(transformedBlocks);
+    const analysis = analyzeChordSequence(flatChords, { currentCapo: baseCapo });
+    const pctByChord = new Map<string, number>();
+    for (const item of analysis.distribution) {
+      pctByChord.set(item.chord, item.pct);
+    }
+
+    // Show/hide Easy Mode button only if song actually has simplifiable chords (or easyMode is already on)
+    if (easyModeToggleBtn) {
+      const rawFlat = extractFlatMeasureChords(originals);
+      const rawAnalysis = analyzeChordSequence(rawFlat);
+      easyModeToggleBtn.hidden = !rawAnalysis.hasSimplifiable && !easyMode;
+      easyModeToggleBtn.setAttribute('aria-pressed', String(easyMode));
+      easyModeToggleBtn.classList.toggle('is-active', easyMode);
+    }
+
+    // Update finger & barre legend inside chord diagrams panel
+    if (diagramsLegend) {
+      if (analysis.uniqueCount > 0) {
+        diagramsLegend.textContent = t('insights.diagramLegend', {
+          open: analysis.openCount,
+          barre: analysis.barreCount,
+        });
+        diagramsLegend.hidden = false;
+      } else {
+        diagramsLegend.hidden = true;
+      }
+    }
+
+    // Render Song Insights Card
+    if (insightsSection && analysis.distribution.length > 0) {
+      insightsSection.hidden = false;
+
+      if (insightsTitle) {
+        insightsTitle.textContent = t('insights.essentialHeadline', {
+          count: analysis.essentialChords.length,
+          pct: analysis.essentialPct,
+        });
+      }
+
+      if (insightsBar) {
+        insightsBar.replaceChildren();
+        analysis.distribution.slice(0, 6).forEach((item, idx) => {
+          if (item.pct <= 0) return;
+          const seg = document.createElement('span');
+          seg.className = 'insights-bar-seg';
+          seg.style.width = `${Math.max(4, item.pct)}%`;
+          seg.style.background = BAR_COLORS[idx % BAR_COLORS.length];
+          seg.title = `${item.chord}: ${item.pct}%`;
+          insightsBar.appendChild(seg);
+        });
+      }
+
+      if (insightsBreakdown) {
+        insightsBreakdown.replaceChildren();
+        analysis.distribution.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `insights-chord-chip ${item.isEssential ? 'is-essential' : ''}`;
+          const dot = document.createElement('span');
+          dot.className = 'insights-dot';
+          dot.style.background = BAR_COLORS[idx % BAR_COLORS.length];
+          const sym = document.createElement('strong');
+          sym.textContent = item.chord;
+          const pct = document.createElement('span');
+          pct.className = 'insights-pct';
+          pct.textContent = `${item.pct}%`;
+          btn.append(dot, sym, pct);
+          btn.addEventListener('click', () => highlightChordCard(item.chord));
+          insightsBreakdown.appendChild(btn);
+        });
+      }
+
+      if (insightsLoopWrap) {
+        insightsLoopWrap.replaceChildren();
+        if (analysis.mainLoop) {
+          const label = document.createElement('span');
+          label.className = 'insights-sub-label';
+          label.textContent = t('insights.mainLoopLabel');
+
+          const row = document.createElement('div');
+          row.className = 'insights-loop-row';
+
+          const seq = document.createElement('strong');
+          seq.className = 'insights-loop-seq';
+          seq.textContent = `${analysis.mainLoop.chords.join(' → ')} ↻`;
+
+          const meta = document.createElement('span');
+          meta.className = 'insights-loop-meta';
+          meta.textContent = t('insights.mainLoopMeta', {
+            times: analysis.mainLoop.occurrences,
+            pct: analysis.mainLoop.coveragePct,
+          });
+
+          const loopBtn = document.createElement('button');
+          loopBtn.type = 'button';
+          loopBtn.className = 'btn btn-secondary insights-loop-btn';
+          loopBtn.textContent = t('insights.practiceLoopBtn');
+          loopBtn.addEventListener('click', () => {
+            window.dispatchEvent(
+              new CustomEvent('open-chords:practice-loop-main', { detail: { speed: 0.75 } }),
+            );
+          });
+
+          row.append(seq, meta, loopBtn);
+          insightsLoopWrap.append(label, row);
+          insightsLoopWrap.hidden = false;
+        } else {
+          insightsLoopWrap.hidden = true;
+        }
+      }
+
+      if (insightsTransWrap) {
+        insightsTransWrap.replaceChildren();
+        if (analysis.topTransitions.length > 0) {
+          const label = document.createElement('span');
+          label.className = 'insights-sub-label';
+          label.textContent = t('insights.transitionsLabel');
+
+          const list = document.createElement('div');
+          list.className = 'insights-trans-list';
+          for (const tr of analysis.topTransitions) {
+            const chip = document.createElement('span');
+            chip.className = 'insights-trans-chip';
+            chip.textContent = `${tr.from} → ${tr.to}`;
+            const count = document.createElement('small');
+            count.textContent = `${tr.count}×`;
+            chip.appendChild(count);
+            list.appendChild(chip);
+          }
+          insightsTransWrap.append(label, list);
+          insightsTransWrap.hidden = false;
+        } else {
+          insightsTransWrap.hidden = true;
+        }
+      }
+
+      if (insightsCapoWrap) {
+        insightsCapoWrap.replaceChildren();
+        if (analysis.barreCount === 0) {
+          const badge = document.createElement('span');
+          badge.className = 'insights-capo-good';
+          badge.textContent = t('insights.noBarreBadge');
+          insightsCapoWrap.appendChild(badge);
+          insightsCapoWrap.hidden = false;
+        } else if (analysis.suggestedCapo && semitones === 0) {
+          const cap = analysis.suggestedCapo;
+          const text = document.createElement('span');
+          text.className = 'insights-capo-tip';
+          text.textContent = t('insights.capoTip', {
+            capo: cap.capo,
+            chords: cap.sampleChords.join(', '),
+          });
+          const applyBtn = document.createElement('button');
+          applyBtn.type = 'button';
+          applyBtn.className = 'tool-btn tool-btn-subtle';
+          applyBtn.textContent = t('insights.applyCapo', { capo: cap.capo });
+          applyBtn.addEventListener('click', () => {
+            semitones = -cap.capo;
+            renderTransposition();
+          });
+          insightsCapoWrap.append(text, applyBtn);
+          insightsCapoWrap.hidden = false;
+        } else {
+          insightsCapoWrap.hidden = true;
+        }
+      }
+    } else if (insightsSection) {
+      insightsSection.hidden = true;
+    }
+
+    // Render 3-Step Personalized Practice Plan
+    if (practicePlanSection && practicePlanList && analysis.distribution.length > 0) {
+      practicePlanSection.hidden = false;
+      practicePlanList.replaceChildren();
+
+      const essNames = analysis.essentialChords.map((c) => c.chord).join(', ');
+      const loopNames = analysis.mainLoop
+        ? analysis.mainLoop.chords.join(' – ')
+        : analysis.essentialChords
+            .slice(0, 3)
+            .map((c) => c.chord)
+            .join(' – ');
+      const secNames = analysis.secondaryChords.map((c) => c.chord).join(', ');
+
+      const steps = [
+        {
+          title: t('plan.step1Title'),
+          body: t('plan.step1Body', {
+            chords: essNames,
+            pct: analysis.essentialPct,
+          }),
+        },
+        {
+          title: t('plan.step2Title'),
+          body: t('plan.step2Body', { loop: loopNames }),
+        },
+        {
+          title: t('plan.step3Title'),
+          body: secNames
+            ? t('plan.step3BodyWithSec', { secondary: secNames })
+            : t('plan.step3BodyClean', { chords: essNames }),
+        },
+      ];
+
+      steps.forEach((step, idx) => {
+        const li = document.createElement('li');
+        li.className = 'plan-step';
+        const num = document.createElement('span');
+        num.className = 'plan-step-num';
+        num.textContent = String(idx + 1);
+        const content = document.createElement('div');
+        const h = document.createElement('strong');
+        h.textContent = step.title;
+        const p = document.createElement('p');
+        p.textContent = step.body;
+        content.append(h, p);
+        li.append(num, content);
+        practicePlanList.appendChild(li);
+      });
+    } else if (practicePlanSection) {
+      practicePlanSection.hidden = true;
+    }
+
+    return pctByChord;
+  }
+
+  function dispatchChordsUpdate() {
+    window.dispatchEvent(
+      new CustomEvent('open-chords:chords-update', {
+        detail: { semitones, easyMode, leftHanded, preferFlats },
+      }),
+    );
+  }
+
   function renderChordStripAndDiagrams() {
     if (codeBlocks.length === 0) return;
-    const chords = collectActiveChords();
+    const transformedBlocks = getTransformedBlocks();
+    const chords = collectActiveChords(transformedBlocks);
+    const pctByChord = renderInsightsAndPlan(transformedBlocks);
 
     if (chordStrip) {
       chordStrip.replaceChildren();
@@ -339,7 +614,7 @@ if (prose) {
         const card = document.createElement('div');
         card.className = 'chord-card';
         card.dataset.chord = chord;
-        renderChordCardContent(card, chord, voicings);
+        renderChordCardContent(card, chord, voicings, pctByChord.get(chord));
         diagramsGrid.appendChild(card);
         renderedCount += 1;
       }
@@ -351,7 +626,7 @@ if (prose) {
 
   function renderTransposition() {
     for (let i = 0; i < codeBlocks.length; i += 1) {
-      codeBlocks[i].textContent = transposeBlockText(originals[i], semitones, preferFlats);
+      codeBlocks[i].textContent = transformBlockText(originals[i], semitones, preferFlats, easyMode);
     }
 
     if (transposeReadout) {
@@ -361,16 +636,24 @@ if (prose) {
 
     if (keyReadout && baseKey) {
       const transposedKey = CHORD_TOKEN_REGEX.test(baseKey)
-        ? transposeChordToken(baseKey, semitones, preferFlats)
+        ? transformChordToken(baseKey, semitones, preferFlats, easyMode)
         : baseKey;
       keyReadout.textContent = transposedKey;
     }
 
     renderChordStripAndDiagrams();
+    dispatchChordsUpdate();
   }
 
   updateLeftyUi();
   renderChordStripAndDiagrams();
+  initPracticePlayer();
+  dispatchChordsUpdate();
+
+  easyModeToggleBtn?.addEventListener('click', () => {
+    easyMode = !easyMode;
+    renderTransposition();
+  });
 
   leftyToggleBtn?.addEventListener('click', () => {
     leftHanded = !leftHanded;
@@ -381,6 +664,7 @@ if (prose) {
     }
     updateLeftyUi();
     renderChordStripAndDiagrams();
+    dispatchChordsUpdate();
   });
 
   diagramsToggleBtn?.addEventListener('click', () => {
@@ -403,6 +687,7 @@ if (prose) {
 
   transposeResetBtn?.addEventListener('click', () => {
     semitones = 0;
+    easyMode = false;
     renderTransposition();
   });
 

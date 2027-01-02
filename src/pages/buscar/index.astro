@@ -10,9 +10,12 @@ import {
   sortCharts,
   STATUS_LABELS,
 } from '../../lib/catalog';
+import { buildChartSignature } from '../../lib/chord-analysis';
 import { getInstrumentMeta, INSTRUMENTS } from '../../lib/instruments';
 
 const allCharts = sortCharts(await getCollection('charts'));
+const noBarreById = new Map(allCharts.map((c) => [c.id, buildChartSignature(c).isNoBarre]));
+const noBarreCount = [...noBarreById.values()].filter(Boolean).length;
 const artists = groupByArtist(allCharts);
 const allAlbums = artists.flatMap((artist) => artist.albums);
 const base = import.meta.env.BASE_URL;
@@ -153,9 +156,21 @@ const base = import.meta.env.BASE_URL;
             >
               Mostrando las {allCharts.length} fichas del catálogo
             </p>
-            <button type="button" id="clear-filters" class="btn-link" data-i18n="search.clearFilters" hidden>
-              Limpiar filtros
-            </button>
+            <div class="search-footer-actions">
+              <button
+                type="button"
+                id="filter-no-barre"
+                class="filter-toggle-chip"
+                aria-pressed="false"
+                data-i18n="search.noBarreFilter"
+                data-i18n-args={JSON.stringify({ count: noBarreCount })}
+              >
+                Sin cejilla ({noBarreCount})
+              </button>
+              <button type="button" id="clear-filters" class="btn-link" data-i18n="search.clearFilters" hidden>
+                Limpiar filtros
+              </button>
+            </div>
           </div>
         </form>
       </search>
@@ -178,6 +193,7 @@ const base = import.meta.env.BASE_URL;
               data-year={chart.data.year}
               data-track={chart.data.track ?? 999}
               data-title={chart.data.title}
+              data-no-barre={noBarreById.get(chart.id) ? '1' : '0'}
             >
               <span class="index-mark" aria-hidden="true">
                 {chart.data.track ? String(chart.data.track).padStart(2, '0') : '—'}

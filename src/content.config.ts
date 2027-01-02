@@ -31,6 +31,16 @@ const charts = defineCollection({
     description: z.string(),
     contributor: z.string().default('Comunidad Open Chords'),
     license: z.string().default('CC0-1.0'),
+    youtubeId: z.string().optional(),
+    chordTimeline: z
+      .array(
+        z.object({
+          t: z.number().min(0),
+          chord: z.string(),
+          section: z.string().optional(),
+        }),
+      )
+      .optional(),
     updatedAt: z.coerce.date(),
   }),
 });

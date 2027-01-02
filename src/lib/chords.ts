@@ -353,12 +353,56 @@ function buildMovableGuitarVoicings(rootIdx: number, qualKey: string): ChordVoic
 }
 
 /**
- * Parses an inline 6-character voicing token like "x02210" or "320003" from chart markdown.
+ * Infers ergonomic guitar left-hand finger numbers (1-4) for a 6-string fret array.
  */
-export function parseFretString(spec: string): ChordVoicing | null {
+export function inferFingers(frets: number[], barre?: BarreSpec): number[] {
+  const fingers = frets.map(() => 0);
+  const barreFret = barre?.fret ?? -1;
+
+  if (barre) {
+    for (let s = barre.fromString; s <= barre.toString; s += 1) {
+      if (frets[s] === barre.fret) {
+        fingers[s] = barre.finger ?? 1;
+      }
+    }
+  }
+
+  const remaining: { s: number; fret: number }[] = [];
+  for (let s = 0; s < frets.length; s += 1) {
+    const f = frets[s];
+    if (f > 0 && !(barre && f === barreFret && s >= barre.fromString && s <= barre.toString)) {
+      remaining.push({ s, fret: f });
+    }
+  }
+
+  remaining.sort((a, b) => (a.fret !== b.fret ? a.fret - b.fret : a.s - b.s));
+  let nextFinger = barre ? 2 : 1;
+  for (const item of remaining) {
+    fingers[item.s] = Math.min(4, nextFinger);
+    if (nextFinger < 4) nextFinger += 1;
+  }
+  return fingers;
+}
+
+/**
+ * Parses an inline 6-character voicing token like "x02210" or "320003" from chart markdown,
+ * inheriting hand-verified finger numbers when matching a known shape or inferring them otherwise.
+ */
+export function parseFretString(spec: string, chordSymbol?: string): ChordVoicing | null {
   const clean = spec.trim();
   if (!/^[xX0-9]{6}$/.test(clean)) return null;
   const frets = [...clean].map((ch) => (ch.toLowerCase() === 'x' ? -1 : Number(ch)));
+
+  if (chordSymbol) {
+    const known = getGuitarVoicings(chordSymbol);
+    const exact = known.find(
+      (v) => v.frets.length === frets.length && v.frets.every((f, i) => f === frets[i]),
+    );
+    if (exact) {
+      return { ...exact, label: exact.label ?? 'Sugerido' };
+    }
+  }
+
   // Detect simple barre if lowest non-zero fret appears >= 3 times
   const positive = frets.filter((f) => f > 0);
   let barre: BarreSpec | undefined;
@@ -371,7 +415,17 @@ export function parseFretString(spec: string): ChordVoicing | null {
       barre = { fret: minFret, fromString: firstIdx, toString: lastIdx, finger: 1 };
     }
   }
-  return { frets, barre, label: 'Sugerido' };
+  return { frets, fingers: inferFingers(frets, barre), barre, label: 'Sugerido' };
+}
+
+/**
+ * Returns true when the primary guitar voicing for a chord requires a full barre (>= 3 strings).
+ */
+export function isBarreChord(chordSymbol: string): boolean {
+  const voicings = getGuitarVoicings(chordSymbol);
+  const first = voicings[0];
+  if (!first?.barre) return false;
+  return first.barre.toString - first.barre.fromString >= 2;
 }
 
 /**
