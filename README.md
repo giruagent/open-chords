@@ -30,8 +30,9 @@ No usa bases de datos, cuentas de usuario, rastreadores ni publicidad: todo el c
 
 ## Catálogo actual
 
-El catálogo cuenta con **1,014 fichas para Guitarra** distribuidas en **26 artistas** y **180 lanzamientos**:
+El catálogo cuenta con **1,252 fichas para Guitarra** distribuidas en **41 artistas** y **221 lanzamientos**:
 
+- **Regional Mexicano (15 referentes, 238 fichas curadas con bajeo, 6/8, 3/4, 2/4 y tablaturas de requinto):** **Fuerza Regida** (28), **Peso Pluma** (26), **Tito Double P** (24, incluyendo *Incómodo* completo), **Grupo Frontera** (20), **Edén Muñoz** (20), **Junior H** (12), **Natanael Cano** (12), **Carín León** (12), **Christian Nodal** (12), **Eslabón Armado** (12), **Ariel Camacho y Los Plebes del Rancho** (12), **Julión Álvarez y su Norteño Banda** (12), **Joan Sebastian** (12), **Los Tigres del Norte** (12) y **Vicente Fernández** (12).
 - **Top 20 artistas más buscados para acordes y tablaturas** (200 fichas curadas, 10 clásicos esenciales por artista): **Soda Stereo**, **Metallica**, **Nirvana**, **Oasis**, **Pink Floyd**, **Queen**, **Maná**, **Los Enanitos Verdes**, **Andrés Calamaro**, **Gustavo Cerati**, **Alejandro Sanz**, **Radiohead**, **Coldplay**, **Guns N' Roses**, **Red Hot Chili Peppers**, **Led Zeppelin**, **AC/DC**, **Green Day**, **Ed Sheeran** y **Taylor Swift**.
 - **Catálogos completos:**
   - **The Beatles** (216 canciones en 15 lanzamientos)
