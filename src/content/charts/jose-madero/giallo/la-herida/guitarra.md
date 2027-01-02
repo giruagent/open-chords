@@ -21,7 +21,88 @@ tags: ["jose madero", "guitarra", "rock alternativo", "pop rock", "giallo"]
 description: "Tercer sencillo de Giallo con melodía de inspiración ochentera."
 contributor: "Comunidad Open Chords"
 license: "CC0-1.0"
-updatedAt: 2026-12-31
+youtubeId: "QUTnltOdHXE"
+chordTimeline:
+  - { t: 1, chord: "C", beats: 4, section: "Intro" }
+  - { t: 2.8, chord: "G", beats: 4, section: "Intro" }
+  - { t: 4.5, chord: "Am", beats: 4, section: "Intro" }
+  - { t: 6.3, chord: "F", beats: 4, section: "Intro" }
+  - { t: 8.1, chord: "C", beats: 4, section: "Intro" }
+  - { t: 9.8, chord: "G", beats: 4, section: "Intro" }
+  - { t: 11.6, chord: "Am", beats: 4, section: "Intro" }
+  - { t: 13.4, chord: "F", beats: 4, section: "Intro" }
+  - { t: 15.1, chord: "Am", beats: 8, section: "Verso 1" }
+  - { t: 18.6, chord: "F", beats: 8, section: "Verso 1" }
+  - { t: 22.2, chord: "C", beats: 8, section: "Verso 1" }
+  - { t: 25.7, chord: "G", beats: 8, section: "Verso 1" }
+  - { t: 29.2, chord: "Am", beats: 8, section: "Verso 1" }
+  - { t: 32.8, chord: "F", beats: 8, section: "Verso 1" }
+  - { t: 36.3, chord: "C", beats: 8, section: "Verso 1" }
+  - { t: 39.8, chord: "G", beats: 8, section: "Verso 1" }
+  - { t: 43.4, chord: "F", beats: 4, section: "Pre-coro 1" }
+  - { t: 45.1, chord: "G", beats: 4, section: "Pre-coro 1" }
+  - { t: 46.9, chord: "C", beats: 4, section: "Pre-coro 1" }
+  - { t: 48.6, chord: "Am", beats: 4, section: "Pre-coro 1" }
+  - { t: 50.4, chord: "C", beats: 8, section: "Coro 1" }
+  - { t: 53.9, chord: "G", beats: 8, section: "Coro 1" }
+  - { t: 57.5, chord: "Am", beats: 8, section: "Coro 1" }
+  - { t: 61, chord: "F", beats: 8, section: "Coro 1" }
+  - { t: 64.5, chord: "C", beats: 8, section: "Coro 1" }
+  - { t: 68.1, chord: "G", beats: 8, section: "Coro 1" }
+  - { t: 71.6, chord: "Am", beats: 8, section: "Coro 1" }
+  - { t: 75.1, chord: "F", beats: 8, section: "Coro 1" }
+  - { t: 78.6, chord: "Am", beats: 8, section: "Verso 2" }
+  - { t: 82.2, chord: "F", beats: 8, section: "Verso 2" }
+  - { t: 85.7, chord: "C", beats: 8, section: "Verso 2" }
+  - { t: 89.2, chord: "G", beats: 8, section: "Verso 2" }
+  - { t: 92.8, chord: "Am", beats: 8, section: "Verso 2" }
+  - { t: 96.3, chord: "F", beats: 8, section: "Verso 2" }
+  - { t: 99.8, chord: "C", beats: 8, section: "Verso 2" }
+  - { t: 103.4, chord: "G", beats: 8, section: "Verso 2" }
+  - { t: 106.9, chord: "F", beats: 4, section: "Pre-coro 2" }
+  - { t: 108.6, chord: "G", beats: 4, section: "Pre-coro 2" }
+  - { t: 110.4, chord: "C", beats: 4, section: "Pre-coro 2" }
+  - { t: 112.2, chord: "Am", beats: 4, section: "Pre-coro 2" }
+  - { t: 113.9, chord: "C", beats: 8, section: "Coro 2" }
+  - { t: 117.5, chord: "G", beats: 8, section: "Coro 2" }
+  - { t: 121, chord: "Am", beats: 8, section: "Coro 2" }
+  - { t: 124.5, chord: "F", beats: 8, section: "Coro 2" }
+  - { t: 128.1, chord: "C", beats: 8, section: "Coro 2" }
+  - { t: 131.6, chord: "G", beats: 8, section: "Coro 2" }
+  - { t: 135.1, chord: "Am", beats: 8, section: "Coro 2" }
+  - { t: 138.6, chord: "F", beats: 8, section: "Coro 2" }
+  - { t: 142.2, chord: "Dm", beats: 4, section: "Puente" }
+  - { t: 143.9, chord: "F", beats: 4, section: "Puente" }
+  - { t: 145.7, chord: "C", beats: 4, section: "Puente" }
+  - { t: 147.5, chord: "G", beats: 4, section: "Puente" }
+  - { t: 149.2, chord: "C", beats: 8, section: "Coro final" }
+  - { t: 152.8, chord: "G", beats: 8, section: "Coro final" }
+  - { t: 156.3, chord: "Am", beats: 8, section: "Coro final" }
+  - { t: 159.8, chord: "F", beats: 8, section: "Coro final" }
+  - { t: 163.4, chord: "C", beats: 8, section: "Coro final" }
+  - { t: 166.9, chord: "G", beats: 8, section: "Coro final" }
+  - { t: 170.4, chord: "Am", beats: 8, section: "Coro final" }
+  - { t: 173.9, chord: "F", beats: 8, section: "Coro final" }
+  - { t: 177.5, chord: "C", beats: 4, section: "Outro" }
+  - { t: 179.2, chord: "G", beats: 4, section: "Outro" }
+  - { t: 181, chord: "Am", beats: 4, section: "Outro" }
+  - { t: 182.8, chord: "F", beats: 4, section: "Outro" }
+  - { t: 184.5, chord: "C", beats: 4, section: "Outro" }
+  - { t: 186.3, chord: "G", beats: 4, section: "Outro" }
+  - { t: 188.1, chord: "Am", beats: 4, section: "Outro" }
+  - { t: 189.8, chord: "F", beats: 4, section: "Outro" }
+  - { t: 191.6, chord: "C", beats: 4, section: "Outro" }
+  - { t: 193.4, chord: "G", beats: 4, section: "Outro" }
+  - { t: 195.1, chord: "Am", beats: 4, section: "Outro" }
+  - { t: 196.9, chord: "F", beats: 4, section: "Outro" }
+  - { t: 198.6, chord: "C", beats: 4, section: "Outro" }
+  - { t: 200.4, chord: "G", beats: 4, section: "Outro" }
+  - { t: 202.2, chord: "Am", beats: 4, section: "Outro" }
+  - { t: 203.9, chord: "F", beats: 4, section: "Outro" }
+  - { t: 205.7, chord: "C", beats: 4, section: "Outro" }
+  - { t: 207.5, chord: "G", beats: 4, section: "Outro" }
+  - { t: 209.2, chord: "Am", beats: 4, section: "Outro" }
+updatedAt: 2027-01-02T07:20:00Z
 ---
 ## Progresión armónica (Guitarra)
 

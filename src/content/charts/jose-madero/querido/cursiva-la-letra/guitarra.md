@@ -14,151 +14,155 @@ level: "Intermedio"
 key: "F"
 tuning: "Estándar (E A D G B E)"
 capo: 0
-bpm: 100
+bpm: 118
 duration: "3:40"
-status: "comunidad"
+status: "verificado"
 tags: ["jose madero", "guitarra", "rock alternativo", "pop rock", "querido", "2026"]
-description: "Balada íntima de Querido... con acordes Bb, F, C y Dm."
+description: "Cuarto corte de Querido... en F mayor a 118 BPM; versos sobre Bb - F - C y coro dramático sobre Gm - C - Am - Dm."
 contributor: "Comunidad Open Chords"
 license: "CC0-1.0"
 youtubeId: "7cGb-z_JEoc"
 chordTimeline:
-  - { t: 1, chord: "F", beats: 4, section: "Intro" }
-  - { t: 3.4, chord: "C", beats: 4, section: "Intro" }
-  - { t: 5.8, chord: "Dm", beats: 4, section: "Intro" }
-  - { t: 8.2, chord: "Bb", beats: 4, section: "Intro" }
-  - { t: 10.6, chord: "F", beats: 4, section: "Intro" }
-  - { t: 13, chord: "C", beats: 4, section: "Intro" }
-  - { t: 15.4, chord: "Dm", beats: 4, section: "Intro" }
-  - { t: 17.8, chord: "Bb", beats: 4, section: "Intro" }
-  - { t: 20.2, chord: "F", beats: 4, section: "Verso 1" }
-  - { t: 22.6, chord: "Bb", beats: 4, section: "Verso 1" }
-  - { t: 25, chord: "F", beats: 4, section: "Verso 1" }
-  - { t: 27.4, chord: "C", beats: 4, section: "Verso 1" }
-  - { t: 29.8, chord: "F", beats: 4, section: "Verso 1" }
-  - { t: 32.2, chord: "Bb", beats: 4, section: "Verso 1" }
-  - { t: 34.6, chord: "F", beats: 4, section: "Verso 1" }
-  - { t: 37, chord: "C", beats: 4, section: "Verso 1" }
-  - { t: 39.4, chord: "Dm", beats: 4, section: "Pre-coro 1" }
-  - { t: 41.8, chord: "Bb", beats: 4, section: "Pre-coro 1" }
-  - { t: 44.2, chord: "C", beats: 4, section: "Pre-coro 1" }
-  - { t: 46.6, chord: "C", beats: 4, section: "Pre-coro 1" }
-  - { t: 49, chord: "Bb", beats: 4, section: "Coro 1" }
-  - { t: 51.4, chord: "F", beats: 4, section: "Coro 1" }
-  - { t: 53.8, chord: "C", beats: 4, section: "Coro 1" }
-  - { t: 56.2, chord: "Dm", beats: 4, section: "Coro 1" }
-  - { t: 58.6, chord: "Bb", beats: 4, section: "Coro 1" }
-  - { t: 61, chord: "F", beats: 4, section: "Coro 1" }
-  - { t: 63.4, chord: "C", beats: 4, section: "Coro 1" }
-  - { t: 65.8, chord: "Dm", beats: 4, section: "Coro 1" }
-  - { t: 68.2, chord: "F", beats: 4, section: "Verso 2" }
-  - { t: 70.6, chord: "Bb", beats: 4, section: "Verso 2" }
-  - { t: 73, chord: "F", beats: 4, section: "Verso 2" }
-  - { t: 75.4, chord: "C", beats: 4, section: "Verso 2" }
-  - { t: 77.8, chord: "F", beats: 4, section: "Verso 2" }
-  - { t: 80.2, chord: "Bb", beats: 4, section: "Verso 2" }
-  - { t: 82.6, chord: "F", beats: 4, section: "Verso 2" }
-  - { t: 85, chord: "C", beats: 4, section: "Verso 2" }
-  - { t: 87.4, chord: "Dm", beats: 4, section: "Pre-coro 2" }
-  - { t: 89.8, chord: "Bb", beats: 4, section: "Pre-coro 2" }
-  - { t: 92.2, chord: "C", beats: 4, section: "Pre-coro 2" }
-  - { t: 94.6, chord: "C", beats: 4, section: "Pre-coro 2" }
-  - { t: 97, chord: "Bb", beats: 4, section: "Coro 2" }
-  - { t: 99.4, chord: "F", beats: 4, section: "Coro 2" }
-  - { t: 101.8, chord: "C", beats: 4, section: "Coro 2" }
-  - { t: 104.2, chord: "Dm", beats: 4, section: "Coro 2" }
-  - { t: 106.6, chord: "Bb", beats: 4, section: "Coro 2" }
-  - { t: 109, chord: "F", beats: 4, section: "Coro 2" }
-  - { t: 111.4, chord: "C", beats: 4, section: "Coro 2" }
-  - { t: 113.8, chord: "Dm", beats: 4, section: "Coro 2" }
-  - { t: 116.2, chord: "Bb", beats: 4, section: "Puente" }
-  - { t: 118.6, chord: "C", beats: 4, section: "Puente" }
-  - { t: 121, chord: "Dm", beats: 4, section: "Puente" }
-  - { t: 123.4, chord: "C", beats: 4, section: "Puente" }
-  - { t: 125.8, chord: "Bb", beats: 4, section: "Puente" }
-  - { t: 128.2, chord: "C", beats: 4, section: "Puente" }
-  - { t: 130.6, chord: "Dm", beats: 4, section: "Puente" }
-  - { t: 133, chord: "C", beats: 4, section: "Puente" }
-  - { t: 135.4, chord: "Bb", beats: 4, section: "Coro final" }
-  - { t: 137.8, chord: "F", beats: 4, section: "Coro final" }
-  - { t: 140.2, chord: "C", beats: 4, section: "Coro final" }
-  - { t: 142.6, chord: "Dm", beats: 4, section: "Coro final" }
-  - { t: 145, chord: "Bb", beats: 4, section: "Coro final" }
-  - { t: 147.4, chord: "F", beats: 4, section: "Coro final" }
-  - { t: 149.8, chord: "C", beats: 4, section: "Coro final" }
-  - { t: 152.2, chord: "Dm", beats: 4, section: "Coro final" }
-  - { t: 154.6, chord: "F", beats: 4, section: "Outro" }
-  - { t: 157, chord: "C", beats: 4, section: "Outro" }
-  - { t: 159.4, chord: "Dm", beats: 4, section: "Outro" }
-  - { t: 161.8, chord: "Bb", beats: 4, section: "Outro" }
-  - { t: 164.2, chord: "F", beats: 4, section: "Outro" }
-  - { t: 166.6, chord: "C", beats: 4, section: "Outro" }
-  - { t: 169, chord: "Dm", beats: 4, section: "Outro" }
-  - { t: 171.4, chord: "Bb", beats: 8, section: "Outro" }
-  - { t: 176.2, chord: "F", beats: 4, section: "Outro" }
-  - { t: 178.6, chord: "C", beats: 4, section: "Outro" }
-  - { t: 181, chord: "Dm", beats: 4, section: "Outro" }
-  - { t: 183.4, chord: "Bb", beats: 4, section: "Outro" }
-  - { t: 185.8, chord: "F", beats: 4, section: "Outro" }
-  - { t: 188.2, chord: "C", beats: 4, section: "Outro" }
-  - { t: 190.6, chord: "Dm", beats: 4, section: "Outro" }
-  - { t: 193, chord: "Bb", beats: 4, section: "Outro" }
-  - { t: 195.4, chord: "F", beats: 4, section: "Outro" }
-  - { t: 197.8, chord: "C", beats: 4, section: "Outro" }
-  - { t: 200.2, chord: "Dm", beats: 4, section: "Outro" }
-  - { t: 202.6, chord: "Bb", beats: 4, section: "Outro" }
-  - { t: 205, chord: "F", beats: 4, section: "Outro" }
-  - { t: 207.4, chord: "C", beats: 4, section: "Outro" }
-updatedAt: 2027-01-02T07:00:00Z
+  - { t: 1, chord: "Bb", beats: 4, section: "Intro" }
+  - { t: 3, chord: "F", beats: 4, section: "Intro" }
+  - { t: 5.1, chord: "C", beats: 8, section: "Intro" }
+  - { t: 9.1, chord: "Bb", beats: 4, section: "Intro" }
+  - { t: 11.2, chord: "F", beats: 4, section: "Intro" }
+  - { t: 13.2, chord: "C", beats: 8, section: "Intro" }
+  - { t: 17.3, chord: "Bb", beats: 4, section: "Verso 1" }
+  - { t: 19.3, chord: "F", beats: 4, section: "Verso 1" }
+  - { t: 21.3, chord: "C", beats: 8, section: "Verso 1" }
+  - { t: 25.4, chord: "Bb", beats: 4, section: "Verso 1" }
+  - { t: 27.4, chord: "F", beats: 4, section: "Verso 1" }
+  - { t: 29.5, chord: "C", beats: 8, section: "Verso 1" }
+  - { t: 33.5, chord: "Bb", beats: 4, section: "Verso 1" }
+  - { t: 35.6, chord: "F", beats: 4, section: "Verso 1" }
+  - { t: 37.6, chord: "C", beats: 8, section: "Verso 1" }
+  - { t: 41.7, chord: "Bb", beats: 4, section: "Verso 1" }
+  - { t: 43.7, chord: "F", beats: 4, section: "Verso 1" }
+  - { t: 45.7, chord: "C", beats: 8, section: "Verso 1" }
+  - { t: 49.8, chord: "Bb", beats: 4, section: "Verso 1" }
+  - { t: 51.8, chord: "F", beats: 4, section: "Verso 1" }
+  - { t: 53.9, chord: "C", beats: 8, section: "Verso 1" }
+  - { t: 57.9, chord: "Bb", beats: 4, section: "Verso 1" }
+  - { t: 60, chord: "F", beats: 4, section: "Verso 1" }
+  - { t: 62, chord: "C", beats: 8, section: "Verso 1" }
+  - { t: 66.1, chord: "Bb", beats: 4, section: "Verso 1" }
+  - { t: 68.1, chord: "F", beats: 4, section: "Verso 1" }
+  - { t: 70.2, chord: "C", beats: 8, section: "Verso 1" }
+  - { t: 74.2, chord: "Bb", beats: 4, section: "Verso 1" }
+  - { t: 76.3, chord: "F", beats: 4, section: "Verso 1" }
+  - { t: 78.3, chord: "C", beats: 8, section: "Verso 1" }
+  - { t: 82.4, chord: "Dm", beats: 4, section: "Pre-coro 1" }
+  - { t: 84.4, chord: "F", beats: 2, section: "Pre-coro 1" }
+  - { t: 85.4, chord: "Bb", beats: 2, section: "Pre-coro 1" }
+  - { t: 86.4, chord: "Am", beats: 4, section: "Pre-coro 1" }
+  - { t: 88.5, chord: "Dm", beats: 4, section: "Pre-coro 1" }
+  - { t: 90.5, chord: "Gm", beats: 4, section: "Coro 1" }
+  - { t: 92.5, chord: "C", beats: 4, section: "Coro 1" }
+  - { t: 94.6, chord: "Am", beats: 4, section: "Coro 1" }
+  - { t: 96.6, chord: "Dm", beats: 4, section: "Coro 1" }
+  - { t: 98.6, chord: "Bb", beats: 4, section: "Coro 1" }
+  - { t: 100.7, chord: "F", beats: 4, section: "Coro 1" }
+  - { t: 102.7, chord: "C", beats: 8, section: "Coro 1" }
+  - { t: 106.8, chord: "Bb", beats: 4, section: "Interludio" }
+  - { t: 108.8, chord: "F", beats: 4, section: "Interludio" }
+  - { t: 110.8, chord: "C", beats: 8, section: "Interludio" }
+  - { t: 114.9, chord: "Bb", beats: 4, section: "Verso 2" }
+  - { t: 116.9, chord: "F", beats: 4, section: "Verso 2" }
+  - { t: 119, chord: "C", beats: 8, section: "Verso 2" }
+  - { t: 123, chord: "Bb", beats: 4, section: "Verso 2" }
+  - { t: 125.1, chord: "F", beats: 4, section: "Verso 2" }
+  - { t: 127.1, chord: "C", beats: 8, section: "Verso 2" }
+  - { t: 131.2, chord: "Bb", beats: 4, section: "Verso 2" }
+  - { t: 133.2, chord: "F", beats: 4, section: "Verso 2" }
+  - { t: 135.2, chord: "C", beats: 8, section: "Verso 2" }
+  - { t: 139.3, chord: "Bb", beats: 4, section: "Verso 2" }
+  - { t: 141.3, chord: "F", beats: 4, section: "Verso 2" }
+  - { t: 143.4, chord: "C", beats: 8, section: "Verso 2" }
+  - { t: 147.4, chord: "Dm", beats: 4, section: "Pre-coro 2" }
+  - { t: 149.5, chord: "F", beats: 2, section: "Pre-coro 2" }
+  - { t: 150.5, chord: "Bb", beats: 2, section: "Pre-coro 2" }
+  - { t: 151.5, chord: "Am", beats: 4, section: "Pre-coro 2" }
+  - { t: 153.5, chord: "Dm", beats: 4, section: "Pre-coro 2" }
+  - { t: 155.6, chord: "Gm", beats: 4, section: "Coro 2" }
+  - { t: 157.6, chord: "C", beats: 4, section: "Coro 2" }
+  - { t: 159.6, chord: "Am", beats: 4, section: "Coro 2" }
+  - { t: 161.7, chord: "Dm", beats: 4, section: "Coro 2" }
+  - { t: 163.7, chord: "Gm", beats: 4, section: "Coro 2" }
+  - { t: 165.7, chord: "C", beats: 4, section: "Coro 2" }
+  - { t: 167.8, chord: "Am", beats: 4, section: "Coro 2" }
+  - { t: 169.8, chord: "Dm", beats: 4, section: "Coro 2" }
+  - { t: 171.8, chord: "Bb", beats: 4, section: "Puente" }
+  - { t: 173.9, chord: "C", beats: 4, section: "Puente" }
+  - { t: 175.9, chord: "Am", beats: 4, section: "Puente" }
+  - { t: 177.9, chord: "Dm", beats: 4, section: "Puente" }
+  - { t: 180, chord: "Gm", beats: 4, section: "Coro final" }
+  - { t: 182, chord: "C", beats: 4, section: "Coro final" }
+  - { t: 184.1, chord: "Am", beats: 4, section: "Coro final" }
+  - { t: 186.1, chord: "Dm", beats: 4, section: "Coro final" }
+  - { t: 188.1, chord: "Gm", beats: 4, section: "Coro final" }
+  - { t: 190.2, chord: "C", beats: 4, section: "Coro final" }
+  - { t: 192.2, chord: "Am", beats: 4, section: "Coro final" }
+  - { t: 194.2, chord: "Dm", beats: 4, section: "Coro final" }
+  - { t: 196.3, chord: "Bb", beats: 4, section: "Outro" }
+  - { t: 198.3, chord: "F", beats: 4, section: "Outro" }
+  - { t: 200.3, chord: "C", beats: 8, section: "Outro" }
+  - { t: 204.4, chord: "Bb", beats: 4, section: "Outro" }
+  - { t: 206.4, chord: "F", beats: 4, section: "Outro" }
+  - { t: 208.5, chord: "C", beats: 8, section: "Outro" }
+updatedAt: 2027-01-02T07:20:00Z
 ---
 ## Progresión armónica (Guitarra)
 
-Balada íntima de Querido... con acordes Bb, F, C y Dm. No requiere capo en afinación estándar; usa los controles de **Transponer** arriba si deseas adaptarla a tu registro vocal.
+Cuarto corte de Querido... en F mayor a 118 BPM; versos sobre Bb - F - C y coro dramático sobre Gm - C - Am - Dm. No requiere capo en afinación estándar; usa los controles de **Transponer** arriba si deseas adaptarla a tu registro vocal.
 
 > **Nota editorial:** Open Chords publica estructuras armónicas, acordes y guías de interpretación **sin reproducir letras protegidas por derechos de autor**.
 
 ```text
 [Intro]
-| F    | C    | Dm   | Bb   |  (x2)
+| Bb   | F    | C    |  (x2)
 
 [Verso]
-| F    | Bb   | F    | C    |  (x2)
+| Bb   | F    | C    |  (x8)
 
 [Pre-coro]
-| Dm   | Bb   | C    | C    |
+| Dm   | F Bb | Am   | Dm   |
 
 [Coro]
-| Bb   | F    | C    | Dm   |  (x2)
+| Gm   | C    | Am   | Dm   |  (x2)
 
 [Puente]
-| Bb   | C    | Dm   | C    |
+| Bb   | C    | Am   | Dm   |
 
 [Outro]
-| F    | C    | Dm   | Bb   |
+| Bb   | F    | C    |  (x2)
 ```
 
 ## Acordes y posiciones sugeridas (E A D G B e)
 
 ```text
+Bb      x13331
 F       133211
 C       x32010
 Dm      xx0231
-Bb      x13331
+Am      x02210
+Gm      355333
 ```
 
 ## Rasgueo y guía rítmica
 
-- **Patrón sugerido:** `↓ · ↓ ↑ · ↑ ↓ ↑ (arpegio suave)`
-- **Compás:** 4/4 · **Tempo aproximado:** 100 BPM
+- **Patrón sugerido:** `↓ · ↓ ↑ · ↑ ↓ ↑ (pulso constante a 118 BPM)`
+- **Compás:** 4/4 · **Tempo aproximado:** 118 BPM
 
 ```text
-# Patrón base sobre F
+# Patrón base sobre Bb
 e|------------1---------|
-B|---------1-----1------|
-G|------2-----------2---|
-D|----3-----------------|
-A|----------------------|
-E|--1-------------------|
+B|---------3-----3------|
+G|------3-----------3---|
+D|----3----------------|
+A|--1-------------------|
+E|----------------------|
 ```
 
 ## Cómo mejorar esta ficha

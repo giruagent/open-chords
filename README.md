@@ -39,7 +39,7 @@ El catálogo cuenta con **1,343 fichas para Guitarra** distribuidas en **42 arti
   - **The Beatles** (216 canciones en 15 lanzamientos)
   - **Eros Ramazzotti** (194 canciones en 17 lanzamientos, bilingüe español/italiano)
   - **The Rasmus** (132 canciones en 12 lanzamientos, 1996–2025)
-  - **José Madero** (114 canciones en 11 lanzamientos, incluyendo *Querido…* completo con YouTube sincronizado y pulsos por compás)
+  - **José Madero** (114 canciones en 11 lanzamientos — **100 % con YouTube sincronizado**, carril dinámico por compás y pulsos calibrados, incluyendo *Querido…* completo)
   - **Arctic Monkeys** (90 canciones en 8 lanzamientos: los 7 álbumes de estudio + *EPs, Sencillos y Caras B*, todas con YouTube sincronizado y carril dinámico por compás)
   - **Álex Ubago** (86 canciones en 8 lanzamientos)
   - **Boyce Avenue** (72 canciones en 7 lanzamientos: álbumes originales, EP, sesiones acústicas y duetos)

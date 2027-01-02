@@ -224,6 +224,8 @@ export function initPracticePlayer(): void {
   let ytPlayer: YTPlayerLike | null = null;
   let ytReady = false;
   let ytSyncRaf = 0;
+  let lastYtRawTime = -1;
+  let lastYtPerfNow = 0;
 
   function activeSteps(): MeasureStep[] {
     if (mode === 'youtube' && ytSteps.length > 0) return ytSteps;
@@ -630,12 +632,22 @@ export function initPracticePlayer(): void {
   function stopYouTubeSync() {
     window.cancelAnimationFrame(ytSyncRaf);
     ytSyncRaf = 0;
+    lastYtRawTime = -1;
   }
 
   function pollYouTubeSync() {
     if (!ytPlayer || !ytReady || mode !== 'youtube') return;
     const rawTime = ytPlayer.getCurrentTime?.() ?? 0;
-    const curTime = Math.max(0, rawTime + syncOffsetSec);
+    const nowPerf = performance.now();
+    if (lastYtRawTime < 0 || Math.abs(rawTime - lastYtRawTime) > 0.002) {
+      lastYtRawTime = rawTime;
+      lastYtPerfNow = nowPerf;
+    }
+    const elapsedSinceTick = isPlaying
+      ? Math.min(0.35, ((nowPerf - lastYtPerfNow) / 1000) * speed)
+      : 0;
+    const smoothRawTime = lastYtRawTime + elapsedSinceTick;
+    const curTime = Math.max(0, smoothRawTime + syncOffsetSec);
     const totalDur = ytPlayer.getDuration?.() ?? 0;
     const steps = ytSteps;
 
@@ -827,12 +839,12 @@ export function initPracticePlayer(): void {
   });
 
   syncDownBtn?.addEventListener('click', () => {
-    syncOffsetSec = Math.max(-2.0, Math.round((syncOffsetSec - 0.1) * 10) / 10);
+    syncOffsetSec = Math.max(-10.0, Math.round((syncOffsetSec - 0.1) * 10) / 10);
     updateSyncReadout();
   });
 
   syncUpBtn?.addEventListener('click', () => {
-    syncOffsetSec = Math.min(2.0, Math.round((syncOffsetSec + 0.1) * 10) / 10);
+    syncOffsetSec = Math.min(10.0, Math.round((syncOffsetSec + 0.1) * 10) / 10);
     updateSyncReadout();
   });
 
