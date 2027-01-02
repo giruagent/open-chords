@@ -3939,6 +3939,30 @@ h3 {
   color: var(--ink);
 }
 
+.practice-chord-progress {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 360px;
+  block-size: 8px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  overflow: hidden;
+}
+
+.practice-chord-progress-fill {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--blue), var(--coral));
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.practice-chord-progress-fill.is-ending {
+  background: var(--coral);
+}
+
 .practice-beats {
   display: flex;
   align-items: center;
@@ -4045,6 +4069,8 @@ h3 {
 }
 
 .practice-step {
+  position: relative;
+  overflow: hidden;
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
@@ -4096,6 +4122,18 @@ h3 {
   color: var(--blue-btn-ink);
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
+}
+
+.practice-step.is-current::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 4px;
+  background: var(--mint);
+  transform-origin: left center;
+  transform: scaleX(var(--step-progress, 0));
+  will-change: transform;
 }
 
 .practice-step.is-current .practice-step-time {

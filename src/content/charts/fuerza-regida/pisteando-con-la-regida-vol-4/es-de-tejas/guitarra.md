@@ -15,98 +15,127 @@ tuning: "Estándar (E A D G B E)"
 capo: 0
 bpm: 130
 level: "Principiante"
-status: "comunidad"
+status: "verificado"
 tags: ["regional-mexicano", "corridos-tumbados", "fuerza-regida", "pisteando-con-la-regida-vol-4", "country-norteno", "es-de-texas", "choosin-texas", "requinto", "tablatura"]
-description: "Adaptación al español de Choosin' Texas incluida en Pisteando con la Regida, Vol. 4 (2026). Progresión abierta sin cejilla en Sol mayor (G, C, D, Am) a 130 BPM con bajeo country-norteño y requinto guía."
+description: "Adaptación al español de Choosin' Texas incluida en Pisteando con la Regida, Vol. 4 (2026). Arranca en La menor (Am ↔ G) dentro de Sol mayor (Am, G, C, D, Em, A) a 130 BPM, 100 % sin cejilla."
 youtubeId: "uZzfpyRB-C4"
 chordTimeline:
-  - { t: 0, chord: "G", section: "Intro" }
-  - { t: 4, chord: "C", section: "Intro" }
-  - { t: 8, chord: "D", section: "Intro" }
-  - { t: 12, chord: "G", section: "Intro" }
-  - { t: 16, chord: "G", section: "Verso 1" }
-  - { t: 20, chord: "C", section: "Verso 1" }
-  - { t: 24, chord: "G", section: "Verso 1" }
-  - { t: 28, chord: "D", section: "Verso 1" }
-  - { t: 32, chord: "G", section: "Verso 1" }
-  - { t: 36, chord: "C", section: "Verso 1" }
-  - { t: 40, chord: "Am", section: "Verso 1" }
-  - { t: 44, chord: "D7", section: "Verso 1" }
-  - { t: 48, chord: "C", section: "Coro" }
-  - { t: 52, chord: "G", section: "Coro" }
-  - { t: 56, chord: "D", section: "Coro" }
-  - { t: 60, chord: "Em", section: "Coro" }
-  - { t: 64, chord: "C", section: "Coro" }
-  - { t: 68, chord: "G", section: "Coro" }
-  - { t: 72, chord: "Am", section: "Coro" }
-  - { t: 76, chord: "D", section: "Coro" }
-  - { t: 80, chord: "G", section: "Coro" }
-  - { t: 84, chord: "C", section: "Requinto" }
-  - { t: 88, chord: "D", section: "Requinto" }
-  - { t: 92, chord: "G", section: "Requinto" }
-  - { t: 96, chord: "G", section: "Verso 2" }
-  - { t: 100, chord: "C", section: "Verso 2" }
-  - { t: 104, chord: "G", section: "Verso 2" }
-  - { t: 108, chord: "D", section: "Verso 2" }
-  - { t: 112, chord: "Am", section: "Verso 2" }
-  - { t: 116, chord: "C", section: "Verso 2" }
-  - { t: 120, chord: "D", section: "Verso 2" }
-  - { t: 124, chord: "D7", section: "Verso 2" }
-  - { t: 128, chord: "C", section: "Coro final" }
-  - { t: 132, chord: "G", section: "Coro final" }
-  - { t: 136, chord: "D", section: "Coro final" }
-  - { t: 140, chord: "Em", section: "Coro final" }
-  - { t: 144, chord: "C", section: "Coro final" }
-  - { t: 148, chord: "G", section: "Coro final" }
-  - { t: 152, chord: "Am", section: "Coro final" }
-  - { t: 156, chord: "D", section: "Coro final" }
-  - { t: 160, chord: "G", section: "Outro" }
-updatedAt: 2027-01-02T01:40:00Z
+  - { t: 1, chord: "Am", section: "Intro" }
+  - { t: 5, chord: "G", section: "Intro" }
+  - { t: 8.5, chord: "Am", section: "Intro" }
+  - { t: 10.5, chord: "C", section: "Intro" }
+  - { t: 12.5, chord: "G", section: "Intro" }
+  - { t: 16, chord: "Am", section: "Verso 1" }
+  - { t: 19.5, chord: "G", section: "Verso 1" }
+  - { t: 23, chord: "Am", section: "Verso 1" }
+  - { t: 27, chord: "G", section: "Verso 1" }
+  - { t: 30.5, chord: "C", section: "Verso 1" }
+  - { t: 34, chord: "D", section: "Verso 1" }
+  - { t: 38, chord: "C", section: "Coro 1" }
+  - { t: 41.5, chord: "G", section: "Coro 1" }
+  - { t: 45, chord: "Am", section: "Coro 1" }
+  - { t: 49, chord: "D", section: "Coro 1" }
+  - { t: 52.5, chord: "C", section: "Coro 1" }
+  - { t: 56.5, chord: "Em", section: "Coro 1" }
+  - { t: 60, chord: "C", section: "Coro 1" }
+  - { t: 62, chord: "D", section: "Coro 1" }
+  - { t: 64, chord: "G", section: "Requinto" }
+  - { t: 66, chord: "Am", section: "Requinto" }
+  - { t: 69.5, chord: "G", section: "Requinto" }
+  - { t: 73, chord: "Am", section: "Verso 2" }
+  - { t: 77, chord: "G", section: "Verso 2" }
+  - { t: 80.5, chord: "Am", section: "Verso 2" }
+  - { t: 84, chord: "G", section: "Verso 2" }
+  - { t: 88, chord: "C", section: "Verso 2" }
+  - { t: 91.5, chord: "D", section: "Verso 2" }
+  - { t: 95, chord: "C", section: "Coro 2" }
+  - { t: 99, chord: "G", section: "Coro 2" }
+  - { t: 102.5, chord: "Am", section: "Coro 2" }
+  - { t: 106, chord: "D", section: "Coro 2" }
+  - { t: 110, chord: "C", section: "Coro 2" }
+  - { t: 113.5, chord: "Em", section: "Coro 2" }
+  - { t: 117.5, chord: "C", section: "Coro 2" }
+  - { t: 119.5, chord: "D", section: "Coro 2" }
+  - { t: 121, chord: "G", section: "Coro 2" }
+  - { t: 125, chord: "C", section: "Puente" }
+  - { t: 126.5, chord: "D", section: "Puente" }
+  - { t: 128.5, chord: "Em", section: "Puente" }
+  - { t: 130.5, chord: "D", section: "Puente" }
+  - { t: 132, chord: "C", section: "Puente" }
+  - { t: 134, chord: "D", section: "Puente" }
+  - { t: 136, chord: "Am", section: "Puente" }
+  - { t: 138, chord: "D", section: "Puente" }
+  - { t: 141.5, chord: "C", section: "Coro final" }
+  - { t: 145, chord: "G", section: "Coro final" }
+  - { t: 149, chord: "Am", section: "Coro final" }
+  - { t: 152.5, chord: "D", section: "Coro final" }
+  - { t: 156, chord: "C", section: "Coro final" }
+  - { t: 160, chord: "Em", section: "Coro final" }
+  - { t: 163.5, chord: "C", section: "Coro final" }
+  - { t: 165.5, chord: "D", section: "Coro final" }
+  - { t: 167.5, chord: "Em", section: "Coro final" }
+  - { t: 169, chord: "A", section: "Coro final" }
+  - { t: 171, chord: "C", section: "Coro final" }
+  - { t: 173, chord: "D", section: "Coro final" }
+  - { t: 175, chord: "G", section: "Outro" }
+  - { t: 178.5, chord: "Am", section: "Outro" }
+  - { t: 182, chord: "G", section: "Outro" }
+  - { t: 186, chord: "Am", section: "Outro" }
+  - { t: 187.5, chord: "C", section: "Outro" }
+  - { t: 189.5, chord: "G", section: "Outro" }
+updatedAt: 2027-01-02T06:30:00Z
 ---
 
 ## Progresión principal
 
 ```chords
-[Intro / Requinto]
-| G     | C     | D     | G     |
+[Intro]
+| Am    | G     | Am    | C  G  |
 
 [Verso]
-| G     | C     | G     | D     |  (x2)
-| Am    | C     | D     | D7    |
+| Am    | G     | Am    | G     |
+| C     | D     |
 
 [Coro]
-| C     | G     | D     | Em    |  (x2)
 | C     | G     | Am    | D     |
-| G     | C     | D     | G     |
+| C     | Em    | C     | D     |
+| G     | Am    | G     |
 
-[Puente / Requinto intermedio]
-| Am    | C     | G     | D     |
-| Am    | C     | D     | G     |
+[Puente]
+| C     | D     | Em    | D     |
+| C     | D     | Am    | D     |
+
+[Coro final y cierre]
+| C     | G     | Am    | D     |
+| C     | Em    | C     | D     |
+| Em    | A     | C     | D     |
+| G     | Am    | G     | Am  C | G     |
 ```
 
 ## Acordes y voicings
 
 ```text
 E A D G B e
+Am      x02210
 G       320003
 C       x32010
 D       xx0232
-D7      xx0212
-Am      x02210
 Em      022000
+A       x02220
 ```
 
 ## Rasgueo y bajeo
 
-- **Patrón sugerido:** Country-norteño / vals-ranchero movido (3/4 o 6/8 ligero): bajeo primario `↓ ↓` — bajeo secundario `↓ ↑` (acento cálido en guitarra acústica o docerola).
+- **Centro armónico:** Escala de **Sol mayor (`G`)** con arranque y pivote característico en **La menor (`Am` — grado ii)** en el intro y los versos (`Am ↔ G → C → D`), abriendo en el coro sobre `C → G → Am → D → C → Em → C → D → G`. Es exactamente la misma estructura armónica de *Choosin' Texas* (`ii – I – IV – V`), transportada a la tonalidad grabada por Fuerza Regida.
+- **Patrón sugerido:** Compás 4/4 (aire country-norteño / bajeo alternado): bajeo primario `↓` — bajeo secundario `↓ ↑` (acento cálido en guitarra acústica o docerola).
 - **Tempo de referencia:** 130 BPM.
-- **Tip de interpretación:** Todos los acordes son abiertos y sin cejilla (`G`, `C`, `D`, `Am`, `Em`). Para acercarte al toque en vivo de *Pisteando con la Regida, Vol. 4*, une el paso de `G` a `C` con un adorno ascendente en la 5.ª cuerda (`0–2–3`) y resuelve de `D7` a `G` en la 6.ª cuerda (`0–2–3`).
+- **Tip de interpretación:** Los 6 acordes (`Am`, `G`, `C`, `D`, `Em`, `A`) son completamente abiertos y sin cejilla. En el coro final destaca el paso `Em → A → C → D → G` antes de retomar el motivo `Am – G – Am – C – G` del cierre.
 
 ## Requinto / Tablatura guía
 
 ```tab
-e|-3-5-7-5-3---3-5-7-8-7-5--------|-5-7-8-7-5-3-2---3-2-0-----------|
-B|-5-7-8-7-5---5-7-8-10-8-7-------|-7-8-10-8-7-5-3--5-3-1-3---------|
+e|-5-7-8-7-5-----3-5-7-5-3--------|-5-7-8-7-5-3---3-5-7-5-3---------|
+B|-5-7-8-7-5-----5-7-8-7-5--------|-5-7-8-7-5-5---5-7-8-7-5---------|
 G|--------------------------------|---------------------------------|
 D|--------------------------------|---------------------------------|
 A|--------------------------------|---------------------------------|
@@ -115,4 +144,4 @@ E|--------------------------------|---------------------------------|
 
 ## Notas de colaboración
 
-Estructura armónica de referencia en **G** (sin letras protegidas por derechos de autor). Si quieres aportar adornos de bajeo adicionales, el requinto completo o versión para acordeón/bajo quinto, usa **Editar en GitHub** o **Reportar corrección**.
+Estructura armónica verificada en **G** con arranque en **Am** (sin letras protegidas por derechos de autor). Si quieres aportar adornos de bajeo adicionales, el requinto completo o versión para acordeón/bajo quinto, usa **Editar en GitHub** o **Reportar corrección**.

@@ -134,6 +134,8 @@ export function initPracticePlayer(): void {
   const nextChordEl = root.querySelector<HTMLElement>('#practice-next-chord');
   const sectionEl = root.querySelector<HTMLElement>('#practice-current-section');
   const miniDiagramEl = root.querySelector<HTMLElement>('#practice-mini-diagram');
+  const progressBarEl = root.querySelector<HTMLElement>('.practice-chord-progress');
+  const progressFillEl = root.querySelector<HTMLElement>('#practice-chord-progress-fill');
   const beatDots = [...root.querySelectorAll<HTMLElement>('[data-beat-dot]')];
   const timelineEl = root.querySelector<HTMLElement>('#practice-timeline');
 
@@ -157,6 +159,10 @@ export function initPracticePlayer(): void {
   let loopA: number | null = null;
   let loopB: number | null = null;
   let metronomeTimer = 0;
+  let metronomeProgressRaf = 0;
+  let metronomeStepStart = 0;
+  let metronomeStepDurationMs = 1000;
+  let currentStepProgress = 0;
   let audioCtx: AudioContext | null = null;
 
   // YouTube state
@@ -287,10 +293,32 @@ export function initPracticePlayer(): void {
         const active = i === clampedIdx;
         pill.classList.toggle('is-current', active);
         pill.setAttribute('aria-current', active ? 'true' : 'false');
+        if (!active) {
+          pill.style.removeProperty('--step-progress');
+        }
         if (active && isPlaying) {
           pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         }
       });
+    }
+  }
+
+  function setChordProgress(progress: number) {
+    const clamped = Math.min(1, Math.max(0, Number.isFinite(progress) ? progress : 0));
+    currentStepProgress = clamped;
+
+    if (progressFillEl) {
+      progressFillEl.style.transform = `scaleX(${clamped.toFixed(4)})`;
+      progressFillEl.classList.toggle('is-ending', isPlaying && clamped >= 0.85);
+    }
+    if (progressBarEl) {
+      progressBarEl.setAttribute('aria-valuenow', String(Math.round(clamped * 100)));
+    }
+    if (timelineEl) {
+      const currentPill = timelineEl.querySelector<HTMLElement>('.practice-step.is-current');
+      if (currentPill) {
+        currentPill.style.setProperty('--step-progress', clamped.toFixed(4));
+      }
     }
   }
 
@@ -330,7 +358,12 @@ export function initPracticePlayer(): void {
         activeIdx = idx;
         currentBeat = 0;
         renderSpotlight();
-        if (mode === 'youtube' && ytPlayer && ytReady && step.t !== undefined) {
+        setChordProgress(0);
+        if (mode === 'metronome' && isPlaying) {
+          stopMetronome();
+          scheduleMetronomeTick();
+          metronomeProgressRaf = window.requestAnimationFrame(tickMetronomeProgress);
+        } else if (mode === 'youtube' && ytPlayer && ytReady && step.t !== undefined) {
           ytPlayer.seekTo(step.t, true);
         }
       });
@@ -339,6 +372,7 @@ export function initPracticePlayer(): void {
 
     updateLoopUi();
     renderSpotlight();
+    setChordProgress(0);
   }
 
   function updateBeatDots(beat: number) {
@@ -367,6 +401,15 @@ export function initPracticePlayer(): void {
   function stopMetronome() {
     window.clearTimeout(metronomeTimer);
     metronomeTimer = 0;
+    window.cancelAnimationFrame(metronomeProgressRaf);
+    metronomeProgressRaf = 0;
+  }
+
+  function tickMetronomeProgress() {
+    if (!isPlaying || mode !== 'metronome') return;
+    const elapsed = performance.now() - metronomeStepStart;
+    setChordProgress(metronomeStepDurationMs > 0 ? elapsed / metronomeStepDurationMs : 0);
+    metronomeProgressRaf = window.requestAnimationFrame(tickMetronomeProgress);
   }
 
   function scheduleMetronomeTick() {
@@ -374,13 +417,16 @@ export function initPracticePlayer(): void {
     const steps = activeSteps();
     if (steps.length === 0) return;
 
+    const beatMs = Math.max(180, Math.round((60000 / baseBpm) / speed));
     playClick(currentBeat === 0);
     updateBeatDots(currentBeat);
     if (currentBeat === 0) {
       renderSpotlight();
+      metronomeStepDurationMs = beatMs * 4;
+      metronomeStepStart = performance.now();
+      setChordProgress(0);
     }
 
-    const beatMs = Math.max(180, Math.round((60000 / baseBpm) / speed));
     metronomeTimer = window.setTimeout(() => {
       if (!isPlaying || mode !== 'metronome') return;
       currentBeat += 1;
@@ -405,6 +451,7 @@ export function initPracticePlayer(): void {
     currentBeat = 0;
     setPlayingUi(true);
     scheduleMetronomeTick();
+    metronomeProgressRaf = window.requestAnimationFrame(tickMetronomeProgress);
   }
 
   function stopYouTubeSync() {
@@ -428,7 +475,7 @@ export function initPracticePlayer(): void {
       }
     }
 
-    // Find current chord cue matching curTime
+    // Find current chord cue matching curTime and update progress bar
     if (steps.length > 0) {
       let found = 0;
       for (let i = 0; i < steps.length; i += 1) {
@@ -442,6 +489,11 @@ export function initPracticePlayer(): void {
         activeIdx = found;
         renderSpotlight();
       }
+      const stepStart = steps[found]?.t ?? 0;
+      const fallbackDur = (60 / baseBpm) * 4;
+      const stepEnd = steps[found + 1]?.t ?? stepStart + fallbackDur;
+      const stepDur = Math.max(0.25, stepEnd - stepStart);
+      setChordProgress((curTime - stepStart) / stepDur);
     }
 
     if (isPlaying) {
@@ -510,6 +562,7 @@ export function initPracticePlayer(): void {
       }
     }
     setPlayingUi(false);
+    setChordProgress(0);
   }
 
   function switchMode(nextMode: 'metronome' | 'youtube') {
@@ -608,7 +661,11 @@ export function initPracticePlayer(): void {
       if (!Number.isFinite(next) || next <= 0) return;
       speed = next;
       updateBpmReadout();
-      if (mode === 'youtube' && ytPlayer && ytReady) {
+      if (mode === 'metronome' && isPlaying) {
+        const beatMs = Math.max(180, Math.round((60000 / baseBpm) / speed));
+        metronomeStepDurationMs = beatMs * 4;
+        metronomeStepStart = performance.now() - currentStepProgress * metronomeStepDurationMs;
+      } else if (mode === 'youtube' && ytPlayer && ytReady) {
         ytPlayer.setPlaybackRate(speed);
       }
     });
