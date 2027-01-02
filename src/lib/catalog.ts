@@ -171,6 +171,7 @@ const ALBUM_ACCENTS: Record<string, string> = {
   weirdo: '#8a346e',
   'sencillos-y-colaboraciones': '#4c5c75',
   // Regional Mexicano
+  'pisteando-con-la-regida-vol-4': '#b35c24',
   '111xpantia': '#b8242e',
   'pero-no-te-enamores': '#8f3b6e',
   'mala-mia': '#c96f28',
