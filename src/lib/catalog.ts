@@ -212,6 +212,15 @@ const ALBUM_ACCENTS: Record<string, string> = {
   'secreto-de-amor-y-clasicos': '#a83354',
   'clasicos-nortenos-esenciales': '#2e7d5b',
   'clasicos-rancheros-esenciales': '#9b2c3b',
+  // Arctic Monkeys
+  'whatever-people-say-i-am-thats-what-im-not': '#3a4a56',
+  'favourite-worst-nightmare': '#c45b28',
+  humbug: '#5c3b6e',
+  'suck-it-and-see': '#c9a66b',
+  am: '#23272d',
+  'tranquility-base-hotel-and-casino': '#9e6b3b',
+  'the-car': '#6e7c82',
+  'eps-sencillos-y-caras-b': '#2b6175',
 };
 
 const FALLBACK_ACCENTS = [

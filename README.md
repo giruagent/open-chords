@@ -33,17 +33,18 @@ No usa bases de datos, cuentas de usuario, rastreadores ni publicidad: todo el c
 
 ## Catálogo actual
 
-El catálogo cuenta con **1,253 fichas para Guitarra** distribuidas en **41 artistas** y **222 lanzamientos**:
+El catálogo cuenta con **1,343 fichas para Guitarra** distribuidas en **42 artistas** y **230 lanzamientos**:
 
-- **Regional Mexicano (15 referentes, 239 fichas curadas con bajeo, 6/8, 3/4, 2/4 y tablaturas de requinto):** **Fuerza Regida** (29, incluyendo *Es de Tejas*), **Peso Pluma** (26), **Tito Double P** (24, incluyendo *Incómodo* completo), **Grupo Frontera** (20), **Edén Muñoz** (20), **Junior H** (12), **Natanael Cano** (12), **Carín León** (12), **Christian Nodal** (12), **Eslabón Armado** (12), **Ariel Camacho y Los Plebes del Rancho** (12), **Julión Álvarez y su Norteño Banda** (12), **Joan Sebastian** (12), **Los Tigres del Norte** (12) y **Vicente Fernández** (12).
-- **Top 20 artistas más buscados para acordes y tablaturas** (200 fichas curadas, 10 clásicos esenciales por artista): **Soda Stereo**, **Metallica**, **Nirvana**, **Oasis**, **Pink Floyd**, **Queen**, **Maná**, **Los Enanitos Verdes**, **Andrés Calamaro**, **Gustavo Cerati**, **Alejandro Sanz**, **Radiohead**, **Coldplay**, **Guns N' Roses**, **Red Hot Chili Peppers**, **Led Zeppelin**, **AC/DC**, **Green Day**, **Ed Sheeran** y **Taylor Swift**.
 - **Catálogos completos:**
   - **The Beatles** (216 canciones en 15 lanzamientos)
   - **Eros Ramazzotti** (194 canciones en 17 lanzamientos, bilingüe español/italiano)
   - **The Rasmus** (132 canciones en 12 lanzamientos, 1996–2025)
-  - **José Madero** (114 canciones en 11 lanzamientos)
+  - **José Madero** (114 canciones en 11 lanzamientos, incluyendo *Querido…* completo con YouTube sincronizado y pulsos por compás)
+  - **Arctic Monkeys** (90 canciones en 8 lanzamientos: los 7 álbumes de estudio + *EPs, Sencillos y Caras B*, todas con YouTube sincronizado y carril dinámico por compás)
   - **Álex Ubago** (86 canciones en 8 lanzamientos)
   - **Boyce Avenue** (72 canciones en 7 lanzamientos: álbumes originales, EP, sesiones acústicas y duetos)
+- **Regional Mexicano (15 referentes, 239 fichas curadas con bajeo, 6/8, 3/4, 2/4 y tablaturas de requinto):** **Fuerza Regida** (29, incluyendo *Es de Tejas* con YouTube sincronizado), **Peso Pluma** (26), **Tito Double P** (24, incluyendo *Incómodo* completo), **Grupo Frontera** (20), **Edén Muñoz** (20), **Junior H** (12), **Natanael Cano** (12), **Carín León** (12), **Christian Nodal** (12), **Eslabón Armado** (12), **Ariel Camacho y Los Plebes del Rancho** (12), **Julión Álvarez y su Norteño Banda** (12), **Joan Sebastian** (12), **Los Tigres del Norte** (12) y **Vicente Fernández** (12).
+- **Top 20 artistas más buscados para acordes y tablaturas** (200 fichas curadas, 10 clásicos esenciales por artista): **Soda Stereo**, **Metallica**, **Nirvana**, **Oasis**, **Pink Floyd**, **Queen**, **Maná**, **Los Enanitos Verdes**, **Andrés Calamaro**, **Gustavo Cerati**, **Alejandro Sanz**, **Radiohead**, **Coldplay**, **Guns N' Roses**, **Red Hot Chili Peppers**, **Led Zeppelin**, **AC/DC**, **Green Day**, **Ed Sheeran** y **Taylor Swift**.
 
 Las fichas muestran su estado de revisión (`verificado`, `comunidad` o `borrador`) para que cualquier persona pueda identificar rápidamente dónde aportar correcciones, tablaturas de intros/solos o versiones para otros instrumentos.
 
