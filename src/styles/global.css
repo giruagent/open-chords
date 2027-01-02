@@ -3903,6 +3903,7 @@ h3 {
 
 .practice-section-pill {
   align-self: flex-start;
+  max-inline-size: 100%;
   padding: 2px 9px;
   border-radius: 999px;
   background: var(--surface);
@@ -3910,6 +3911,9 @@ h3 {
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .practice-chord-row {

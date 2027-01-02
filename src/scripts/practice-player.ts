@@ -320,14 +320,35 @@ export function initPracticePlayer(): void {
     }
   }
 
+  const PLAYHEAD_ANCHOR = 0.3;
+  let lastScrollFrameTs = 0;
+  let virtualScrollLeft: number | null = null;
+
   function scrollActiveCardIntoView(card: HTMLElement, progress = 0) {
     if (!timelineEl) return;
-    if (performance.now() < userDraggingUntil) return;
+    const now = performance.now();
+    if (now < userDraggingUntil) {
+      virtualScrollLeft = null;
+      lastScrollFrameTs = now;
+      return;
+    }
+
+    const maxScroll = Math.max(0, timelineEl.scrollWidth - timelineEl.clientWidth);
     const playheadX = card.offsetLeft + card.offsetWidth * progress;
-    const desiredScroll = Math.max(0, playheadX - timelineEl.clientWidth * 0.32);
-    const delta = Math.abs(timelineEl.scrollLeft - desiredScroll);
-    if (delta > 6) {
-      timelineEl.scrollLeft = timelineEl.scrollLeft + (desiredScroll - timelineEl.scrollLeft) * 0.18;
+    const desiredScroll = Math.min(maxScroll, Math.max(0, playheadX - timelineEl.clientWidth * PLAYHEAD_ANCHOR));
+
+    if (virtualScrollLeft === null || Math.abs(timelineEl.scrollLeft - virtualScrollLeft) > 3) {
+      virtualScrollLeft = timelineEl.scrollLeft;
+    }
+
+    const dt = lastScrollFrameTs > 0 ? Math.min(0.05, Math.max(0.004, (now - lastScrollFrameTs) / 1000)) : 0.016;
+    lastScrollFrameTs = now;
+
+    const diff = desiredScroll - virtualScrollLeft;
+    if (Math.abs(diff) > 0.25) {
+      const alpha = 1 - Math.exp(-dt * 8.5);
+      virtualScrollLeft += diff * alpha;
+      timelineEl.scrollLeft = virtualScrollLeft;
     }
   }
 
@@ -405,6 +426,9 @@ export function initPracticePlayer(): void {
       const cards = timelineEl.querySelectorAll<HTMLButtonElement>('.practice-measure');
       cards.forEach((card, i) => {
         const active = i === clampedIdx;
+        if (active && !card.classList.contains('is-current')) {
+          card.style.setProperty('--step-progress', '0');
+        }
         card.classList.toggle('is-current', active);
         card.setAttribute('aria-current', active ? 'true' : 'false');
         if (!active) {
@@ -412,9 +436,14 @@ export function initPracticePlayer(): void {
           card.querySelectorAll('.measure-beat-col.is-beat-active').forEach((el) => {
             el.classList.remove('is-beat-active');
           });
-        } else if (performance.now() >= userDraggingUntil) {
-          const targetScroll = Math.max(0, card.offsetLeft - timelineEl.clientWidth * 0.25);
-          timelineEl.scrollTo({ left: targetScroll, behavior: isPlaying ? 'smooth' : 'auto' });
+        } else if (!isPlaying && performance.now() >= userDraggingUntil) {
+          const maxScroll = Math.max(0, timelineEl.scrollWidth - timelineEl.clientWidth);
+          const targetScroll = Math.min(
+            maxScroll,
+            Math.max(0, card.offsetLeft - timelineEl.clientWidth * PLAYHEAD_ANCHOR),
+          );
+          virtualScrollLeft = targetScroll;
+          timelineEl.scrollTo({ left: targetScroll, behavior: 'auto' });
         }
       });
     }
