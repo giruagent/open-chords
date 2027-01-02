@@ -259,7 +259,12 @@ const practicePayload = {
               </button>
               <div id="practice-yt-slot" class="practice-yt-slot" hidden></div>
               <div class="practice-yt-meta">
-                <span data-i18n="practice.ytHint">Acordes sincronizados con el video · Bucle A–B y velocidad variable</span>
+                <div class="practice-sync-ctrl" role="group" aria-label="Sync offset">
+                  <span class="tool-label" data-i18n="practice.syncLabel">Sincronización</span>
+                  <button type="button" id="practice-sync-down" class="tool-btn tool-btn-subtle" aria-label="-0.1s">−0.1s</button>
+                  <span id="practice-sync-val" class="practice-sync-val">0.0s</span>
+                  <button type="button" id="practice-sync-up" class="tool-btn tool-btn-subtle" aria-label="+0.1s">+0.1s</button>
+                </div>
                 <a
                   class="source-link"
                   href={`https://www.youtube.com/watch?v=${chart.data.youtubeId}`}
@@ -303,8 +308,19 @@ const practicePayload = {
             <div id="practice-mini-diagram" class="practice-mini-diagram"></div>
           </div>
 
+          <div class="practice-lane">
+            <div class="practice-lane-head">
+              <span class="practice-lane-title" data-i18n="practice.laneTitle">Acordes · Compases</span>
+              <span class="practice-lane-hint" data-i18n="practice.laneHint">Toca o arrastra para saltar</span>
+            </div>
+            <div id="practice-timeline" class="practice-timeline" aria-label="Chord measures timeline"></div>
+          </div>
+
           <div class="practice-controls">
             <div class="practice-ctrl-group">
+              <button type="button" id="practice-restart-btn" class="tool-btn tool-btn-subtle" aria-label="Restart" data-i18n-attr="aria-label:practice.restart">
+                ↺
+              </button>
               <button type="button" id="practice-play-btn" class="btn btn-primary practice-play-btn" aria-pressed="false">
                 <span aria-hidden="true">▶</span>
                 <span id="practice-play-label" data-i18n="practice.play">Reproducir</span>
@@ -312,6 +328,7 @@ const practicePayload = {
               <button type="button" id="practice-mute-btn" class="tool-btn tool-btn-subtle" aria-pressed="false" data-i18n="practice.sound">
                 Sonido
               </button>
+              <span id="practice-time-readout" class="practice-time-readout" hidden>0:00</span>
               <span id="practice-bpm-readout" class="practice-bpm-readout"></span>
             </div>
 
@@ -332,8 +349,6 @@ const practicePayload = {
               <span id="practice-loop-status" class="practice-loop-badge" hidden></span>
             </div>
           </div>
-
-          <div id="practice-timeline" class="practice-timeline" aria-label="Chord timeline"></div>
         </section>
 
         <div class="chord-summary" aria-label="Chords used">

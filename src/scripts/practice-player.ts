@@ -1,4 +1,17 @@
-import { createChordDiagramSvg, getGuitarVoicings } from '../lib/chords';
+/**
+ * Open Chords — Interactive Practice Studio & Synced YouTube Player
+ *
+ * Works on every chart in the catalog:
+ *  - Dynamic ACORDES · COMPASES lane with proportional beat cards (4/8 pulsos),
+ *    measure numbering, vertical beat gridlines, live fill, and sliding AHORA playhead.
+ *  - Mode 1 (100% offline): Web Audio metronome respecting exact beats per chord,
+ *    speed control (0.5x – 1x), A–B loop, and live mini SVG chord diagram.
+ *  - Mode 2 (when chart has `youtubeId`): Lazy-loaded YouTube IFrame Player facade
+ *    (zero YT scripts until user clicks Play) synced to `chordTimeline`, with
+ *    ±0.1s sync offset calibration, variable playback speed, and A–B looping.
+ */
+
+import { getGuitarVoicings, createChordDiagramSvg } from '../lib/chords';
 import { simplifyChord, transposeChordToken } from '../lib/chord-analysis';
 import { t } from '../lib/i18n';
 import { acquireWakeLockHold, releaseWakeLockHold } from './wake-lock';
@@ -6,10 +19,11 @@ import { acquireWakeLockHold, releaseWakeLockHold } from './wake-lock';
 interface TimelineCue {
   t: number;
   chord: string;
+  beats?: number;
   section?: string;
 }
 
-interface PracticeSection {
+interface SectionData {
   name: string;
   chords: string[];
 }
@@ -20,7 +34,7 @@ interface PracticePayload {
   bpm: number;
   youtubeId?: string;
   timeline?: TimelineCue[];
-  sections: PracticeSection[];
+  sections: SectionData[];
   mainLoop?: string[];
   preferFlats: boolean;
 }
@@ -28,6 +42,8 @@ interface PracticePayload {
 interface MeasureStep {
   chord: string;
   section: string;
+  beats: number;
+  measureNum: number;
   t?: number;
 }
 
@@ -36,55 +52,63 @@ interface YTPlayerLike {
   pauseVideo: () => void;
   seekTo: (seconds: number, allowSeekAhead?: boolean) => void;
   getCurrentTime: () => number;
-  getPlayerState: () => number;
+  getDuration?: () => number;
   setPlaybackRate: (rate: number) => void;
+  getPlayerState: () => number;
   destroy: () => void;
 }
 
 interface WindowWithYT extends Window {
   YT?: {
-    Player: new (
-      el: HTMLElement | string,
-      opts: Record<string, unknown>,
-    ) => YTPlayerLike;
+    Player: new (el: HTMLElement | string, opts: Record<string, unknown>) => YTPlayerLike;
     PlayerState?: { PLAYING: number; PAUSED: number; ENDED: number };
   };
   onYouTubeIframeAPIReady?: () => void;
 }
 
 let ytApiPromise: Promise<void> | null = null;
+
 function loadYouTubeApi(): Promise<void> {
   if (ytApiPromise) return ytApiPromise;
   const win = window as WindowWithYT;
-  if (win.YT && typeof win.YT.Player === 'function') {
-    ytApiPromise = Promise.resolve();
-    return ytApiPromise;
-  }
+  if (win.YT?.Player) return Promise.resolve();
+
   ytApiPromise = new Promise<void>((resolve, reject) => {
-    const prev = win.onYouTubeIframeAPIReady;
+    const prevReady = win.onYouTubeIframeAPIReady;
     win.onYouTubeIframeAPIReady = () => {
-      prev?.();
+      prevReady?.();
       resolve();
     };
     const script = document.createElement('script');
     script.src = 'https://www.youtube.com/iframe_api';
     script.async = true;
-    script.onerror = () => reject(new Error('YouTube API failed to load'));
+    script.onerror = () => reject(new Error('Failed to load YouTube IFrame API'));
     document.head.appendChild(script);
   });
+
   return ytApiPromise;
 }
 
 function formatTime(sec: number): string {
-  const s = Math.max(0, Math.floor(sec));
-  const m = Math.floor(s / 60);
-  const rem = s % 60;
-  return `${m}:${String(rem).padStart(2, '0')}`;
+  const safe = Math.max(0, Math.floor(sec));
+  const m = Math.floor(safe / 60);
+  const s = safe % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+function inferBeats(cue: TimelineCue, nextCue: TimelineCue | undefined, bpm: number): number {
+  if (cue.beats && cue.beats >= 1 && cue.beats <= 16) return cue.beats;
+  if (nextCue && nextCue.t > cue.t) {
+    const rawBeats = ((nextCue.t - cue.t) * bpm) / 60;
+    if (rawBeats >= 6.2) return 8;
+    if (rawBeats <= 2.5) return 2;
+  }
+  return 4;
 }
 
 export function initPracticePlayer(): void {
-  const root = document.querySelector<HTMLElement>('#practice-studio');
-  const dataEl = document.querySelector<HTMLScriptElement>('#practice-data');
+  const root = document.getElementById('practice-studio');
+  const dataEl = document.getElementById('practice-data');
   if (!root || !dataEl) return;
 
   let payload: PracticePayload;
@@ -94,21 +118,46 @@ export function initPracticePlayer(): void {
     return;
   }
 
-  // Build flat measure list from sections
-  const metronomeSteps: MeasureStep[] = [];
-  for (const sec of payload.sections || []) {
-    for (const chord of sec.chords) {
-      metronomeSteps.push({ chord, section: sec.name });
+  const baseBpm = payload.bpm && payload.bpm >= 40 ? payload.bpm : 100;
+
+  // Build timed steps with measure numbers & beat counts
+  const ytSteps: MeasureStep[] = [];
+  if (payload.timeline && payload.timeline.length > 0) {
+    let measureCursor = 1;
+    for (let i = 0; i < payload.timeline.length; i += 1) {
+      const cue = payload.timeline[i];
+      const beats = inferBeats(cue, payload.timeline[i + 1], baseBpm);
+      ytSteps.push({
+        chord: cue.chord,
+        section: cue.section || '',
+        beats,
+        measureNum: measureCursor,
+        t: cue.t,
+      });
+      measureCursor += Math.max(1, Math.round(beats / 4));
     }
   }
-  const ytSteps: MeasureStep[] =
-    payload.timeline && payload.timeline.length > 0
-      ? payload.timeline.map((c) => ({
-          chord: c.chord,
-          section: c.section || '',
-          t: c.t,
-        }))
-      : [];
+
+  // Build offline metronome steps: prefer detailed timed beats if provided, else 4-beat sections
+  const metronomeSteps: MeasureStep[] = [];
+  if (ytSteps.length > 0) {
+    for (const s of ytSteps) {
+      metronomeSteps.push({ ...s });
+    }
+  } else {
+    let measureCursor = 1;
+    for (const sec of payload.sections || []) {
+      for (const chord of sec.chords) {
+        metronomeSteps.push({
+          chord,
+          section: sec.name,
+          beats: 4,
+          measureNum: measureCursor,
+        });
+        measureCursor += 1;
+      }
+    }
+  }
 
   if (metronomeSteps.length === 0 && ytSteps.length === 0) {
     root.hidden = true;
@@ -120,9 +169,14 @@ export function initPracticePlayer(): void {
   const ytPanel = root.querySelector<HTMLElement>('#practice-yt-panel');
   const ytFacade = root.querySelector<HTMLButtonElement>('#practice-yt-facade');
   const ytSlot = root.querySelector<HTMLElement>('#practice-yt-slot');
+  const syncDownBtn = root.querySelector<HTMLButtonElement>('#practice-sync-down');
+  const syncUpBtn = root.querySelector<HTMLButtonElement>('#practice-sync-up');
+  const syncValEl = root.querySelector<HTMLElement>('#practice-sync-val');
+  const restartBtn = root.querySelector<HTMLButtonElement>('#practice-restart-btn');
   const playBtn = root.querySelector<HTMLButtonElement>('#practice-play-btn');
   const playLabel = root.querySelector<HTMLElement>('#practice-play-label');
   const muteBtn = root.querySelector<HTMLButtonElement>('#practice-mute-btn');
+  const timeReadout = root.querySelector<HTMLElement>('#practice-time-readout');
   const speedBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-practice-speed]')];
   const bpmReadout = root.querySelector<HTMLElement>('#practice-bpm-readout');
   const loopABtn = root.querySelector<HTMLButtonElement>('#practice-loop-a');
@@ -150,7 +204,6 @@ export function initPracticePlayer(): void {
     leftHanded = false;
   }
 
-  const baseBpm = payload.bpm && payload.bpm >= 40 ? payload.bpm : 100;
   let speed = 1;
   let muted = false;
   let isPlaying = false;
@@ -158,11 +211,13 @@ export function initPracticePlayer(): void {
   let currentBeat = 0;
   let loopA: number | null = null;
   let loopB: number | null = null;
+  let syncOffsetSec = 0;
   let metronomeTimer = 0;
   let metronomeProgressRaf = 0;
   let metronomeStepStart = 0;
   let metronomeStepDurationMs = 1000;
   let currentStepProgress = 0;
+  let userDraggingUntil = 0;
   let audioCtx: AudioContext | null = null;
 
   // YouTube state
@@ -181,7 +236,13 @@ export function initPracticePlayer(): void {
     return c;
   }
 
-  function playClick(accent: boolean) {
+  function updateSyncReadout() {
+    if (!syncValEl) return;
+    const sign = syncOffsetSec > 0.001 ? '+' : '';
+    syncValEl.textContent = `${sign}${syncOffsetSec.toFixed(1)}s`;
+  }
+
+  function playClick(level: 'downbeat' | 'sub' | 'normal') {
     if (muted) return;
     try {
       const AudioCtx =
@@ -196,8 +257,10 @@ export function initPracticePlayer(): void {
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(accent ? 1120 : 740, now);
-      gain.gain.setValueAtTime(accent ? 0.22 : 0.12, now);
+      const freq = level === 'downbeat' ? 1140 : level === 'sub' ? 920 : 720;
+      const vol = level === 'downbeat' ? 0.22 : level === 'sub' ? 0.16 : 0.11;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(vol, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -233,11 +296,12 @@ export function initPracticePlayer(): void {
         const label =
           mode === 'youtube' && aStep?.t !== undefined && bStep?.t !== undefined
             ? `A–B: ${formatTime(aStep.t)} → ${formatTime(bStep.t)}`
-            : `A–B: #${loopA + 1} → #${loopB + 1}`;
+            : `A–B: #${aStep?.measureNum ?? loopA + 1} → #${bStep?.measureNum ?? loopB + 1}`;
         loopStatus.textContent = label;
         loopStatus.hidden = false;
       } else if (loopA !== null) {
-        loopStatus.textContent = `A: #${loopA + 1} …`;
+        const aStep = steps[loopA];
+        loopStatus.textContent = `A: #${aStep?.measureNum ?? loopA + 1} …`;
         loopStatus.hidden = false;
       } else {
         loopStatus.hidden = true;
@@ -245,14 +309,63 @@ export function initPracticePlayer(): void {
     }
 
     if (timelineEl) {
-      const pills = timelineEl.querySelectorAll<HTMLButtonElement>('.practice-step');
-      pills.forEach((pill, i) => {
+      const cards = timelineEl.querySelectorAll<HTMLButtonElement>('.practice-measure');
+      cards.forEach((card, i) => {
         const inLoop =
           loopA !== null && loopB !== null && i >= Math.min(loopA, loopB) && i <= Math.max(loopA, loopB);
-        pill.classList.toggle('is-in-loop', inLoop);
-        pill.classList.toggle('is-loop-a', loopA === i);
-        pill.classList.toggle('is-loop-b', loopB === i);
+        card.classList.toggle('is-in-loop', inLoop);
+        card.classList.toggle('is-loop-a', loopA === i);
+        card.classList.toggle('is-loop-b', loopB === i);
       });
+    }
+  }
+
+  function scrollActiveCardIntoView(card: HTMLElement, progress = 0) {
+    if (!timelineEl) return;
+    if (performance.now() < userDraggingUntil) return;
+    const playheadX = card.offsetLeft + card.offsetWidth * progress;
+    const desiredScroll = Math.max(0, playheadX - timelineEl.clientWidth * 0.32);
+    const delta = Math.abs(timelineEl.scrollLeft - desiredScroll);
+    if (delta > 6) {
+      timelineEl.scrollLeft = timelineEl.scrollLeft + (desiredScroll - timelineEl.scrollLeft) * 0.18;
+    }
+  }
+
+  function updateMeasureBeatHighlight(card: HTMLElement, activeBeatIdx: number) {
+    const cols = card.querySelectorAll<HTMLElement>('.measure-beat-col');
+    cols.forEach((col, i) => {
+      col.classList.toggle('is-beat-active', isPlaying && i === activeBeatIdx);
+    });
+  }
+
+  function setChordProgress(progress: number) {
+    const clamped = Math.min(1, Math.max(0, Number.isFinite(progress) ? progress : 0));
+    currentStepProgress = clamped;
+
+    if (progressFillEl) {
+      progressFillEl.style.transform = `scaleX(${clamped.toFixed(4)})`;
+      progressFillEl.classList.toggle('is-ending', isPlaying && clamped >= 0.85);
+    }
+    if (progressBarEl) {
+      progressBarEl.setAttribute('aria-valuenow', String(Math.round(clamped * 100)));
+    }
+    if (timelineEl) {
+      const currentCard = timelineEl.querySelector<HTMLElement>('.practice-measure.is-current');
+      if (currentCard) {
+        currentCard.style.setProperty('--step-progress', clamped.toFixed(4));
+        const steps = activeSteps();
+        const curStep = steps[activeIdx];
+        if (curStep) {
+          const beatIdx = Math.min(curStep.beats - 1, Math.floor(clamped * curStep.beats));
+          updateMeasureBeatHighlight(currentCard, beatIdx);
+          if (mode === 'youtube') {
+            updateBeatDots(beatIdx % 4);
+          }
+        }
+        if (isPlaying) {
+          scrollActiveCardIntoView(currentCard, clamped);
+        }
+      }
     }
   }
 
@@ -274,9 +387,10 @@ export function initPracticePlayer(): void {
     if (currentChordEl) currentChordEl.textContent = curChord;
     if (nextChordEl) nextChordEl.textContent = nxtChord;
     if (sectionEl) {
-      const secText = cur.section || t('practice.measure', { n: clampedIdx + 1 });
+      const secText = cur.section || t('practice.measure', { n: cur.measureNum });
+      const beatsText = t('practice.beats', { n: cur.beats });
       sectionEl.textContent =
-        cur.t !== undefined ? `${secText} · ${formatTime(cur.t)}` : secText;
+        cur.t !== undefined ? `${secText} · ${beatsText} · ${formatTime(cur.t)}` : `${secText} · ${beatsText}`;
     }
 
     if (miniDiagramEl) {
@@ -288,37 +402,21 @@ export function initPracticePlayer(): void {
     }
 
     if (timelineEl) {
-      const pills = timelineEl.querySelectorAll<HTMLButtonElement>('.practice-step');
-      pills.forEach((pill, i) => {
+      const cards = timelineEl.querySelectorAll<HTMLButtonElement>('.practice-measure');
+      cards.forEach((card, i) => {
         const active = i === clampedIdx;
-        pill.classList.toggle('is-current', active);
-        pill.setAttribute('aria-current', active ? 'true' : 'false');
+        card.classList.toggle('is-current', active);
+        card.setAttribute('aria-current', active ? 'true' : 'false');
         if (!active) {
-          pill.style.removeProperty('--step-progress');
-        }
-        if (active && isPlaying) {
-          pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          card.style.removeProperty('--step-progress');
+          card.querySelectorAll('.measure-beat-col.is-beat-active').forEach((el) => {
+            el.classList.remove('is-beat-active');
+          });
+        } else if (performance.now() >= userDraggingUntil) {
+          const targetScroll = Math.max(0, card.offsetLeft - timelineEl.clientWidth * 0.25);
+          timelineEl.scrollTo({ left: targetScroll, behavior: isPlaying ? 'smooth' : 'auto' });
         }
       });
-    }
-  }
-
-  function setChordProgress(progress: number) {
-    const clamped = Math.min(1, Math.max(0, Number.isFinite(progress) ? progress : 0));
-    currentStepProgress = clamped;
-
-    if (progressFillEl) {
-      progressFillEl.style.transform = `scaleX(${clamped.toFixed(4)})`;
-      progressFillEl.classList.toggle('is-ending', isPlaying && clamped >= 0.85);
-    }
-    if (progressBarEl) {
-      progressBarEl.setAttribute('aria-valuenow', String(Math.round(clamped * 100)));
-    }
-    if (timelineEl) {
-      const currentPill = timelineEl.querySelector<HTMLElement>('.practice-step.is-current');
-      if (currentPill) {
-        currentPill.style.setProperty('--step-progress', clamped.toFixed(4));
-      }
     }
   }
 
@@ -327,34 +425,76 @@ export function initPracticePlayer(): void {
     const steps = activeSteps();
     timelineEl.replaceChildren();
 
+    const nowText = t('practice.now');
     let lastSec = '';
-    steps.forEach((step, idx) => {
-      if (step.section && step.section !== lastSec) {
-        lastSec = step.section;
-        const tag = document.createElement('span');
-        tag.className = 'practice-sec-tag';
-        tag.textContent = step.section;
-        timelineEl.appendChild(tag);
-      }
 
+    steps.forEach((step, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'practice-step';
+      btn.className = 'practice-measure';
       btn.dataset.stepIndex = String(idx);
+      btn.style.setProperty('--beats', String(step.beats));
 
-      const chordSpan = document.createElement('span');
-      chordSpan.className = 'practice-step-chord';
-      chordSpan.textContent = formatChord(step.chord);
-      btn.appendChild(chordSpan);
+      const topRow = document.createElement('span');
+      topRow.className = 'measure-top';
 
-      if (step.t !== undefined) {
-        const timeSpan = document.createElement('span');
-        timeSpan.className = 'practice-step-time';
-        timeSpan.textContent = formatTime(step.t);
-        btn.appendChild(timeSpan);
+      const numSpan = document.createElement('span');
+      numSpan.className = 'measure-num';
+      numSpan.textContent = String(step.measureNum);
+      topRow.appendChild(numSpan);
+
+      if (step.section && step.section !== lastSec) {
+        lastSec = step.section;
+        const secSpan = document.createElement('span');
+        secSpan.className = 'measure-sec';
+        secSpan.textContent = step.section;
+        topRow.appendChild(secSpan);
       }
 
+      const cardInner = document.createElement('span');
+      cardInner.className = 'measure-card-inner';
+
+      const fill = document.createElement('span');
+      fill.className = 'measure-fill';
+      fill.setAttribute('aria-hidden', 'true');
+      cardInner.appendChild(fill);
+
+      const grid = document.createElement('span');
+      grid.className = 'measure-grid';
+      grid.setAttribute('aria-hidden', 'true');
+      for (let b = 0; b < step.beats; b += 1) {
+        const col = document.createElement('span');
+        col.className = `measure-beat-col ${b > 0 && b % 4 === 0 ? 'is-barline' : ''}`;
+        grid.appendChild(col);
+      }
+      cardInner.appendChild(grid);
+
+      const body = document.createElement('span');
+      body.className = 'measure-body';
+      const chordStrong = document.createElement('strong');
+      chordStrong.className = 'measure-chord';
+      chordStrong.textContent = formatChord(step.chord);
+      const beatsLabel = document.createElement('span');
+      beatsLabel.className = 'measure-beats';
+      beatsLabel.textContent = t('practice.beats', { n: step.beats });
+      body.append(chordStrong, beatsLabel);
+      cardInner.appendChild(body);
+
+      const playhead = document.createElement('span');
+      playhead.className = 'measure-playhead';
+      playhead.setAttribute('aria-hidden', 'true');
+      const nowPill = document.createElement('span');
+      nowPill.className = 'measure-now-pill';
+      nowPill.textContent = nowText;
+      const needle = document.createElement('span');
+      needle.className = 'measure-needle';
+      playhead.append(nowPill, needle);
+      cardInner.appendChild(playhead);
+
+      btn.append(topRow, cardInner);
+
       btn.addEventListener('click', () => {
+        userDraggingUntil = 0;
         activeIdx = idx;
         currentBeat = 0;
         renderSpotlight();
@@ -364,9 +504,10 @@ export function initPracticePlayer(): void {
           scheduleMetronomeTick();
           metronomeProgressRaf = window.requestAnimationFrame(tickMetronomeProgress);
         } else if (mode === 'youtube' && ytPlayer && ytReady && step.t !== undefined) {
-          ytPlayer.seekTo(step.t, true);
+          ytPlayer.seekTo(Math.max(0, step.t - syncOffsetSec), true);
         }
       });
+
       timelineEl.appendChild(btn);
     });
 
@@ -377,7 +518,7 @@ export function initPracticePlayer(): void {
 
   function updateBeatDots(beat: number) {
     beatDots.forEach((dot, i) => {
-      dot.classList.toggle('is-lit', isPlaying && mode === 'metronome' && i === beat);
+      dot.classList.toggle('is-lit', isPlaying && i === beat);
     });
   }
 
@@ -417,12 +558,16 @@ export function initPracticePlayer(): void {
     const steps = activeSteps();
     if (steps.length === 0) return;
 
+    const curStep = steps[activeIdx];
+    const totalBeats = curStep?.beats ?? 4;
     const beatMs = Math.max(180, Math.round((60000 / baseBpm) / speed));
-    playClick(currentBeat === 0);
-    updateBeatDots(currentBeat);
+
+    playClick(currentBeat === 0 ? 'downbeat' : currentBeat % 4 === 0 ? 'sub' : 'normal');
+    updateBeatDots(currentBeat % 4);
+
     if (currentBeat === 0) {
       renderSpotlight();
-      metronomeStepDurationMs = beatMs * 4;
+      metronomeStepDurationMs = beatMs * totalBeats;
       metronomeStepStart = performance.now();
       setChordProgress(0);
     }
@@ -430,7 +575,7 @@ export function initPracticePlayer(): void {
     metronomeTimer = window.setTimeout(() => {
       if (!isPlaying || mode !== 'metronome') return;
       currentBeat += 1;
-      if (currentBeat >= 4) {
+      if (currentBeat >= totalBeats) {
         currentBeat = 0;
         const start = loopA !== null && loopB !== null ? Math.min(loopA, loopB) : 0;
         const end = loopA !== null && loopB !== null ? Math.max(loopA, loopB) : steps.length - 1;
@@ -442,7 +587,6 @@ export function initPracticePlayer(): void {
 
   function startMetronome() {
     stopMetronome();
-    const steps = activeSteps();
     if (loopA !== null && loopB !== null) {
       const start = Math.min(loopA, loopB);
       const end = Math.max(loopA, loopB);
@@ -461,25 +605,35 @@ export function initPracticePlayer(): void {
 
   function pollYouTubeSync() {
     if (!ytPlayer || !ytReady || mode !== 'youtube') return;
-    const curTime = ytPlayer.getCurrentTime?.() ?? 0;
+    const rawTime = ytPlayer.getCurrentTime?.() ?? 0;
+    const curTime = Math.max(0, rawTime + syncOffsetSec);
+    const totalDur = ytPlayer.getDuration?.() ?? 0;
     const steps = ytSteps;
+
+    if (timeReadout) {
+      timeReadout.hidden = false;
+      timeReadout.textContent =
+        totalDur > 0 ? `${formatTime(rawTime)} / ${formatTime(totalDur)}` : formatTime(rawTime);
+    }
 
     // Enforce A-B loop on YouTube playback
     if (loopA !== null && loopB !== null && steps.length > 0) {
       const startIdx = Math.min(loopA, loopB);
       const endIdx = Math.max(loopA, loopB);
       const startT = steps[startIdx]?.t ?? 0;
-      const nextAfterEnd = steps[endIdx + 1]?.t ?? (steps[endIdx]?.t ?? 0) + 4;
+      const endStep = steps[endIdx];
+      const nextAfterEnd =
+        steps[endIdx + 1]?.t ?? (endStep?.t ?? 0) + ((60 / baseBpm) * (endStep?.beats ?? 4));
       if (curTime >= nextAfterEnd - 0.12) {
-        ytPlayer.seekTo(startT, true);
+        ytPlayer.seekTo(Math.max(0, startT - syncOffsetSec), true);
       }
     }
 
-    // Find current chord cue matching curTime and update progress bar
+    // Find current chord cue matching curTime and update playhead & progress
     if (steps.length > 0) {
       let found = 0;
       for (let i = 0; i < steps.length; i += 1) {
-        if ((steps[i].t ?? 0) <= curTime + 0.1) {
+        if ((steps[i].t ?? 0) <= curTime + 0.08) {
           found = i;
         } else {
           break;
@@ -490,7 +644,7 @@ export function initPracticePlayer(): void {
         renderSpotlight();
       }
       const stepStart = steps[found]?.t ?? 0;
-      const fallbackDur = (60 / baseBpm) * 4;
+      const fallbackDur = (60 / baseBpm) * (steps[found]?.beats ?? 4);
       const stepEnd = steps[found + 1]?.t ?? stepStart + fallbackDur;
       const stepDur = Math.max(0.25, stepEnd - stepStart);
       setChordProgress((curTime - stepStart) / stepDur);
@@ -575,6 +729,7 @@ export function initPracticePlayer(): void {
 
     if (ytPanel) ytPanel.hidden = mode !== 'youtube';
     if (muteBtn) muteBtn.hidden = mode === 'youtube';
+    if (timeReadout) timeReadout.hidden = mode !== 'youtube';
 
     for (const btn of modeBtns) {
       const active = btn.dataset.practiceMode === mode;
@@ -613,7 +768,7 @@ export function initPracticePlayer(): void {
     if (mode === 'youtube' && ytPlayer && ytReady) {
       ytPlayer.setPlaybackRate(speed);
       const tStart = steps[foundStart]?.t;
-      if (tStart !== undefined) ytPlayer.seekTo(tStart, true);
+      if (tStart !== undefined) ytPlayer.seekTo(Math.max(0, tStart - syncOffsetSec), true);
       if (autoStart) ytPlayer.playVideo();
     } else if (mode === 'metronome' && autoStart) {
       startMetronome();
@@ -621,6 +776,14 @@ export function initPracticePlayer(): void {
       void mountYouTubePlayer(true);
     }
   }
+
+  // Pause auto-follow briefly when user drags/scrolls the timeline manually
+  const pauseAutoFollow = () => {
+    userDraggingUntil = performance.now() + 2500;
+  };
+  timelineEl?.addEventListener('pointerdown', pauseAutoFollow, { passive: true });
+  timelineEl?.addEventListener('touchstart', pauseAutoFollow, { passive: true });
+  timelineEl?.addEventListener('wheel', pauseAutoFollow, { passive: true });
 
   // Wire controls
   for (const btn of modeBtns) {
@@ -632,6 +795,34 @@ export function initPracticePlayer(): void {
 
   ytFacade?.addEventListener('click', () => {
     void mountYouTubePlayer(true);
+  });
+
+  syncDownBtn?.addEventListener('click', () => {
+    syncOffsetSec = Math.max(-2.0, Math.round((syncOffsetSec - 0.1) * 10) / 10);
+    updateSyncReadout();
+  });
+
+  syncUpBtn?.addEventListener('click', () => {
+    syncOffsetSec = Math.min(2.0, Math.round((syncOffsetSec + 0.1) * 10) / 10);
+    updateSyncReadout();
+  });
+
+  restartBtn?.addEventListener('click', () => {
+    const steps = activeSteps();
+    const targetIdx = loopA !== null && loopB !== null ? Math.min(loopA, loopB) : 0;
+    userDraggingUntil = 0;
+    activeIdx = targetIdx;
+    currentBeat = 0;
+    renderSpotlight();
+    setChordProgress(0);
+    if (mode === 'metronome' && isPlaying) {
+      stopMetronome();
+      scheduleMetronomeTick();
+      metronomeProgressRaf = window.requestAnimationFrame(tickMetronomeProgress);
+    } else if (mode === 'youtube' && ytPlayer && ytReady) {
+      const targetT = steps[targetIdx]?.t ?? 0;
+      ytPlayer.seekTo(Math.max(0, targetT - syncOffsetSec), true);
+    }
   });
 
   playBtn?.addEventListener('click', () => {
@@ -662,8 +853,10 @@ export function initPracticePlayer(): void {
       speed = next;
       updateBpmReadout();
       if (mode === 'metronome' && isPlaying) {
+        const steps = activeSteps();
+        const totalBeats = steps[activeIdx]?.beats ?? 4;
         const beatMs = Math.max(180, Math.round((60000 / baseBpm) / speed));
-        metronomeStepDurationMs = beatMs * 4;
+        metronomeStepDurationMs = beatMs * totalBeats;
         metronomeStepStart = performance.now() - currentStepProgress * metronomeStepDurationMs;
       } else if (mode === 'youtube' && ytPlayer && ytReady) {
         ytPlayer.setPlaybackRate(speed);
@@ -710,7 +903,6 @@ export function initPracticePlayer(): void {
   window.addEventListener('open-chords:practice-loop-main', (event) => {
     const detail = (event as CustomEvent<{ speed?: number }>).detail;
     root.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    // Prefer metronome for instant zero-latency loop if YouTube hasn't been mounted yet
     if (mode === 'youtube' && !ytReady) {
       switchMode('metronome');
     }
@@ -720,12 +912,13 @@ export function initPracticePlayer(): void {
   window.addEventListener('open-chords:lang-change', () => {
     if (playLabel) playLabel.textContent = isPlaying ? t('chart.pause') : t('practice.play');
     if (muteBtn) muteBtn.textContent = muted ? t('practice.muted') : t('practice.sound');
-    renderSpotlight();
+    renderTimeline();
   });
 
   window.addEventListener('pagehide', stopPlayback);
 
   // Initialize UI
+  updateSyncReadout();
   updateBpmReadout();
   switchMode(mode);
 }

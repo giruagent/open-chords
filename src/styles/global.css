@@ -4043,101 +4043,314 @@ h3 {
   border: 1px solid var(--amber-border);
 }
 
-/* Clickable Chord Measure Timeline */
-.practice-timeline {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  padding: 8px 4px 10px;
-  border-block-start: 1px solid var(--border-soft);
-  scrollbar-width: thin;
+/* Sync offset & time readout */
+.practice-yt-panel[hidden],
+.practice-yt-slot[hidden],
+.practice-yt-facade[hidden],
+.practice-time-readout[hidden] {
+  display: none;
 }
 
-.practice-sec-tag {
-  flex: 0 0 auto;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
+.practice-sync-ctrl {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.practice-sync-ctrl .tool-btn {
   padding: 4px 8px;
+  min-block-size: 32px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.practice-sync-val,
+.practice-time-readout {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 2px 6px;
   border-radius: 6px;
   background: var(--surface);
   white-space: nowrap;
 }
 
-.practice-step {
-  position: relative;
-  overflow: hidden;
-  flex: 0 0 auto;
+/* Dynamic ACORDES · COMPASES Measure & Beat Playhead Lane */
+.practice-lane {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-inline-size: 56px;
-  min-block-size: 46px;
-  padding: 6px 10px;
-  border-radius: 9px;
+  gap: 8px;
+  padding: 12px 14px 10px;
+  border-radius: 12px;
   border: 1px solid var(--border);
-  background: var(--card-subtle);
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
-  transition: background 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+  background: light-dark(#f2f7f5, #0c191f);
 }
 
-.practice-step:hover {
-  border-color: var(--blue);
+.practice-lane-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
 }
 
-.practice-step-chord {
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: 0.92rem;
-  line-height: 1.15;
-}
-
-.practice-step-time {
-  font-family: var(--mono);
-  font-size: 0.68rem;
+.practice-lane-title {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
-.practice-step.is-in-loop {
+.practice-lane-hint {
+  color: var(--muted);
+}
+
+.practice-timeline {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 22px 4px 10px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.practice-measure {
+  flex: 0 0 auto;
+  inline-size: calc(var(--beats, 4) * 36px);
+  min-inline-size: 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.measure-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-inline: 4px;
+  min-block-size: 16px;
+}
+
+.measure-num {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.measure-sec {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--blue);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 120px;
+}
+
+.measure-card-inner {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 76px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.practice-measure:hover .measure-card-inner {
+  border-color: var(--blue);
+}
+
+.measure-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--beats, 4), 1fr);
+  border-radius: 9px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.measure-beat-col {
+  border-inline-start: 1px solid light-dark(rgb(20 45 54 / 10%), rgb(232 242 238 / 11%));
+  transition: background 0.08s ease;
+}
+
+.measure-beat-col:first-child {
+  border-inline-start: 0;
+}
+
+.measure-beat-col.is-barline {
+  border-inline-start: 1.5px dashed light-dark(rgb(20 45 54 / 24%), rgb(232 242 238 / 26%));
+}
+
+.measure-beat-col.is-beat-active {
+  background: light-dark(rgb(20 78 98 / 10%), rgb(185 227 210 / 16%));
+}
+
+.measure-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+  background: light-dark(rgb(20 78 98 / 16%), rgb(122 215 188 / 24%));
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.measure-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  block-size: 100%;
+  padding: 10px 12px;
+  pointer-events: none;
+}
+
+.measure-chord {
+  font-family: var(--mono);
+  font-size: 1.24rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.measure-beats {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Sliding vertical AHORA playhead */
+.measure-playhead {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--step-progress, 0) * 100%);
+  z-index: 4;
+  display: none;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.measure-now-pill {
+  position: absolute;
+  inset-block-start: -22px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--coral);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 22%);
+}
+
+.measure-needle {
+  position: absolute;
+  inset-block: -4px -5px;
+  inset-inline-start: 50%;
+  inline-size: 2.5px;
+  transform: translateX(-50%);
+  background: var(--coral);
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgb(216 99 73 / 50%);
+}
+
+.measure-needle::after {
+  content: '';
+  position: absolute;
+  inset-block-end: -2px;
+  inset-inline-start: 50%;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  transform: translateX(-50%);
+}
+
+/* Loop highlights */
+.practice-measure.is-in-loop .measure-card-inner {
   background: var(--amber-bg);
   border-color: var(--amber-border);
 }
 
-.practice-step.is-loop-a,
-.practice-step.is-loop-b {
+.practice-measure.is-loop-a .measure-card-inner,
+.practice-measure.is-loop-b .measure-card-inner {
   border-width: 2px;
   border-color: var(--coral);
 }
 
-.practice-step.is-current {
-  background: var(--blue-btn-bg);
-  border-color: var(--blue-btn-bg);
-  color: var(--blue-btn-ink);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
+/* Active measure state */
+.practice-measure.is-current .measure-num {
+  color: var(--coral);
 }
 
-.practice-step.is-current::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  block-size: 4px;
-  background: var(--mint);
-  transform-origin: left center;
+.practice-measure.is-current .measure-card-inner {
+  border-color: var(--blue);
+  background: light-dark(#e3f2ed, #163641);
+  box-shadow: 0 6px 18px light-dark(rgb(20 78 98 / 16%), rgb(0 0 0 / 38%));
+}
+
+.practice-measure.is-current .measure-fill {
   transform: scaleX(var(--step-progress, 0));
-  will-change: transform;
+  background: light-dark(
+    linear-gradient(90deg, rgb(20 78 98 / 26%), rgb(216 99 73 / 28%)),
+    linear-gradient(90deg, rgb(122 215 188 / 34%), rgb(240 131 104 / 36%))
+  );
 }
 
-.practice-step.is-current .practice-step-time {
-  color: rgb(255 255 255 / 80%);
+.practice-measure.is-current .measure-chord {
+  color: var(--blue-dark);
+}
+
+.practice-measure.is-current .measure-playhead {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .practice-lane {
+    padding: 10px 10px 8px;
+  }
+
+  .practice-measure {
+    inline-size: calc(var(--beats, 4) * 30px);
+    min-inline-size: 98px;
+  }
+
+  .measure-card-inner {
+    block-size: 68px;
+  }
+
+  .measure-chord {
+    font-size: 1.1rem;
+  }
 }
 
 /* 4. 3-Step Personalized Practice Plan */

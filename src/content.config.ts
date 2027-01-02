@@ -37,6 +37,7 @@ const charts = defineCollection({
         z.object({
           t: z.number().min(0),
           chord: z.string(),
+          beats: z.number().int().min(1).max(16).optional(),
           section: z.string().optional(),
         }),
       )
